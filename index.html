@@ -1153,11 +1153,36 @@ mark.ph{background:color-mix(in srgb,#f2c230 35%,transparent);color:inherit;padd
 }
 @media (max-width:420px){ .pill-btn .tb-text b{font-size:12.5px} .crumb{display:none} }
 @media (prefers-reduced-motion:reduce){.flash-inner,.side,.ring .val,.switch input,.switch input::after{transition:none}}
+
+/* v0.44: Scrollen ohne Durchrutschen, Felder ohne eigene Scrollleiste, Handy */
+.side,.pop,.vpop,.overlay,.hm-box,.hs-pop,.drawer{overscroll-behavior:contain}
+html:has(.overlay:not([hidden])){overflow:hidden}
+textarea.sql,textarea.field{field-sizing:content;max-height:70vh}
+@media (max-width:860px){
+  html:has(.side.open),html:has(#drawer:not([hidden])){overflow:hidden}
+  input,textarea,select{font-size:16px!important}
+  textarea.sql{min-height:104px}
+  .hp-body table,#panel table{display:block;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+  .mini th,.mini td{padding:4px 6px}
+}
+/* v0.44: Bedienbarkeit (Kontrast, Tastatur, Tippflächen) */
+.rank-switch button[aria-pressed="true"]{color:var(--on-accent,#fff)}
+.skip{position:fixed;left:12px;top:-80px;z-index:100;padding:10px 16px;border-radius:8px;background:var(--surface);color:inherit;border:2px solid var(--accent);font:600 14px var(--font-body);cursor:pointer;transition:top .15s}
+.skip:focus{top:calc(12px + env(safe-area-inset-top,0px))}
+main:focus{outline:none}
+@media (pointer:coarse){
+  .rank-switch{gap:8px}
+  .rank-switch button{min-height:40px;padding:8px 16px}
+  .side a{min-height:44px}
+  .version{min-height:36px}
+  input[type=range]{min-height:32px}
+}
 </style>
 </head>
 <body>
 
 
+<button class="skip" id="skipBtn" type="button">Zum Inhalt springen</button>
 <div class="app">
   <aside class="side" id="side" aria-label="Themen"></aside>
   <div class="maincol">
@@ -1186,7 +1211,7 @@ mark.ph{background:color-mix(in srgb,#f2c230 35%,transparent);color:inherit;padd
       <div class="pop" id="setPop" hidden></div>
       <div class="pop" id="modePop" hidden></div>
     </header>
-    <main><div class="wrap" id="view"></div></main>
+    <main tabindex="-1"><div class="wrap" id="view"></div></main>
   </div>
 </div>
 <aside class="drawer" id="drawer" hidden aria-label="Begriff"></aside>
@@ -1242,7 +1267,8 @@ const VERSIONS = [
   {nr:40, date:"2026-12-03", text:"Im Winter leuchtet beim Darüberfahren der Umriss von Stamm und Ästen statt der kahlen Krone. Nachts strahlen Suchtreffer und Baum-Leuchten heller."},
   {nr:41, date:"2026-12-03", text:"Beim Darüberfahren über einen anderen Baum leuchtet nur noch sein pulsierender Umriss, ohne Strahl. Gesuchte Begriffe behalten ihren Strahl."},
   {nr:42, date:"2026-12-03", text:"Zweites Fach „Induktive Statistik“: eigener Begriffs-Baum mit 55 Begriffen, sechs Themen mit Lernteil, Karteikarten, Quiz und nachgerechneten Aufgaben, Formelübersicht, drei Altklausuren mit 90-Minuten-Timer und ein eigenes Lernpfad-Heft. Tests, Erfolge und Rangliste zählen jetzt je Fach."},
-  {nr:43, date:"2026-12-03", text:"Ohne Seitennamen: Oben in der Seitenleiste steht jetzt direkt die Übersicht, der Browser-Tab zeigt die aktuelle Seite. Einladungen nennen beide Fächer."}
+  {nr:43, date:"2026-12-03", text:"Ohne Seitennamen: Oben in der Seitenleiste steht jetzt direkt die Übersicht, der Browser-Tab zeigt die aktuelle Seite. Einladungen nennen beide Fächer."},
+  {nr:44, date:"2026-12-03", text:"Fehlersuche: Seitenleiste, Fenster und Begriffs-Panel lassen die Seite dahinter nicht mehr mitscrollen, Antwortfelder wachsen mit dem Text statt selbst zu scrollen, Tabellen im Heft passen aufs Handy, kein Zoomen mehr beim Tippen auf dem iPhone. Bedienung: größere Tippflächen auf dem Handy, besser lesbarer Ranglisten-Umschalter im Dunkelmodus, Sprunglink „Zum Inhalt“ für die Tastatur."}
 ];
 
 /* =====================================================================
@@ -5520,6 +5546,7 @@ function flipTo(n,opt={}){
 function refreshAll(){ checkAchievements(); renderNav(); renderTracker(); }
 let lastPage=null;
 function route(){
+  const navFocus=document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#side,#crumb");
   const r=parseHash();
   if(r.m && (r.m.subj||"db")!==activeTreeId()){ S.settings.activeTree=r.m.subj||"db"; persist(); TREE=null; vb=null; vbFitted=false; }
   if(lastPage==="tests" && r.page!=="tests") markLeft();
@@ -5544,7 +5571,13 @@ function route(){
   document.title=(crumb.textContent||"").replace(/\s+/g," ").trim()||"Übersicht";
   document.getElementById("side").classList.remove("open");
   if(!pendingTask) window.scrollTo(0,0);
+  /* Wer über die Seitenleiste navigiert (Tastatur, Screenreader), landet direkt im neuen Inhalt */
+  if(navFocus && matchMedia("(max-width:860px)").matches) document.querySelector("main").focus({preventScroll:true});
 }
+if(!document.documentElement.lang) document.documentElement.lang="de";
+document.getElementById("skipBtn").onclick=()=>{ const m=document.querySelector("main"); m.focus(); m.scrollIntoView({block:"start"}); };
+/* Felder wachsen mit dem Text, wo der Browser field-sizing nicht kennt */
+if(!(window.CSS&&CSS.supports&&CSS.supports("field-sizing","content"))) document.addEventListener("input",e=>{ const t=e.target; if(t.matches&&t.matches("textarea.sql,textarea.field")){ t.style.height="auto"; t.style.height=Math.min(t.scrollHeight+2,innerHeight*.7)+"px"; } });
 document.getElementById("menuBtn").onclick=e=>{e.stopPropagation();document.getElementById("side").classList.toggle("open")};
 document.addEventListener("click",e=>{const s=document.getElementById("side"); if(s.classList.contains("open")&&!s.contains(e.target)) s.classList.remove("open");});
 addEventListener("hashchange",route);
