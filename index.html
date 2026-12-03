@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Datenbanken Lernraum</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Lernseite zur Klausur „Einführung in Datenbanken“: Lernpfad-Heft mit 40 Seiten, Begriffs-Baum, tägliche Tests, Musterklausur mit Lösungen und Rangliste mit Freunden.">
 <meta name="theme-color" content="#2f5d8a">
 <meta property="og:type" content="website">
@@ -1190,7 +1191,8 @@ const VERSIONS = [
   {nr:33, date:"2026-12-03", text:"Heft-Gestaltung repariert: Tabellen, Knöpfe und Tabellenköpfe bleiben auf jedem Papier und im dunklen Modus lesbar, Werkzeugleiste und Menü der Notizseite folgen der Papierfarbe, Akzentfarbe auch für Haupt-Knöpfe."},
   {nr:34, date:"2026-12-03", text:"Heft-Farben: Umschlagfarbe jetzt auch unter „Heft gestalten“ und sofort gespeichert. Die Akzentfarbe färbt deutlich sichtbar Überschriften, Trennlinie, Unterthemen, Aufgaben-Nummern und Code-Kästen."},
   {nr:35, date:"2026-12-03", text:"Heft: Suche über alle Seiten mit Seitenzahlen und passenden Begriffen, Treffer werden auf der Seite markiert; direkt zu einer Seitenzahl springen. Umblättern als echte Seitenbewegung am Buchrücken ohne Neuladen. Außerhalb von claude.ai: Hefte teilen, Geräte-Sync per Sync-Code und Vorschläge über Supabase."},
-  {nr:36, date:"2026-12-03", text:"Alle Themenbereiche mit Inhalt: ER-Modell, Relationales Modell, Normalisierung, Gruppieren und Unterabfragen, Tabellen anlegen, Index und Trigger, Musterklausur mit 60-Minuten-Timer und alle Lösungen, Datenbank-Referenz mit allen Tabellen. Abfragen (DQL) um die restlichen Arbeitsbogen-Aufgaben ergänzt. Begrüßung für neue Besucher."}
+  {nr:36, date:"2026-12-03", text:"Alle Themenbereiche mit Inhalt: ER-Modell, Relationales Modell, Normalisierung, Gruppieren und Unterabfragen, Tabellen anlegen, Index und Trigger, Musterklausur mit 60-Minuten-Timer und alle Lösungen, Datenbank-Referenz mit allen Tabellen. Abfragen (DQL) um die restlichen Arbeitsbogen-Aufgaben ergänzt. Begrüßung für neue Besucher."},
+  {nr:37, date:"2026-12-03", text:"Impressum und Datenschutz zu einer kurzen Seite „Hinweise & Datenschutz“ für den Freundeskreis zusammengefasst, ohne Platzhalter. Die Seite wird von Suchmaschinen nicht mehr aufgenommen."}
 ];
 
 /* =====================================================================
@@ -2232,7 +2234,7 @@ function renderNav(){
     }
     html+=`</section>`;
   }
-  html+=`<p class="legal-links"><a href="#recht">Impressum & Datenschutz</a></p>`;
+  html+=`<p class="legal-links"><a href="#recht">Hinweise & Datenschutz</a></p>`;
   navOpened=inSubject?act:null;
   const side=document.getElementById("side");
   side.innerHTML=html;
@@ -3720,43 +3722,30 @@ function renderTestRun(){
 }
 
 /* =====================================================================
-   RECHTLICHES: Impressum, Datenschutz, Urheberrecht (Platzhalter in eckigen Klammern ersetzen)
+   HINWEISE & DATENSCHUTZ: Kurzfassung für eine private Seite im Freundeskreis
    ===================================================================== */
 function renderRecht(){
-  crumb.innerHTML="<b>Impressum & Datenschutz</b>"; view.style.removeProperty("--g");
-  const ph=s=>`<mark class="ph">[${s}]</mark>`;
+  crumb.innerHTML="<b>Hinweise & Datenschutz</b>"; view.style.removeProperty("--g");
   view.innerHTML=`<article class="legal">
-    <h1>Impressum & Datenschutz</h1>
-    <p class="lead">Markierte Angaben in eckigen Klammern sind Platzhalter und müssen vor einer öffentlichen Nutzung ersetzt werden.</p>
-    <section class="block"><h2>Impressum</h2>
-      <p>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
-      <p>${ph("Vorname Nachname")}<br>${ph("Straße Hausnummer")}<br>${ph("PLZ Ort")}<br>${ph("Land")}</p>
-      <p><b>Kontakt</b><br>E-Mail: ${ph("E-Mail-Adresse")}<br>Telefon: ${ph("Telefonnummer, optional")}</p>
-      <p><b>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</b><br>${ph("Vorname Nachname, Anschrift wie oben")}</p></section>
-    <section class="block"><h2>Haftung für Inhalte und Links</h2>
-      <p>Die Inhalte dieser Lernseite wurden mit Sorgfalt erstellt. Für Richtigkeit, Vollständigkeit und Aktualität wird keine Gewähr übernommen; sie ersetzen keine Lehrveranstaltung und keine offiziellen Prüfungsunterlagen. Für Inhalte verlinkter externer Seiten sind ausschließlich deren Betreiber verantwortlich. Bei Bekanntwerden von Rechtsverletzungen werden betroffene Inhalte umgehend entfernt.</p></section>
-    <section class="block"><h2>Urheberrecht</h2>
-      <p>Aufgaben, Beispiele und Begriffe beruhen teilweise auf Unterlagen der Lehrveranstaltung „Einführung in Datenbanken“ ${ph("Hochschule, Lehrende Person")}. Die Rechte daran liegen bei den jeweiligen Urheberinnen und Urhebern. Die Seite dient dem eigenen Studium; eine Weitergabe der Unterlagen ist nicht beabsichtigt. Eigene Texte, Grafiken und der Programmcode: © ${new Date().getFullYear()} ${ph("Vorname Nachname")}.</p></section>
-    <section class="block"><h2>Datenschutzerklärung</h2>
-      <h3>Verantwortlich</h3><p>${ph("Vorname Nachname, Anschrift, E-Mail")} (siehe Impressum).</p>
-      <h3>Welche Daten verarbeitet werden</h3>
-      <ul><li><b>Lernstand:</b> abgehakte Begriffe, gelöste Übungen, Testergebnisse, Erfolge, Lernzeit und Einstellungen.</li>
-        <li><b>Profil:</b> der selbst gewählte Name, Klausurtermin, Avatar und Titel.</li>
-        <li><b>Freunde:</b> dein Freundescode, die Codes deiner Freunde sowie veröffentlichte Kennzahlen (Name, Avatar, Titel, Wissensstand in Prozent).</li>
-        <li><b>Vorschläge:</b> Texte, die du über „Vorschlag“ absendest.</li></ul>
-      <h3>Wo die Daten liegen</h3>
-      <p>Der Lernstand wird im Speicher deines Browsers (localStorage) abgelegt. Bist du bei claude.ai angemeldet, wird er zusätzlich im Speicher dieser Seite auf der Plattform claude.ai der Anthropic, PBC (USA, in der EU vertreten durch Anthropic Ireland, Limited) gesichert, damit er auf anderen Geräten verfügbar ist. Die Kennzahlen für Freunde sind für Personen lesbar, mit denen die Seite geteilt wurde. Es werden keine Cookies zu Werbe- oder Analysezwecken gesetzt und kein Tracking eingesetzt. Der Browserspeicher ist für die Funktion der Seite unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
-      <h3>Online-Rangliste (Supabase)</h3>
-      <p>Nur wenn du unter Einstellungen → Freunde die Online-Rangliste einschaltest, werden dein Freundescode, Name, Avatar, Titel und Wissensstand in Prozent bei Supabase Inc. gespeichert (Server in der EU, Irland). Dabei wird auch deine IP-Adresse an Supabase übertragen. Lesbar ist ein Eintrag nur für Personen, die deinen Freundescode kennen; ändern oder löschen kann ihn nur dein Gerät. Einträge, die 180 Tage nicht aktualisiert wurden, werden automatisch gelöscht; beim Ausschalten wird dein Eintrag sofort gelöscht. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).</p>
-      <h3>Geteilte Hefte, Geräte-Sync und Vorschläge (Supabase)</h3>
-      <p>Läuft die Seite außerhalb von claude.ai, nutzt sie für drei freiwillige Funktionen ebenfalls Supabase (Server in der EU): Ein <b>geteiltes Heft</b> (Beschriftung, Lesezeichen, Notizen) wird unter deinem Freundescode abgelegt und ist für alle lesbar, die den Link kennen; „Freigabe beenden“ löscht es. Beim <b>Geräte-Sync</b> werden Lernstand und Notizen unter einem geheimen Sync-Code gespeichert, den nur du kennst; „Sync beenden“ löscht sie, nach 365 Tagen ohne Abgleich werden sie automatisch gelöscht. <b>Vorschläge</b> werden mit Text, Bereich und Seite gespeichert und sind nur für den Betreiber einsehbar. Rechtsgrundlage ist jeweils deine Einwilligung durch das Auslösen der Funktion (Art. 6 Abs. 1 lit. a DSGVO).</p>
-      <h3>Schriftarten</h3>
-      <p>Standardmäßig nutzt die Seite die Schriften deines Geräts; dabei werden keine Daten an Dritte übertragen. Nur wenn du im Anzeige-Menü „Schriften von Google Fonts laden“ einschaltest, werden Schriften von Google Fonts (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) geladen. Dabei wird deine IP-Adresse an Google übertragen, eine Übermittlung in die USA ist möglich. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du jederzeit durch Ausschalten widerrufen kannst. Derzeit: <b>${S.settings.webFonts?"eingeschaltet":"ausgeschaltet"}</b>.</p>
-      <h3>Rechtsgrundlage und Speicherdauer</h3>
-      <p>Die Verarbeitung erfolgt zur Bereitstellung der von dir genutzten Lernfunktionen (Art. 6 Abs. 1 lit. b DSGVO) sowie für den Freundesvergleich auf Grundlage deiner Entscheidung, Freunde hinzuzufügen (Art. 6 Abs. 1 lit. a DSGVO). Die Daten bleiben gespeichert, bis du sie löschst: über „Fortschritt zurücksetzen“ im Wissensstand, durch Entfernen von Freunden sowie durch Löschen der Websitedaten in deinem Browser.</p>
-      <h3>Deine Rechte</h3>
-      <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO) sowie auf Widerruf einer Einwilligung mit Wirkung für die Zukunft. Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel ${ph("zuständige Landesdatenschutzbehörde")}.</p></section>
-    <p class="note">Stand: ${new Date(VERSIONS[VERSIONS.length-1].date+"T12:00").toLocaleDateString("de-DE")} · Diese Texte sind eine Vorlage und keine Rechtsberatung.</p>
+    <h1>Hinweise & Datenschutz</h1>
+    <section class="block"><h2>Über diese Seite</h2>
+      <p>Eine private Lernhilfe zur Klausur „Einführung in Datenbanken“, die nur im Freundeskreis per Link geteilt wird. Sie ist kostenlos, hat keine Werbung und kein Tracking. Fragen, Fehler oder Löschwünsche gehen an die Person, die dir den Link geschickt hat, oder über „Vorschlag“ in den Einstellungen.</p>
+      <p>Alles ohne Gewähr: Die Seite ersetzt weder Vorlesung noch offizielle Unterlagen. Aufgaben und Beispiele beruhen teilweise auf den Unterlagen der Lehrveranstaltung; die Rechte daran liegen bei den Lehrenden. Bitte gib den Link deshalb nicht öffentlich weiter.</p></section>
+    <section class="block"><h2>Was gespeichert wird</h2>
+      <ul><li><b>In deinem Browser:</b> Name, Avatar, Lernstand, Notizen und Einstellungen. Das bleibt auf deinem Gerät, es gibt keine Werbe- oder Analyse-Cookies.</li>
+        <li><b>Nur wenn du es einschaltest</b>, speichert die Seite bei Supabase (Server in Irland, EU):
+          <ul><li><b>Rangliste:</b> Freundescode, Name, Avatar, Titel und Wissensstand in Prozent. Lesbar für alle, die deinen Code kennen. Ausschalten löscht den Eintrag; nach 180 Tagen ohne Nutzung wird er automatisch gelöscht.</li>
+            <li><b>Geteiltes Heft:</b> Beschriftung, Lesezeichen und Notizen, lesbar für alle mit dem Link. „Freigabe beenden“ löscht es.</li>
+            <li><b>Geräte-Sync:</b> Lernstand und Notizen unter deinem geheimen Sync-Code. „Sync beenden“ löscht sie; nach 365 Tagen ohne Abgleich werden sie automatisch gelöscht.</li>
+            <li><b>Vorschläge:</b> der Text, den du absendest.</li></ul></li>
+        <li><b>Auf claude.ai</b> (falls du die Seite dort öffnest): Dein Lernstand wird zusätzlich im Speicher der Seite bei Anthropic gesichert.</li></ul></section>
+    <section class="block"><h2>Andere Dienste</h2>
+      <ul><li><b>GitHub Pages</b> stellt die Seite bereit. Beim Aufruf sieht GitHub technisch bedingt deine IP-Adresse.</li>
+        <li><b>PDF-Export:</b> Erst beim Exportieren wird das Programm jsPDF von cdnjs (Cloudflare) geladen.</li>
+        <li><b>Schriften:</b> Standardmäßig die deines Geräts. Nur wenn du im Anzeige-Menü „Schriften von Google Fonts laden“ einschaltest, werden sie von Google geladen. Derzeit: <b>${S.settings.webFonts?"eingeschaltet":"ausgeschaltet"}</b>.</li></ul></section>
+    <section class="block"><h2>Daten löschen</h2>
+      <p>Lernstand: „Fortschritt zurücksetzen“ im Wissensstand. Online-Daten: Rangliste, Heft-Freigabe oder Sync wieder ausschalten. Alles auf deinem Gerät: Websitedaten im Browser löschen. Du kannst jederzeit Auskunft oder Löschung verlangen.</p></section>
+    <p class="note">Stand: ${new Date(VERSIONS[VERSIONS.length-1].date+"T12:00").toLocaleDateString("de-DE")}</p>
   </article>`;
 }
 
