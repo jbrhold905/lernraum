@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Datenbanken Lernraum</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Lernseite zur Klausur „Einführung in Datenbanken“: Lernpfad-Heft mit 40 Seiten, Begriffs-Baum, tägliche Tests, Musterklausur mit Lösungen und Rangliste mit Freunden.">
+<meta name="theme-color" content="#2f5d8a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Datenbanken Lernraum">
+<meta property="og:description" content="Lernseite zur Klausur „Einführung in Datenbanken“: Lernpfad-Heft mit 40 Seiten, Begriffs-Baum, tägliche Tests, Musterklausur mit Lösungen und Rangliste mit Freunden.">
+<meta property="og:url" content="https://jbrhold905.github.io/lernraum/">
+<meta property="og:image" content="https://jbrhold905.github.io/lernraum/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Datenbanken Lernraum: Heft und Baum auf einer Wiese">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='29' y='34' width='6' height='24' rx='2' fill='%236b4426'/%3E%3Ccircle cx='32' cy='24' r='18' fill='%2382bf4d' stroke='%234c7d2c' stroke-width='3'/%3E%3C/svg%3E">
 <style>
 /* Layout: Seitenleiste als Inhaltsverzeichnis, rechts Arbeitsfläche auf sanftem Verlauf.
    Hell = warme Pastelltöne (Sand, Aprikose, helles Braun), Dunkel = Grün-Blau-Pastell.
@@ -968,6 +981,13 @@ blockquote.quote{margin:8px 0;padding:10px 14px;background:#f6f1e6;border-left:3
 /* Geräte-Sync */
 .sync-code{font:600 15px var(--font-mono);letter-spacing:.04em;overflow-wrap:anywhere}
 
+/* Aufgaben mit Textlösung und Klausur-Timer */
+textarea.sql.txt{font-family:var(--font-body);font-size:15px}
+.sol-text{background:var(--surface-2);border-radius:8px;padding:12px 14px;line-height:1.6}
+.exam-timer{margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);display:grid;gap:8px;justify-items:start}
+.et-time{font:600 44px/1 var(--font-mono);letter-spacing:.02em}
+.et-time.low{color:var(--hit)}
+.ob-list{margin:0 0 6px;padding-left:18px;display:grid;gap:4px;font-size:14px}
 /* Meldungen */
 #toasts{position:fixed;left:50%;bottom:calc(64px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(420px,calc(100vw - 32px))}
 .toast{pointer-events:auto;position:relative;background:var(--surface);color:var(--fg);border:1px solid var(--line-strong);border-radius:12px;padding:10px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px;width:100%;animation:toastIn .35s cubic-bezier(.2,.9,.3,1.3);cursor:pointer}
@@ -1169,7 +1189,8 @@ const VERSIONS = [
   {nr:32, date:"2026-12-03", text:"Inhaltsverzeichnis im Heft aufklappbar, Unterthemen erscheinen erst beim Aufklappen. Heft gestalten: Papier, Schrift, Akzentfarbe und Umschlagmuster. Schnee bleibt im Bildbereich, Suchen und Abhaken setzen die Animationen nicht mehr zurück, Herbstlaub liegt nicht mehr auf Figur und Feuerstelle."},
   {nr:33, date:"2026-12-03", text:"Heft-Gestaltung repariert: Tabellen, Knöpfe und Tabellenköpfe bleiben auf jedem Papier und im dunklen Modus lesbar, Werkzeugleiste und Menü der Notizseite folgen der Papierfarbe, Akzentfarbe auch für Haupt-Knöpfe."},
   {nr:34, date:"2026-12-03", text:"Heft-Farben: Umschlagfarbe jetzt auch unter „Heft gestalten“ und sofort gespeichert. Die Akzentfarbe färbt deutlich sichtbar Überschriften, Trennlinie, Unterthemen, Aufgaben-Nummern und Code-Kästen."},
-  {nr:35, date:"2026-12-03", text:"Heft: Suche über alle Seiten mit Seitenzahlen und passenden Begriffen, Treffer werden auf der Seite markiert; direkt zu einer Seitenzahl springen. Umblättern als echte Seitenbewegung am Buchrücken ohne Neuladen. Außerhalb von claude.ai: Hefte teilen, Geräte-Sync per Sync-Code und Vorschläge über Supabase."}
+  {nr:35, date:"2026-12-03", text:"Heft: Suche über alle Seiten mit Seitenzahlen und passenden Begriffen, Treffer werden auf der Seite markiert; direkt zu einer Seitenzahl springen. Umblättern als echte Seitenbewegung am Buchrücken ohne Neuladen. Außerhalb von claude.ai: Hefte teilen, Geräte-Sync per Sync-Code und Vorschläge über Supabase."},
+  {nr:36, date:"2026-12-03", text:"Alle Themenbereiche mit Inhalt: ER-Modell, Relationales Modell, Normalisierung, Gruppieren und Unterabfragen, Tabellen anlegen, Index und Trigger, Musterklausur mit 60-Minuten-Timer und alle Lösungen, Datenbank-Referenz mit allen Tabellen. Abfragen (DQL) um die restlichen Arbeitsbogen-Aufgaben ergänzt. Begrüßung für neue Besucher."}
 ];
 
 /* =====================================================================
@@ -1288,6 +1309,243 @@ const MODULES = [
    learn:[], flash:[], quiz:[], tasks:[],
    plan:["Tabellen und Spalten der Firma-DB (Personal, Maschine, Abteilung, Gehalt, Prämie, Kind)","ER-Diagramm FH-Abbild","Spickzettel SQL-Syntax"]}
 ];
+
+/* ---------- Inhalte der Themenbereiche (aus Skript, Musterklausur, Arbeitsbogen, Firmen-DB und FH-Abbild; geprüft) ----------
+   Aufgaben mit kind:"text" sind Entwurfs- und Theorieaufgaben (Lösung als Text), alle anderen SQL-Aufgaben. */
+const PRE=s=>`<pre>${s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</pre>`;
+const TB=(h,rows)=>`<div class="tbl"><table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</table></div>`;
+const MOD_CONTENT={
+"er-modell":{status:"fertig",
+ learn:[
+  {h:"Entities, Attribute und Schlüssel", html:`<p>Ein <b>Entity</b> ist ein Ding der realen Welt, über das Daten gespeichert werden (Rechteck). <b>Attribute</b> sind seine Eigenschaften (Ovale). Ein <b>Schlüssel</b> identifiziert jedes Entity eindeutig und wird <u>unterstrichen</u>.</p>
+<ul><li>Gibt es mehrere mögliche Schlüssel (Matrikelnummer, Ausweisnummer), heißen sie <b>Schlüsselkandidaten</b>; einer wird <b>Primärschlüssel</b>.</li>
+<li>Reicht ein Attribut nicht, entsteht ein <b>zusammengesetzter Schlüssel</b>: Kennzeichen „HH-WE 42“ gibt es in Deutschland und der Schweiz, erst Kennzeichen + Staat ist eindeutig.</li>
+<li>Ein <b>künstlicher Schlüssel</b> ist eine ID ohne fachliche Bedeutung. Die Musterklausur verlangt ihn für jedes Entity.</li></ul>`, src:"Skript · ER-Diagramme"},
+  {h:"Beziehungen und Kardinalitäten", html:`<p>Beziehungen (Rauten) verbinden Entities. Die Kardinalität gibt an, wie viele Partner möglich sind: <b>1:1</b>, <b>1:n</b> oder <b>n:m</b>.</p>
+<p><b>Frage-Trick:</b> „Kann ein X mehrere Y haben?“ Ja → n an Y, nein → 1 an Y. Dann dieselbe Frage andersherum.</p>
+${TB(["Firmen-DB","Kardinalität"],[["Abteilung – arbeitet in – Personal","1 : n"],["Gehalt – eingruppiert – Personal","1 : n"],["Personal – ausgezeichnet – Prämie","1 : n"],["Personal – verantwortlich – Maschine","1 : n"],["Personal – Elternteil von – Kind","1 : n (Kind ist Weak Entity)"]])}`, src:"firma_db.pdf · ER-Diagramm"},
+  {h:"IS-A, Weak Entity und rekursive Beziehungen", html:`<ul><li><b>IS-A (Generalisierung):</b> Untertypen erben alle Attribute und Beziehungen. Symbol: Sechseck, Pfeile zum Obertyp. Im FH-Abbild sind Mitarbeiter und Student IS-A Person; Dozent, Sonstiger Mitarbeiter und Assistent IS-A Mitarbeiter.</li>
+<li><b>Weak Entity:</b> existiert nur mit einem übergeordneten Entity und ist oft nur mit dessen Schlüssel eindeutig. Doppelter Rahmen für Entity und Beziehung.</li>
+<li><b>Rekursive Beziehung:</b> ein Entity in Beziehung zu sich selbst, etwa Firma „ist Anteilseigner von“ Firma, mit Rollennamen je Richtung.</li></ul>`, src:"Skript · ER-Diagramme; fhw-datenbanken-abbild.pdf"},
+  {h:"Vom Text zum Diagramm – und seine Grenzen", html:`<ol><li>Hauptwörter → Entities, Eigenschaften → Attribute, Verben → Beziehungen.</li><li>Zentrales Entity in die Mitte, Kardinalitäten mit dem Frage-Trick.</li><li>Am Ende den Text Satz für Satz gegen das Diagramm prüfen.</li></ol>
+<p>Nicht darstellbar sind Regeln zwischen Beziehungen („Präsident muss Mitglied sein“), zwischen Attributen („Summe der Abteilungsmitglieder ≤ Vereinsmitglieder“) und über konkrete Werte („jeder Verein hat eine Abteilung Hearthstone“). Solche Regeln schreibt man als Text daneben.</p>`, src:"Skript · eSport-Verein"}],
+ flash:[
+  {q:"Wie wird ein Entity im Chen-Diagramm dargestellt?", a:"Als Rechteck; Attribute als Ovale, Beziehungen als Rauten.", src:"Skript · ER-Diagramme"},
+  {q:"Was bedeutet ein unterstrichenes Attribut?", a:"Es ist (Teil des) Primärschlüssel(s).", src:"Skript · ER-Diagramme"},
+  {q:"Woran erkennst du ein Weak Entity?", a:"Am doppelten Rahmen von Entity und zugehöriger Beziehung. Es ist nur mit dem Schlüssel des übergeordneten Entity eindeutig.", neu:{text:"Firmen-DB: Kind gehört zu einem Elternteil (pnr)."}, src:"Skript · Weak Entity"},
+  {q:"Wie funktioniert der Frage-Trick?", a:"Kann ein X mehrere Y haben? Ja → n an Y, nein → 1 an Y. Danach umgekehrt fragen.", src:"Skript · Kardinalitäten"},
+  {q:"Was ist ein künstlicher Schlüssel?", a:"Eine fortlaufende ID ohne fachliche Bedeutung, die jedes Entity eindeutig macht.", src:"Musterklausur · Aufgabe 1a"}],
+ quiz:[
+  {q:"Abteilung – Personal in der Firmen-DB: welche Kardinalität?", opts:["Abteilung 1 – n Personal","Abteilung n – m Personal","Abteilung 1 – 1 Personal"], ok:0, ex:"Ein Mitarbeiter arbeitet in genau einer Abteilung, eine Abteilung hat viele Mitarbeiter.", src:"firma_db.pdf"},
+  {q:"Welches Symbol steht für IS-A?", opts:["Sechseck","Raute mit doppeltem Rahmen","Gestricheltes Oval"], ok:0, ex:"Das Sechseck mit Pfeilen zum Obertyp.", src:"Skript · IS-A"},
+  {q:"Welche Regel kann ein ER-Diagramm NICHT ausdrücken?", opts:["Der Präsident muss Mitglied des Vereins sein","Ein Verein hat mehrere Abteilungen","Eine Person ist Mitglied in mehreren Vereinen"], ok:0, ex:"Beziehungen zwischen Beziehungen sind nicht darstellbar.", src:"Skript · Grenzen"}],
+ tasks:[
+  {id:"e1", kind:"text", title:"Firmen-DB lesen", src:"firma_db.pdf", quote:"Lies alle Beziehungen aus dem ER-Diagramm der Firmen-DB.", text:"Schreibe jede Beziehung mit ihren Kardinalitäten und begründe eine davon mit dem Frage-Trick.",
+   sol:"Abteilung 1 – n Personal (arbeitet in) · Gehalt 1 – n Personal (eingruppiert) · Personal 1 – n Prämie (ausgezeichnet) · Personal 1 – n Maschine (verantwortlich) · Personal 1 – n Kind (Elternteil von, Kind als Weak Entity).<br>Beispiel: Kann ein Mitarbeiter mehrere Maschinen verantworten? Ja → n an Maschine. Kann eine Maschine mehrere Verantwortliche haben? Nein → 1 an Personal.", result:"5 Beziehungen, alle 1 : n."},
+  {id:"e2", kind:"text", title:"eSport-Verein", src:"Skript · Beispiel", quote:"Personen sind Mitglied in mindestens einem Verein … Ein Verein hat genau einen Präsidenten … Ein Verein besteht aus mehreren Abteilungen.", text:"Zeichne das ER-Diagramm (gern auf einer Notizseite im Lernpfad) und nenne die Regeln, die es nicht abbilden kann.",
+   sol:"Person (<u>ID</u>, Name, Adresse), Verein (<u>ID</u>, Vereinsname, Anzahl Mitglieder), Abteilung (Weak Entity: Name, Anzahl Mitglieder). Mitglied: Person n – m Verein mit Attribut Eintrittsdatum. Präsident: Person 1 – 1 Verein. Besteht aus: Verein 1 – n Abteilung (doppelter Rahmen).<br>Nicht darstellbar: Präsident muss Mitglied sein; Summe der Abteilungsmitglieder ≤ Vereinsmitglieder; jeder Verein hat eine Abteilung Hearthstone.", result:"3 Entities, 3 Beziehungen, 3 Zusatzregeln als Text."},
+  {id:"e3", kind:"text", title:"Musterklausur 1a: Marcos Spielesammlung", src:"Musterklausur · Aufgabe 1a (12 P)", quote:"Erstellen Sie ein ER-Diagramm in Chen-Notation … Jedes Entity soll dabei einen künstlichen Schlüssel erhalten.", text:"Spiel (Titel, Jahr, USK, physisch), Publisher (Name, Kontonummer) mit Sitz in einem Land (Name, Kürzel), Entwicklung in anderen Ländern, Rollen- und Actionspiele mit eigenen Attributen, Plattformen in Versionen.",
+   sol:"Entities: Spiel, Publisher, Land, Plattform, Version, Rollenspiel, Actionspiel (je mit künstlichem Schlüssel). IS-A: Rollenspiel (Schwierigkeitsgrad, Spielstunden) und Actionspiel (Levels, MaxSpieler) → Spiel. Beziehungen: Publisher 1 – n Spiel (gibt heraus), Land 1 – n Publisher (Sitz), Spiel n – m Land (entwickelt in), Spiel n – m Version (verfügbar auf), Plattform 1 – n Version (gehört zu).", result:"Ein Attribut „Version“ an Spiel–Plattform reicht nicht, wenn ein Spiel auf PS4 und PS5 erscheint – daher das eigene Entity Version."}]},
+
+"relational":{status:"fertig",
+ learn:[
+  {h:"Relation, Tupel, Domäne", html:`<p>Im relationalen Modell ist alles eine <b>Relation</b> (Tabelle). Zeilen heißen <b>Tupel</b>, Spalten <b>Attribute</b>, der Wertebereich eines Attributs <b>Domäne</b>. Eine Relation ist eine Menge: keine doppelten Zeilen, keine feste Reihenfolge.</p>
+${TB(["Begriff","Bedeutung"],[["Schlüsselkandidat","minimale Attributmenge, die jedes Tupel eindeutig festlegt"],["Primärschlüssel","der gewählte Schlüsselkandidat"],["Fremdschlüssel","verweist auf den Primärschlüssel einer anderen Tabelle"],["Schlüsselattribut","Teil eines Schlüsselkandidaten"]])}`, src:"Skript · Relationales Modell"},
+  {h:"Überführung: Entities und n:m", html:`<p>Jedes Entity wird eine Tabelle. Eine <b>n:m-Beziehung</b> braucht eine eigene Beziehungstabelle mit den Primärschlüsseln beider Seiten als Fremdschlüssel (zusammen Primärschlüssel) plus Beziehungsattributen.</p>${PRE("Student(MtNr, Name)\nVorlesung(VlNr, Titel)\nhoert(MtNr, VlNr, Anzahl)")}`, src:"Skript · Überführung"},
+  {h:"Überführung: 1:n, 1:1, IS-A, Weak Entity", html:`<ul><li><b>1:n:</b> Fremdschlüssel auf die n-Seite („Fremdschlüssel beim N“).</li><li><b>1:1:</b> Fremdschlüssel dorthin, wo immer ein Partner existiert und es weniger zentral ist.</li>
+<li><b>IS-A:</b> Untertyp-Tabelle, deren Primärschlüssel zugleich Fremdschlüssel auf den Obertyp ist (FH-Abbild: DOZENT.PIN → MITARBEITER.PIN). Alternative: eine gemeinsame Tabelle mit NULL-Werten.</li>
+<li><b>Weak Entity:</b> der Schlüssel des Übergeordneten wird Teil des Primärschlüssels: kind(<u>pnr</u>, <u>k_vorname</u>, …).</li></ul>`, src:"Skript · Überführung"}],
+ flash:[
+  {q:"Wohin kommt der Fremdschlüssel bei einer 1:n-Beziehung?", a:"In die Tabelle auf der n-Seite.", neu:{text:"Dozent 1 – n Vorlesung → Vorlesung(VlNr, Titel, DozentID)"}, src:"Skript · 1:n"},
+  {q:"Wie viele Tabellen ergeben zwei Entities mit einer n:m-Beziehung?", a:"Drei: zwei Entity-Tabellen und eine Beziehungstabelle.", src:"Skript · n:m"},
+  {q:"Was ist ein Tupel?", a:"Eine Zeile einer Relation.", src:"Skript · Relation"},
+  {q:"Welche Fremdschlüssel hat personal in der Firmen-DB?", a:"abt_nr (→ abteilung) und geh_stufe (→ gehalt).", src:"firma_db.pdf"}],
+ quiz:[
+  {q:"Dozent 1 – n Vorlesung: wohin der Fremdschlüssel?", opts:["Vorlesung","Dozent","Beziehungstabelle"], ok:0, ex:"Jede Vorlesung hat genau einen Dozenten – das passt in eine Spalte.", src:"Skript · 1:n"},
+  {q:"Was gilt für eine Relation?", opts:["Keine doppelten Zeilen, keine feste Reihenfolge","Zeilen stehen in Einfügereihenfolge","Felder dürfen Listen enthalten"], ok:0, ex:"Eine Relation ist eine Menge von Tupeln mit atomaren Werten.", src:"Skript · Relation"},
+  {q:"Wie wird IS-A typischerweise überführt?", opts:["Untertyp-Tabelle mit Primärschlüssel = Fremdschlüssel auf den Obertyp","Gar nicht","Als n:m-Beziehungstabelle"], ok:0, ex:"So im FH-Abbild: DOZENT.PIN verweist auf MITARBEITER.PIN.", src:"fhw-datenbanken-abbild.pdf"}],
+ tasks:[
+  {id:"r1", kind:"text", title:"Student hört Vorlesung", src:"Skript · n:m", quote:"Student hört beliebig viele Vorlesungen, eine Vorlesung wird von beliebig vielen Studenten gehört.", text:"Überführe in Tabellen mit Schlüsseln und Fremdschlüsseln.",
+   sol:"Student(<u>MtNr</u>, Name) · Vorlesung(<u>VlNr</u>, Titel) · hoert(<u>MtNr</u>→Student, <u>VlNr</u>→Vorlesung)", result:"3 Tabellen."},
+  {id:"r2", kind:"text", title:"eSport-Verein als Tabellen", src:"Skript · Beispiel", quote:"Mitglied (n:m mit Eintrittsdatum), Präsident (1:1), Abteilung als Weak Entity.", text:"Schreibe alle Tabellen mit Schlüsseln.",
+   sol:"Person(<u>PersonID</u>, Name, Adresse) · Verein(<u>VereinID</u>, Vereinsname, AnzahlMitglieder, PraesidentID→Person) · Mitglied(<u>PersonID</u>, <u>VereinID</u>, Eintrittsdatum) · Abteilung(<u>VereinID</u>, <u>Name</u>, AnzahlMitglieder)", result:"4 Tabellen; der Präsident wird als Fremdschlüssel im Verein gespeichert (jeder Verein hat genau einen)."},
+  {id:"r3", kind:"text", title:"Musterklausur 1b: Tabellennamen", src:"Musterklausur · Aufgabe 1b (3 P)", quote:"Die Datenbank wird in ein relationales Modell überführt. Schreiben Sie alle Tabellennamen auf.", text:"Nutze dein Diagramm aus Aufgabe 1a.",
+   sol:"Spiel, Publisher, Land, Plattform, Version, Rollenspiel, Actionspiel, EntwickeltIn (Spiel–Land), VerfuegbarAuf (Spiel–Version)", result:"9 Tabellen."}]},
+
+"normalisierung":{status:"fertig",
+ learn:[
+  {h:"Anomalien", html:`<p>Mischt eine Tabelle Daten, die nicht zusammengehören, entstehen Anomalien:</p><ul><li><b>Update:</b> Dieselbe Information muss mehrfach geändert werden.</li><li><b>Insert:</b> Etwas lässt sich nicht eintragen, weil ein Schlüsselteil fehlt (Vorlesung ohne Dozent).</li><li><b>Delete:</b> Beim Löschen verschwinden andere Daten mit (Dozent weg → Vorlesung weg).</li></ul>`, src:"Skript · Entwurfstheorie"},
+  {h:"Funktionale Abhängigkeiten und Schlüssel", html:`<p>A → B heißt: Die Werte von A legen B eindeutig fest. Beispiele: pnr → name, geh_stufe → betrag, PLZ → Ort. In der Firmen-DB gilt name → pnr <b>nicht</b> (zwei Meier).</p>
+<p><b>Schlüsselkandidaten finden:</b> Attribute, die nie rechts stehen, gehören in jeden Schlüssel. Bilde ihre Hülle X⁺; ist sie die ganze Relation, ist X ein Schlüssel (sonst Attribute ergänzen).</p>`, src:"Skript · Funktionale Abhängigkeit"},
+  {h:"1., 2. und 3. Normalform", html:`${TB(["Form","Bedingung","Verletzt, wenn …"],[["1NF","alle Werte atomar","Listen oder zusammengesetzte Werte in einem Feld"],["2NF","1NF + kein Nichtschlüsselattribut hängt von einem Teil eines Schlüssels ab","VlNr → VL-Name bei Schlüssel (MtNr, VlNr)"],["3NF","2NF + keine Abhängigkeit zwischen Nichtschlüsselattributen","MtNr → StgNr → Studiengang"]])}
+<p><b>Denormalisierung:</b> bewusster Verzicht auf 2NF/3NF für weniger JOINs – sinnvoll bei viel gelesenen, kaum geänderten Daten.</p>`, src:"Skript · Normalformen"}],
+ flash:[
+  {q:"Was fordert die 2. Normalform?", a:"1NF und kein Nichtschlüsselattribut hängt nur von einem Teil eines Schlüssels ab.", src:"Skript · 2NF"},
+  {q:"Was fordert die 3. Normalform?", a:"2NF und keine transitiven Abhängigkeiten (Nichtschlüssel → Nichtschlüssel).", src:"Skript · 3NF"},
+  {q:"Welche Attribute stecken sicher in jedem Schlüssel?", a:"Die, die in keiner funktionalen Abhängigkeit auf der rechten Seite stehen.", src:"Musterklausur · Aufgabe 2"},
+  {q:"Was ist eine Delete-Anomalie?", a:"Beim Löschen von Daten gehen ungewollt andere Daten verloren.", src:"Skript · Anomalien"}],
+ quiz:[
+  {q:"Neuer Studiengang ohne Studierende lässt sich nicht speichern – welche Anomalie?", opts:["Insert-Anomalie","Update-Anomalie","Delete-Anomalie"], ok:0, ex:"Der Schlüssel (MtNr) fehlt noch.", src:"Skript · Anomalien"},
+  {q:"R1 mit C → A, (B,C) → E, E → A, A → D. Was ist {C}⁺?", opts:["{C, A, D}","{C, A}","{A, B, C, D, E}"], ok:0, ex:"C → A, dann A → D.", src:"Musterklausur · Aufgabe 2"},
+  {q:"Kann eine Tabelle mit einspaltigem Schlüssel die 2NF verletzen?", opts:["Nein","Ja","Nur bei mehr als drei Spalten"], ok:0, ex:"Es gibt keinen echten Teil eines einspaltigen Schlüssels.", src:"Skript · 2NF"}],
+ tasks:[
+  {id:"n1", kind:"text", title:"Musterklausur 2: Schlüsselkandidaten", src:"Musterklausur · Aufgabe 2 (5 P)", quote:"R1 = {A, B, C, D, E} mit C → A, (B, C) → E, E → A, A → D. Bestimmen Sie alle Schlüsselkandidaten.", text:"Schreibe den Lösungsweg auf.",
+   sol:"B und C stehen nie rechts → in jedem Schlüssel. {B, C}⁺: C → A, A → D, (B, C) → E ⇒ {A, B, C, D, E}. {B, C} ist minimal ({C}⁺ = {C, A, D}). Einziger Schlüsselkandidat: <b>{B, C}</b>.", result:"Ein Schlüsselkandidat: (B, C)."},
+  {id:"n2", kind:"text", title:"Musterklausur 3a: Normalform bestimmen", src:"Musterklausur · Aufgabe 3a (3 P)", quote:"Wenn (B, C) der Schlüssel ist, in welcher Normalform befindet sich die Relation?", text:"Begründe für 1NF, 2NF und 3NF.",
+   sol:"1NF erfüllt (atomare Werte). 2NF verletzt: A hängt mit C → A von einem Teil des Schlüssels ab (über A → D auch D). Also nur <b>1NF</b>; zusätzlich transitive Abhängigkeit (B, C) → E → A.", result:"1. Normalform."},
+  {id:"n3", kind:"text", title:"Musterklausur 3b: in die 3NF bringen", src:"Musterklausur · Aufgabe 3b (2 P)", quote:"Bringen Sie die Relation in die 3. NF … sorgen Sie dafür, dass auch weitere Relationen in 3 NF sind.", text:"Zerlege R1.",
+   sol:"R1(<u>B</u>, <u>C</u>, E) · R2(<u>C</u>, A) · R3(<u>E</u>, A) · R4(<u>A</u>, D). E → A darf nicht verloren gehen.", result:"4 Relationen in 3NF."},
+  {id:"n4", kind:"text", title:"Studiengänge", src:"Skript · Beispiel 2", quote:"Student(MtNr, Name, StgNr, Studiengang, Studienleitung)", text:"Welche Normalform? Zerlege bis zur 3NF.",
+   sol:"2NF (Schlüssel einspaltig), aber 3NF verletzt: MtNr → StgNr → Studiengang, Studienleitung. Zerlegung: Student(<u>MtNr</u>, Name, StgNr) · Studiengang(<u>StgNr</u>, Studiengang, Studienleitung).", result:"2 Tabellen in 3NF."}]},
+
+"sql-fortgeschritten":{status:"fertig",
+ learn:[
+  {h:"DISTINCT und Aggregatfunktionen", html:`<p><code>DISTINCT</code> entfernt doppelte Zeilen. <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> fassen Zeilen zusammen; NULL wird ignoriert (100, NULL, 100 → AVG 100, aber SUM/COUNT(*) = 66,67).</p>${PRE("SELECT DISTINCT krankenkasse FROM firma.personal;\nSELECT AVG(neuwert) AS schnitt FROM firma.maschine;")}`, src:"Skript · DQL II"},
+  {h:"GROUP BY und HAVING", html:`<p>GROUP BY bildet Gruppen; jede SELECT-Spalte muss gruppiert oder aggregiert sein. WHERE filtert Zeilen davor, HAVING Gruppen danach.</p>${PRE("SELECT abt_nr, COUNT(*) AS anzahl\nFROM firma.personal\nGROUP BY abt_nr\nHAVING COUNT(*) >= 5;")}
+<p>Reihenfolge: FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY.</p>`, src:"Skript · DQL III"},
+  {h:"JOIN und OUTER JOIN", html:`${PRE("SELECT p.name, g.betrag\nFROM firma.personal AS p\nJOIN firma.gehalt AS g ON p.geh_stufe = g.geh_stufe;")}
+<p>Vorgehen: Spalten → Bedingungen → Tabellen → JOIN-Pfad. <b>LEFT JOIN</b> behält alle Zeilen links (fehlende Partner = NULL); für „Anzahl inklusive 0“ COUNT über eine Spalte der rechten Tabelle zählen. FULL OUTER JOIN gibt es in MySQL nicht.</p>`, src:"Skript · JOIN"},
+  {h:"Mengen und Unterabfragen", html:`<p><b>UNION</b> (ohne Duplikate) / <b>UNION ALL</b>, <b>EXCEPT</b>, <b>INTERSECT</b> (in MySQL seit 8.0.31). Unterabfragen in WHERE: <code>IN</code>, <code>EXISTS</code>, <code>= ANY</code> (wie IN), <code>&lt;&gt; ALL</code> (wie NOT IN). Korreliert = nutzt Spalten der äußeren Abfrage.</p>${PRE("SELECT name FROM firma.personal\nWHERE pnr IN (SELECT pnr FROM firma.maschine\n              WHERE ansch_datum < '2000-01-01');")}`, src:"Skript · Subqueries"}],
+ flash:[
+  {q:"Unterschied WHERE und HAVING?", a:"WHERE filtert Zeilen vor dem Gruppieren, HAVING filtert Gruppen danach.", src:"Skript · HAVING"},
+  {q:"Was liefert ein LEFT JOIN?", a:"Alle Zeilen der linken Tabelle; fehlende Partner werden mit NULL gefüllt.", src:"Skript · OUTER JOIN"},
+  {q:"UNION oder UNION ALL?", a:"UNION entfernt Duplikate, UNION ALL behält sie und ist schneller.", src:"Skript · UNION"},
+  {q:"Wann ist eine Unterabfrage korreliert?", a:"Wenn sie Spalten der äußeren Abfrage benutzt und nicht allein stehen kann.", src:"Skript · Korrelation"},
+  {q:"Welche Regel gilt für SELECT bei GROUP BY?", a:"Jede Spalte muss im GROUP BY stehen oder aggregiert sein.", src:"Skript · GROUP BY"}],
+ quiz:[
+  {q:"Spalte zahl: 100, NULL, 100. Was liefert COUNT(zahl)?", opts:["2","3","1"], ok:0, ex:"COUNT(spalte) zählt nur Werte ungleich NULL.", src:"Skript · NULL bei Aggregaten"},
+  {q:"„Anzahl Maschinen pro Person inklusive 0“ – was brauchst du?", opts:["LEFT JOIN und COUNT(m.mnr)","INNER JOIN und COUNT(*)","UNION"], ok:0, ex:"COUNT(*) würde die NULL-Zeile als 1 zählen.", src:"Skript · OUTER JOIN"},
+  {q:"Welche Verarbeitungsreihenfolge stimmt?", opts:["FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY","SELECT → FROM → WHERE → ORDER BY","FROM → SELECT → WHERE → GROUP BY"], ok:0, ex:"Darum darf WHERE keine Aggregate enthalten.", src:"Skript · Reihenfolge"},
+  {q:"Was entspricht = ANY (Unterabfrage)?", opts:["IN","NOT IN","EXISTS"], ok:0, ex:"<> ALL entspricht NOT IN.", src:"Skript · ANY/ALL"}],
+ tasks:[
+  {id:"g1", title:"Krankenkassen ohne Doppelung", src:"Musterklausur · Muster 4b", quote:"Geben Sie alle Krankenkassen ohne Doppelung aus (GROUP BY ist nicht erlaubt).", text:"Firmen-DB, Tabelle personal.", beispiel:{text:"Doppelte Genres entfernen:", sql:"SELECT DISTINCT genre FROM buch;"},
+   sol:"SELECT DISTINCT krankenkasse\nFROM firma.personal;", result:"6 Zeilen", rows:[["aok"],["kkh"],["tkk"],["bek"],["bak"],["dak"]], cols:["krankenkasse"]},
+  {id:"g2", title:"Mitarbeiter pro Abteilung", src:"Skript · GROUP BY", quote:"Gib aus, wie viele Personen in den jeweiligen Abteilungen arbeiten.", text:"Danach: nur Abteilungen mit mindestens 5 Personen.", beispiel:{text:"Bücher pro Genre:", sql:"SELECT genre, COUNT(*) FROM buch GROUP BY genre;"},
+   sol:"SELECT abt_nr, COUNT(*) AS anzahl\nFROM firma.personal\nGROUP BY abt_nr;", result:"5 Zeilen. Mit HAVING COUNT(*) >= 5 bleibt nur d13 (8).", rows:[["d11","3"],["d12","1"],["d13","8"],["d14","2"],["d15","2"]], cols:["abt_nr","anzahl"]},
+  {id:"g3", title:"Verkauf über 2750", src:"Skript · JOIN", quote:"Gib alle Mitarbeiter der Abteilung Verkauf aus, die mehr als 2750 Gehalt haben.", text:"Drei Tabellen verknüpfen.", beispiel:{text:"Bücher mit Verlagsort:", sql:"SELECT b.titel FROM buch b\nJOIN verlag v ON b.verlag_id = v.id\nWHERE v.ort = 'Hamburg';"},
+   sol:"SELECT p.name\nFROM firma.personal AS p\nJOIN firma.abteilung AS a ON p.abt_nr = a.abt_nr\nJOIN firma.gehalt AS g ON p.geh_stufe = g.geh_stufe\nWHERE a.name = 'Verkauf' AND g.betrag > 2750;", result:"1 Zeile: Osswald (it2, 2873).", pit:"Im Skript steht WHERE vor JOIN – richtig ist: alle JOINs, dann WHERE."},
+  {id:"g4", title:"Maschinen pro Person (auch 0)", src:"Skript · Outer Join", quote:"Wie können wir prüfen, für wie viele Maschinen eine Person zuständig ist?", text:"Auch Personen ohne Maschine sollen mit 0 erscheinen.",
+   sol:"SELECT p.name, COUNT(m.mnr) AS anzahl\nFROM firma.personal AS p\nLEFT JOIN firma.maschine AS m ON p.pnr = m.pnr\nGROUP BY p.pnr, p.name;", result:"16 Zeilen: Lehmann 3, Ehlert 2, Meier (Richard) 1, Schroeder 1, Meier (Gerd) 1, sonst 0.", pit:"COUNT(*) zählt Personen ohne Maschine als 1."},
+  {id:"g5", title:"Alle Vornamen", src:"Skript · UNION", quote:"Liste aller Vornamen von Personal und Kindern, jeder nur einmal.", text:"Zwei Tabellen untereinander.",
+   sol:"SELECT k_vorname FROM firma.kind\nUNION\nSELECT vorname FROM firma.personal;", result:"22 Zeilen."},
+  {id:"g6", title:"Maschinen vor 2000 (IN)", src:"Skript · Subquery", quote:"Welche Mitarbeiter verantworten eine Maschine, die vor 2000 angeschafft wurde?", text:"Nutze IN mit Unterabfrage.",
+   sol:"SELECT name, vorname\nFROM firma.personal\nWHERE pnr IN (SELECT pnr FROM firma.maschine\n              WHERE ansch_datum < '2000-01-01');", result:"3 Zeilen", rows:[["Lehmann","Karl"],["Meier","Richard"],["Schroeder","Karl-Heinz"]], cols:["name","vorname"]}]},
+
+"sql-ddl":{status:"fertig",
+ learn:[
+  {h:"CREATE TABLE und Datentypen", html:`${PRE("CREATE TABLE abteilung (\n  abt_nr CHAR(3) NOT NULL,\n  name   VARCHAR(30),\n  PRIMARY KEY (abt_nr)\n);")}
+${TB(["Typ","Bedeutung"],[["INT","ganze Zahl (4 Byte; INT(n) ist in MySQL nur Anzeigebreite)"],["DECIMAL(g,k)","g Stellen, davon k nach dem Komma"],["CHAR(n)","feste Länge, bis 255"],["VARCHAR(n)","variable Länge"],["DATE","nur Datum"],["BOOLEAN","in MySQL TINYINT(1)"]])}`, src:"Skript · DDL"},
+  {h:"Integritätsbedingungen", html:`<ul><li><b>PRIMARY KEY</b>, nie NULL; zusammengesetzt nur als <code>PRIMARY KEY (a, b)</code>.</li><li><b>UNIQUE</b> für weitere Schlüssel, <b>NOT NULL</b> für Pflichtfelder.</li><li><b>FOREIGN KEY … REFERENCES</b> – Wert muss existieren oder NULL sein.</li><li><b>ON DELETE CASCADE</b> löscht abhängige Zeilen mit.</li></ul>${PRE("CREATE TABLE kind (\n  pnr INT NOT NULL,\n  k_vorname VARCHAR(20) NOT NULL,\n  PRIMARY KEY (pnr, k_vorname),\n  CONSTRAINT fk_kind FOREIGN KEY (pnr)\n    REFERENCES personal(pnr) ON DELETE CASCADE\n);")}`, src:"Skript · Constraints"},
+  {h:"ALTER, DROP, INSERT, UPDATE, DELETE", html:`${PRE("ALTER TABLE personal ADD plz INT;\nINSERT INTO personal (pnr, name, vorname, geh_stufe, abt_nr, krankenkasse)\n  VALUES (240, 'Neumann', 'Lena', 'it2', 'd14', 'tkk');\nUPDATE praemie SET p_betrag = p_betrag * 1.1 WHERE p_betrag > 650;\nDELETE FROM kind WHERE k_geb < 2000;")}
+<p><b>Vorsicht:</b> UPDATE und DELETE ohne WHERE treffen jede Zeile – ohne Rückfrage und ohne Rückgängig. Vorher mit SELECT prüfen.</p>`, src:"Skript · DML"}],
+ flash:[
+  {q:"CHAR oder VARCHAR?", a:"CHAR hat feste Länge (wird aufgefüllt), VARCHAR variable Länge bis zur Obergrenze.", src:"Skript · Datentypen"},
+  {q:"Was bewirkt ON DELETE CASCADE?", a:"Wird der referenzierte Datensatz gelöscht, werden die abhängigen Datensätze mitgelöscht.", src:"Skript · Referential Constraints"},
+  {q:"Wie legt man einen zusammengesetzten Primärschlüssel an?", a:"Als eigene Klausel: PRIMARY KEY (a, b).", src:"Skript · Entity Integrity"},
+  {q:"Was passiert bei UPDATE ohne WHERE?", a:"Alle Zeilen der Tabelle werden geändert.", src:"Skript · DML"}],
+ quiz:[
+  {q:"Welcher Typ passt für Geldbeträge mit Cent?", opts:["DECIMAL(8,2)","INT","CHAR(8)"], ok:0, ex:"DECIMAL rechnet exakt mit festen Nachkommastellen.", src:"Skript · Datentypen"},
+  {q:"DELETE FROM kind WHERE k_geb < 2000 – wie viele Zeilen?", opts:["5","3","9"], ok:0, ex:"Fritz 1997, Ida 1999, Hans 1993, Klaus 1996, Gustav 1999.", src:"firma_db.pdf"},
+  {q:"Was prüft die referentielle Integrität?", opts:["Ein Fremdschlüssel verweist auf einen vorhandenen Primärschlüssel oder ist NULL","Primärschlüssel sind nie leer","Spalten haben feste Länge"], ok:0, ex:"Die zweite Antwort ist die Entity Integrity.", src:"Skript · Integrität"}],
+ tasks:[
+  {id:"d1", title:"Tabelle gehalt anlegen", src:"Skript · CREATE TABLE", quote:"Lege die Tabelle gehalt an.", text:"geh_stufe (3 Zeichen, Primärschlüssel), betrag (ganze Zahl).",
+   sol:"CREATE TABLE gehalt (\n  geh_stufe CHAR(3) NOT NULL,\n  betrag    INT,\n  PRIMARY KEY (geh_stufe)\n);", result:"Leere Tabelle mit 2 Spalten."},
+  {id:"d2", title:"Tabelle maschine mit Fremdschlüssel", src:"firma_db.pdf", quote:"mnr, name, pnr, ansch_datum, neuwert, zeitwert", text:"pnr verweist auf personal.",
+   sol:"CREATE TABLE maschine (\n  mnr INT NOT NULL,\n  name VARCHAR(30),\n  pnr INT,\n  ansch_datum DATE,\n  neuwert INT,\n  zeitwert INT,\n  PRIMARY KEY (mnr),\n  FOREIGN KEY (pnr) REFERENCES personal(pnr)\n);", result:"Tabelle mit Fremdschlüssel."},
+  {id:"d3", title:"Prämien erhöhen", src:"Skript · UPDATE", quote:"Ändern aller Beträge um 10 Prozent für alle, die bereits mehr als 650 Prämie erhalten.", text:"Wie viele Zeilen ändern sich?",
+   sol:"UPDATE praemie\nSET p_betrag = p_betrag * 1.1\nWHERE p_betrag > 650;", result:"1 Zeile: 700 (Hahn) wird 770."},
+  {id:"d4", title:"Kinder vor 2000 löschen", src:"Skript · DELETE", quote:"Löschen aller Kinder, deren Geburtsjahr < 2000 ist.", text:"Achtung: Die Tabelle heißt kind.",
+   sol:"DELETE FROM kind\nWHERE k_geb < 2000;", result:"5 Zeilen.", pit:"Im Skript steht „kinder“ – die Tabelle heißt kind."}]},
+
+"konzepte":{status:"fertig",
+ learn:[
+  {h:"Index", html:`<p>Ein <b>Index</b> ist eine zusätzliche, sortierte Struktur wie ein Stichwortverzeichnis. Suchen, Verknüpfen und Sortieren werden schneller; dafür kostet er Speicher und jede Änderung muss ihn mitpflegen. Für Primärschlüssel legen DBMS meist automatisch einen an.</p>${PRE("CREATE INDEX personal_name ON personal(name);\nDROP INDEX personal_name ON personal;")}`, src:"Skript · Indexe"},
+  {h:"Trigger", html:`<p>Ein <b>Trigger</b> ist eine gespeicherte Aktion, die bei INSERT, UPDATE oder DELETE an einer Tabelle automatisch läuft – <b>BEFORE</b> oder <b>AFTER</b>, pro Zeile (<code>FOR EACH ROW</code>, Zugriff auf OLD/NEW) oder pro Anweisung.</p>${PRE("CREATE TRIGGER praemie_aufraeumen\nAFTER DELETE ON personal\nFOR EACH ROW\n  DELETE FROM praemie WHERE praemie.pnr = OLD.pnr;")}
+<p>MySQL erlaubt seit 5.7 mehrere Trigger pro Ereignis und Zeitpunkt.</p>`, src:"Skript · Trigger"}],
+ flash:[
+  {q:"Was ist ein Index?", a:"Eine zusätzliche Datenstruktur, die Suchen und Sortieren beschleunigt, aber Speicher kostet und Änderungen verlangsamt.", src:"Skript · Indexe"},
+  {q:"Wann lohnt sich ein Index?", a:"Bei Spalten, nach denen oft gesucht, verknüpft oder sortiert wird.", src:"Skript · Indexe"},
+  {q:"Was ist ein Trigger?", a:"Eine gespeicherte Aktion, die bei INSERT/UPDATE/DELETE automatisch ausgeführt wird.", src:"Skript · Trigger"},
+  {q:"BEFORE oder AFTER?", a:"BEFORE läuft vor der Änderung (kann prüfen oder Werte ändern), AFTER danach.", src:"Skript · Trigger"}],
+ quiz:[
+  {q:"Was verlangsamt ein Index?", opts:["INSERT, UPDATE und DELETE","SELECT mit WHERE auf die Spalte","Gar nichts"], ok:0, ex:"Er muss bei jeder Änderung mitgepflegt werden.", src:"Skript · Indexe"},
+  {q:"Warum ist es ungeschickt, im Trigger beim Löschen eines Mitarbeiters seine Maschinen zu löschen?", opts:["Die Maschinen existieren weiter – Inventar ginge verloren","Trigger dürfen nicht löschen","Maschinen haben keinen Schlüssel"], ok:0, ex:"Besser pnr auf NULL setzen oder neu zuordnen.", src:"Skript · Trigger-Beispiel"},
+  {q:"Worauf greift ein FOR-EACH-ROW-Trigger zu?", opts:["OLD und NEW der jeweiligen Zeile","Nur auf die ganze Tabelle","Auf nichts"], ok:0, ex:"OLD TABLE/NEW TABLE gehören zu Triggern pro Anweisung.", src:"Skript · Trigger"}],
+ tasks:[
+  {id:"k1", title:"Index anlegen", src:"Skript · Indexe", quote:"Anlegen eines Index für die Suche nach Namen von Personal.", text:"Danach wieder löschen.",
+   sol:"CREATE INDEX personal_name ON personal(name);\nDROP INDEX personal_name ON personal;", result:"Suche nach Namen wird schneller; Abfragen bleiben unverändert."},
+  {id:"k2", kind:"text", title:"Musterklausur 5b: Indexe beschreiben", src:"Musterklausur · Aufgabe 5b (2 P)", quote:"Beschreiben Sie Indexe.", text:"Zwei Punkte: Was und wozu, plus Nachteil.",
+   sol:"Zusätzliche Datenstruktur zu einer oder mehreren Spalten, die Suchen, Sortieren und JOINs beschleunigt (wie ein Stichwortverzeichnis). Kostet Speicher und verlangsamt Änderungen, weil er mitgepflegt wird.", result:"2 P: Zweck + Kosten."},
+  {id:"k3", kind:"text", title:"Musterklausur 5c: Trigger beschreiben", src:"Musterklausur · Aufgabe 5c (2 P)", quote:"Beschreiben Sie Trigger.", text:"Ereignis, Zeitpunkt, Einsatz.",
+   sol:"In der Datenbank gespeicherte Prozedur, die automatisch bei INSERT, UPDATE oder DELETE an einer Tabelle ausgeführt wird – vorher oder nachher, pro Zeile oder pro Anweisung. Einsatz: Regeln prüfen, abhängige Daten anpassen, protokollieren.", result:"2 P: Definition + Beispiel."}]},
+
+"klausur":{status:"fertig",
+ learn:[
+  {h:"Aufbau und Zeitplan", html:`<p>60 Minuten, 55 Punkte, bestanden ab 50 %. Der Lösungsweg muss erkennbar sein; nur die ausgeteilte Datenbank ist erlaubt. Die SQL-Aufgaben der Musterklausur nutzen das FH-Abbild, die echte Klausur die Firmen-DB.</p>
+${TB(["Aufgabe","Thema","Punkte","Zeit"],[["1","ER-Diagramm, Tabellen","15","15 min"],["2","Schlüsselkandidaten","5","5 min"],["3","Normalformen","5","5 min"],["4","SQL","22","22 min"],["5","CREATE TABLE, Index, Trigger","8","8 min"]])}
+<div data-timer="60"></div>`, src:"Musterklausur.pdf"},
+  {h:"So gehst du vor", html:`<ol><li>Erst alles überfliegen, mit der sicheren Aufgabe beginnen.</li><li>Bei SQL zuerst Tabellen und JOIN-Pfad notieren, dann schreiben.</li><li>Texte in Anführungszeichen, Bedingungen vollständig, COUNT bei LEFT JOIN über die rechte Tabelle.</li><li>Am Ende jede Abfrage gegen die Frage lesen.</li></ol>`, src:"Skript · Strategie"}],
+ flash:[
+  {q:"Wie viele Punkte bringt der SQL-Teil?", a:"22 von 55.", src:"Musterklausur.pdf"},
+  {q:"Ab wie viel Prozent ist die Klausur bestanden?", a:"Ab 50 %.", src:"Skript · Organisation"},
+  {q:"Welche Datenbank nutzt die echte Klausur?", a:"Die Firmen-DB (die Musterklausur nutzt das FH-Abbild).", src:"Musterklausur.pdf"}],
+ quiz:[
+  {q:"Welche FH-Tabelle verbindet Dozenten mit Veranstaltungen?", opts:["LIEST","BETREUT","PRUEFUNG"], ok:0, ex:"LIEST(PIN, VERANSTALTUNG_ID, Aktuell).", src:"fhw-datenbanken-abbild.pdf"},
+  {q:"Wer stellt in PRUEFUNG die Prüfung?", opts:["MIT_PIN","PIN","STUDIENLEISTUNG_ID"], ok:0, ex:"PIN ist der Student, MIT_PIN der prüfende Mitarbeiter.", src:"fhw-datenbanken-abbild.pdf"}],
+ tasks:[
+  {id:"k1a", kind:"text", title:"1a: ER-Diagramm (12 P)", src:"Musterklausur · 1a", quote:"Erstellen Sie ein ER-Diagramm in Chen-Notation … künstlicher Schlüssel.", text:"Marcos Spielesammlung (siehe ER-Modell, Aufgabe 3).", sol:"Spiel, Publisher, Land, Plattform, Version, Rollenspiel, Actionspiel; IS-A; Publisher 1–n Spiel, Land 1–n Publisher, Spiel n–m Land, Spiel n–m Version, Plattform 1–n Version.", result:"Alle Entities, Attribute, Schlüssel, IS-A und Kardinalitäten."},
+  {id:"k1b", kind:"text", title:"1b: Tabellennamen (3 P)", src:"Musterklausur · 1b", quote:"Schreiben Sie alle Tabellennamen auf.", text:"Aus 1a.", sol:"Spiel, Publisher, Land, Plattform, Version, Rollenspiel, Actionspiel, EntwickeltIn, VerfuegbarAuf.", result:"9 Tabellen."},
+  {id:"k2", kind:"text", title:"2: Schlüsselkandidaten (5 P)", src:"Musterklausur · 2", quote:"R1 = {A,B,C,D,E}; C → A, (B,C) → E, E → A, A → D", text:"Alle Schlüsselkandidaten.", sol:"{B, C} – B und C stehen nie rechts, ihre Hülle ist die ganze Relation.", result:"(B, C)"},
+  {id:"k3a", kind:"text", title:"3a: Normalform (3 P)", src:"Musterklausur · 3a", quote:"Wenn (B,C) der Schlüssel ist, in welcher Normalform …", text:"Mit Begründung.", sol:"Nur 1NF: C → A ist eine Abhängigkeit von einem Schlüsselteil (verletzt 2NF).", result:"1NF"},
+  {id:"k3b", kind:"text", title:"3b: 3. Normalform (2 P)", src:"Musterklausur · 3b", quote:"Bringen Sie die Relation in die 3. NF.", text:"Zerlegung.", sol:"R1(B, C, E) · R2(C, A) · R3(E, A) · R4(A, D)", result:"4 Relationen."},
+  {id:"k4a", title:"4a: zweiter Buchstabe e (3 P)", src:"Musterklausur · 4a", quote:"Finden Sie alle Personen die ein „e“ als zweiten Buchstaben im Namen haben.", text:"FH-Abbild, Tabelle PERSON.", sol:"SELECT *\nFROM PERSON\nWHERE NNAME LIKE '_e%';", result:"Alle Personen mit e an zweiter Stelle des Nachnamens."},
+  {id:"k4b", title:"4b: Krankenkassen (3 P)", src:"Musterklausur · 4b", quote:"Geben Sie alle Krankenkassen ohne Doppelung aus. (Group By ist nicht erlaubt)", text:"DISTINCT.", sol:"SELECT DISTINCT k.KK_NAME\nFROM PERSON p\nJOIN KRANKENKASSE k ON p.KRANKENKASSE_ID = k.KRANKENKASSE_ID;", result:"Jede genutzte Krankenkasse einmal."},
+  {id:"k4c", title:"4c: Vorlesungen pro Dozent (3 P)", src:"Musterklausur · 4c", quote:"Geben Sie alle Dozenten aus mit der Anzahl der gehaltenen Vorlesungen.", text:"Auch Dozenten mit 0.", sol:"SELECT p.VNAME, p.NNAME, COUNT(l.VERANSTALTUNG_ID) AS anzahl\nFROM DOZENT d\nJOIN PERSON p ON p.PIN = d.PIN\nLEFT JOIN LIEST l ON l.PIN = d.PIN\nGROUP BY p.PIN, p.VNAME, p.NNAME;", result:"Eine Zeile pro Dozent."},
+  {id:"k4d", title:"4d: aok und Klausuren ab Semester 3 (4 P)", src:"Musterklausur · 4d", quote:"… von Personen gehalten werden die in der aok versichert sind und mindestens eine Klausur für die Semester 3 und höher gestellt haben. Nutzen Sie den In-Operator mit einer Subquery.", text:"Annahme: „Semester“ ist die Spalte in PRUEFUNG.",
+   sol:"SELECT v.VERANSTALTUNG_BEZ\nFROM VERANSTALTUNG v\nJOIN LIEST l ON l.VERANSTALTUNG_ID = v.VERANSTALTUNG_ID\nWHERE l.PIN IN (SELECT p.PIN FROM PERSON p\n                JOIN KRANKENKASSE k ON k.KRANKENKASSE_ID = p.KRANKENKASSE_ID\n                WHERE k.KK_NAME = 'aok')\n  AND l.PIN IN (SELECT pr.MIT_PIN FROM PRUEFUNG pr\n                WHERE pr.Semester >= 3);", result:"Alle passenden Veranstaltungen."},
+  {id:"k4e", title:"4e: BAföG-Statistik (3 P)", src:"Musterklausur · 4e", quote:"kleinster Wert, größter Wert, durchschnittlicher Wert", text:"Tabelle STUDENT.", sol:"SELECT MIN(BAFOEG) AS kleinster, MAX(BAFOEG) AS groesster, AVG(BAFOEG) AS durchschnitt\nFROM STUDENT;", result:"1 Zeile."},
+  {id:"k4f", title:"4f: alphabetisch (3 P)", src:"Musterklausur · 4f", quote:"Ordnen Sie die Personen alphabetisch erst nach Name, dann nach Vorname.", text:"", sol:"SELECT NNAME, VNAME\nFROM PERSON\nORDER BY NNAME, VNAME;", result:"Alle Personen sortiert."},
+  {id:"k4g", title:"4g: SonstMit und Assistenten (3 P)", src:"Musterklausur · 4g", quote:"Geben Sie eine Tabelle aus mit allen SonstMit und Assistenten.", text:"Zwei Gruppen untereinander.", sol:"SELECT p.PIN, p.VNAME, p.NNAME FROM PERSON p JOIN SONST_MIT s ON s.PIN = p.PIN\nUNION\nSELECT p.PIN, p.VNAME, p.NNAME FROM PERSON p JOIN ASSISTENT a ON a.PIN = p.PIN;", result:"Beide Gruppen in einer Liste."},
+  {id:"k5a", title:"5a: CREATE TABLE Mitarbeiter (4 P)", src:"Musterklausur · 5a", quote:"Schreiben Sie auf wie die Tabelle Mitarbeiter erstellt werden könnte.", text:"FH-Abbild.", sol:"CREATE TABLE MITARBEITER (\n  PIN INT NOT NULL,\n  GEHALTSSTUFE_ID INT,\n  KUERZEL CHAR(4),\n  TITEL VARCHAR(40),\n  PRIMARY KEY (PIN),\n  FOREIGN KEY (PIN) REFERENCES PERSON(PIN),\n  FOREIGN KEY (GEHALTSSTUFE_ID) REFERENCES GEHALTSSTUFE(GEHALTSSTUFE_ID)\n);", result:"Spalten, Primärschlüssel, zwei Fremdschlüssel."},
+  {id:"k5b", kind:"text", title:"5b: Indexe (2 P)", src:"Musterklausur · 5b", quote:"Beschreiben Sie Indexe.", text:"", sol:"Zusätzliche Struktur, beschleunigt Suchen/Sortieren/JOINs; kostet Speicher und verlangsamt Änderungen.", result:"2 P"},
+  {id:"k5c", kind:"text", title:"5c: Trigger (2 P)", src:"Musterklausur · 5c", quote:"Beschreiben Sie Trigger.", text:"", sol:"Automatisch bei INSERT/UPDATE/DELETE ausgeführte gespeicherte Aktion, BEFORE oder AFTER, pro Zeile oder Anweisung.", result:"2 P"}]},
+
+"referenz":{status:"fertig",
+ learn:[
+  {h:"Firmen-DB: personal", html:TB(["pnr","name","vorname","geh_stufe","abt_nr","krankenkasse"],[["123","Lehmann","Karl","it3","d13","aok"],["124","Meier","Richard","it5","d13","aok"],["125","Wutschke","Oskar","it3","d13","aok"],["126","Schroeder","Karl-Heinz","it4","d13","aok"],["127","Ehlert","Siegfried","it1","d15","kkh"],["133","Schulz","Harry","it1","d13","aok"],["134","Meier","Gerd","it5","d11","tkk"],["135","Tietze","Lutz","it2","d13","tkk"],["137","Haase","Gert","it1","d11","kkh"],["156","Hartmann","Juergen","it1","d14","bek"],["157","Schultze","Hans","it1","d14","aok"],["159","Osswald","Petra","it2","d15","bak"],["167","Krause","Gustav","it3","d12","dak"],["168","Hahn","Egon","it4","d11","bek"],["227","Wagner","Walter","it2","d13","dak"],["234","Krohn","August","it4","d13","aok"]]), src:"firma_db.pdf"},
+  {h:"Firmen-DB: maschine, abteilung, gehalt", html:TB(["mnr","name","pnr","ansch_datum","neuwert","zeitwert"],[["1","Bohrmaschine","123","1999-02-01","30000","15000"],["2","Bohrmaschine","123","2002-07-01","30000","18000"],["3","Fraesmaschine","124","1998-01-04","40000","10000"],["11","Hobelmaschine","127","2002-01-15","29000","19000"],["12","Drehbank","126","1999-08-01","31000","21000"],["14","Hobelmaschine","123","1998-11-01","32000","22000"],["16","Drehbank","134","2001-11-25","32000","23000"],["17","Bohrmaschine","127","2003-02-01","31000","25000"]])
+   +TB(["abt_nr","name"],[["d11","Verwaltung"],["d12","Projektierung"],["d13","Produktion"],["d14","Lagerung"],["d15","Verkauf"]])+TB(["geh_stufe","betrag"],[["it1","2523"],["it2","2873"],["it3","3027"],["it4","3341"],["it5","3782"]]), src:"firma_db.pdf"},
+  {h:"Firmen-DB: praemie und kind", html:TB(["pnr","p_betrag"],[["227","550"],["227","610"],["227","250"],["168","600"],["168","700"],["124","250"],["234","600"],["234","500"],["127","300"]])
+   +TB(["pnr","k_name","k_vorname","k_geb"],[["167","Krause","Fritz","1997"],["167","Krause","Ida","1999"],["123","Lehmann","Sven","2002"],["123","Lehmann","Karl","2004"],["168","Hahn","Hans","1993"],["133","Wendler","Klaus","1996"],["124","Meier","Gustav","1999"],["124","Meier","Susi","2002"],["124","Meier","Dirk","2004"]]), src:"firma_db.pdf"},
+  {h:"FH-Abbild: wichtige Tabellen", html:TB(["Tabelle","Spalten"],[["PERSON","PIN, GESCHLECHT, KRANKENKASSE_ID, VNAME, NNAME, GEBDAT"],["KRANKENKASSE","KRANKENKASSE_ID, KK_NAME"],["STUDENT","PIN, FACHRICHTUNG_ID, FACHSEM, VERWSEM, BAFOEG"],["MITARBEITER","PIN, GEHALTSSTUFE_ID, KUERZEL, TITEL"],["DOZENT · SONST_MIT · ASSISTENT","PIN (+ FACHSCHAFT_ID bzw. AUFGABE_ID)"],["LIEST","PIN, VERANSTALTUNG_ID, Aktuell"],["VERANSTALTUNG","VERANSTALTUNG_ID, VERANSTTYP_ID, VERANSTALTUNG_BEZ"],["PRUEFUNG","STUDIENLEISTUNG_ID, PIN, Semester, MIT_PIN, TEILNAHME, NOTE"],["GEHALTSSTUFE","GEHALTSSTUFE_ID, GS_KUERZEL, GEHALT, WEIHNACHTSGELD"]])+`<p class="note">Im FH-Abbild ist DATE als „Datum und Uhrzeit“ erklärt – DATE speichert nur das Datum.</p>`, src:"fhw-datenbanken-abbild.pdf"},
+  {h:"SQL-Spickzettel", html:PRE("SELECT [DISTINCT] spalten | Aggregate\nFROM tabelle AS t\n  [LEFT] JOIN andere AS a ON t.x = a.x\nWHERE bedingung            -- AND vor OR, Text in ' '\nGROUP BY spalten\nHAVING gruppenbedingung\nORDER BY spalte [ASC|DESC];\n\nLIKE '_e%'   BETWEEN 1 AND 5   IN (…)   IS NULL\nUNION [ALL] · EXCEPT · INTERSECT\nINSERT INTO t (a, b) VALUES (…);\nUPDATE t SET a = … WHERE …;\nDELETE FROM t WHERE …;"), src:"Skript · Kapitel 5"}],
+ flash:[
+  {q:"Wie viele Zeilen hat personal?", a:"16.", src:"firma_db.pdf"},
+  {q:"Welche Abteilung hat die meisten Mitarbeiter?", a:"d13 Produktion mit 8.", src:"firma_db.pdf"},
+  {q:"Welche Spalten verbinden personal und gehalt?", a:"personal.geh_stufe = gehalt.geh_stufe.", src:"firma_db.pdf"}],
+ quiz:[
+  {q:"Welche Maschine hat den höchsten Neuwert?", opts:["Fraesmaschine (40000)","Drehbank (32000)","Bohrmaschine (31000)"], ok:0, ex:"mnr 3, Neuwert 40000.", src:"firma_db.pdf"},
+  {q:"Wer hat die meisten Prämien-Einträge?", opts:["Wagner (227) mit 3","Hahn (168) mit 2","Ehlert (127) mit 1"], ok:0, ex:"550, 610 und 250.", src:"firma_db.pdf"},
+  {q:"Wie heißt Abteilung d12 in der Datenbank?", opts:["Projektierung","Projektleitung","Planung"], ok:0, ex:"Das Skript schreibt „Projektleitung“ – maßgeblich ist die Datenbank.", src:"firma_db.pdf"}],
+ tasks:[]}
+};
+/* Zusätzliche Inhalte für „Abfragen (DQL)“: alle Aufgaben aus Arbeitsbogen und Zusatzblatt */
+const DQL_EXTRA={
+ learn:[
+  {h:"Mehrere Bedingungen", html:`<p><b>AND</b> bindet stärker als <b>OR</b>. Klammern setzen, wenn OR zuerst gelten soll. <code>krankenkasse = 'kkh' OR 'tkk'</code> läuft ohne Fehler, liefert aber nur kkh – die Spalte muss wiederholt werden.</p>${PRE("WHERE (krankenkasse = 'aok' OR krankenkasse = 'tkk')\n  AND geh_stufe = 'it1'")}`, src:"Skript · erweiterter WHERE-Teil"},
+  {h:"Muster und fehlende Werte", html:`<p><code>LIKE</code> mit <code>%</code> (beliebig viele Zeichen) und <code>_</code> (genau eins). NULL vergleicht man nur mit <code>IS NULL</code>; <code>= NULL</code> ist nie wahr.</p>${PRE("WHERE name LIKE '_e%'     -- Lehmann, Meier, Meier\nWHERE krankenkasse IS NULL")}`, src:"Skript · LIKE, NULL"}],
+ quiz:[
+  {q:"Wie viele Zeilen liefert WHERE neuwert <= 30000?", opts:["3","1","8"], ok:0, ex:"Hobelmaschine 29000 und zwei Bohrmaschinen mit genau 30000.", src:"erwartungshorizont … aufgabe3.pdf · 2a"}],
+ tasks:[
+  {id:"1c", title:"KKH und TKK", src:"arbeitsbogen 3.pdf · Aufgabe 1c", quote:"Wer von uns ist bei der kkh oder der tkk versichert?", text:"Zeige Nachname, Vorname und Krankenkasse. Du brauchst zwei Bedingungen in einem WHERE.", beispiel:{text:"Zwei Genres:", sql:"SELECT titel FROM buch\nWHERE genre = 'Krimi' OR genre = 'Thriller';"},
+   sol:"SELECT name, vorname, krankenkasse\nFROM firma.personal\nWHERE krankenkasse = 'kkh' OR krankenkasse = 'tkk';", result:"4 Zeilen", rows:[["Ehlert","Siegfried","kkh"],["Meier","Gerd","tkk"],["Tietze","Lutz","tkk"],["Haase","Gert","kkh"]], cols:["name","vorname","krankenkasse"], pit:"krankenkasse = 'kkh' OR 'tkk' liefert nur die kkh-Zeilen."},
+  {id:"2b", title:"Drehbank nach 2000", src:"arbeitsbogen 3.pdf · Aufgabe 2b", quote:"Welche Drehbank wurde nach dem Jahr 2000 angeschafft und was ist sie heute noch wert?", text:"Zeige alle Spalten. Du brauchst zwei Bedingungen.", beispiel:{text:"Bücher eines Autors nach 2010:", sql:"SELECT * FROM buch\nWHERE autor = 'Funke' AND jahr > 2010;"},
+   sol:"SELECT *\nFROM firma.maschine\nWHERE name = 'Drehbank' AND ansch_datum >= '2001-01-01';", result:"1 Zeile", rows:[["16","Drehbank","134","2001-11-25","32000","23000"]], cols:["mnr","name","pnr","ansch_datum","neuwert","zeitwert"], pit:"Datum ohne Anführungszeichen oder im falschen Format."},
+  {id:"z2", title:"Ausmusterung", src:"zusatzaufgabe 3.pdf · Z2", quote:"Unsere Maschinen schreiben wir 30 Jahre lang ab. In welchem Jahr dürfen wir welche Maschine ausmustern?", text:"Nutze YEAR() und rechne.", beispiel:{text:"Erscheinungsjahr plus 10:", sql:"SELECT titel, jahr + 10 AS jubilaeum FROM buch;"},
+   sol:"SELECT name, YEAR(ansch_datum) + 30 AS ausmusterung\nFROM firma.maschine\nORDER BY ausmusterung;", result:"8 Zeilen: 2028 Fraesmaschine, Hobelmaschine · 2029 Bohrmaschine, Drehbank · 2031 Drehbank · 2032 Bohrmaschine, Hobelmaschine · 2033 Bohrmaschine."}]
+};
+MODULES.forEach(m=>{ const c=MOD_CONTENT[m.id]; if(c) Object.assign(m,c); });
+(()=>{ const m=MODULES.find(x=>x.id==="sql-dql"); if(!m) return; m.learn.push(...DQL_EXTRA.learn); m.quiz.push(...DQL_EXTRA.quiz); m.tasks.push(...DQL_EXTRA.tasks); })();
 
 /* Baum: Kategorien in Lernreihenfolge (1 = unten am Stamm) */
 const CATS = [
@@ -1588,7 +1846,7 @@ function togglePop(popId,btnId,render){
 function storeNote(){
   return syncState==="konto" ? "Gespeichert in deinem Lernprofil, verknüpft mit deinem Claude-Konto. Nur du kannst es sehen."
        : syncState==="fehler" ? "Das Lernprofil ist gerade nicht erreichbar. Änderungen bleiben in diesem Browser und werden später übertragen."
-       : "Gespeichert nur in diesem Browser. Auf der veröffentlichten Seite wird dein Lernprofil mit deinem Claude-Konto verknüpft.";
+       : (()=>{ try{ if(offClaude()) return "Gespeichert in diesem Browser. Mit einem Sync-Code (Einstellungen → Lernen) lernst du auf weiteren Geräten weiter."; }catch(e){} return "Gespeichert nur in diesem Browser. Auf der veröffentlichten Seite wird dein Lernprofil mit deinem Claude-Konto verknüpft."; })();
 }
 
 /* =====================================================================
@@ -1599,7 +1857,12 @@ function showOnboarding(){
   onboard.innerHTML=`<form class="dialog" id="obForm" novalidate>
     <p class="eyebrow" style="margin:0">Willkommen</p>
     <h2>Lege dein Lernprofil an</h2>
-    <p>Unter deinem Profil werden Lernstand, abgehakte Begriffe, Lernzeit und Einstellungen gespeichert. So findest du alles beim nächsten Öffnen wieder.</p>
+    <p>Hier lernst du alles für die Klausur „Einführung in Datenbanken“:</p>
+    <ul class="ob-list"><li><b>Lernpfad:</b> ein Heft mit 40 Seiten von den Grundlagen bis zur Musterklausur, mit Aufgaben und Notizseite.</li>
+      <li><b>Begriffs-Baum:</b> 44 Fachbegriffe; was du verstanden hast, wächst am Baum.</li>
+      <li><b>Tests und Erfolge:</b> täglicher und wöchentlicher Test, Titel und Teile für deinen Avatar.</li>
+      <li><b>Freunde:</b> Rangliste mit Freundescode – freiwillig.</li></ul>
+    <p class="note">Lernstand, abgehakte Begriffe, Lernzeit und Einstellungen werden unter deinem Profil gespeichert. <a href="#recht" data-ob-legal>Datenschutz</a></p>
     <div class="set-row"><label class="lbl" for="obName">Wie sollen wir dich nennen?</label><input class="field" id="obName" maxlength="40" autocomplete="nickname" placeholder="Vorname oder Spitzname" required></div>
     <div class="set-row"><label class="lbl" for="obExam">Klausurtermin (optional)</label><input class="field" id="obExam" type="date"></div>
     <div class="store-note"><span aria-hidden="true">🔒</span><span>${esc(storeNote())} Ein Passwort brauchst du nicht.</span></div>
@@ -1609,6 +1872,7 @@ function showOnboarding(){
   onboard.hidden=false;
   const f=onboard.querySelector("#obForm");
   setTimeout(()=>f.querySelector("#obName").focus(),50);
+  const lg=f.querySelector("[data-ob-legal]"); if(lg) lg.onclick=()=>{ onboard.hidden=true; setTimeout(()=>{ if(!S.profile) showOnboarding(); },60000); };
   f.onsubmit=e=>{
     e.preventDefault();
     const name=f.querySelector("#obName").value.trim();
@@ -2345,6 +2609,23 @@ function renderModule(m,tab){
 }
 function panelLearn(m,p){
   p.innerHTML=m.learn.map(b=>`<section class="block"><h2>${b.h}</h2>${b.html}${b.src?`<span class="chip src" style="margin-top:6px">${esc(b.src)}</span>`:""}</section>`).join("");
+  p.querySelectorAll("[data-timer]").forEach(initExamTimer);
+}
+/* Klausur-Timer: läuft weiter, auch wenn man zwischendurch eine andere Seite öffnet */
+let examTimer=ls.get("dbl-examtimer",null), examTick=null;
+function initExamTimer(el){
+  const total=(+el.dataset.timer||60)*60;
+  el.className="exam-timer";
+  const left=()=>{ if(!examTimer) return total; const run=examTimer.start?(Date.now()-examTimer.start)/1000:0; return Math.max(0,Math.round(examTimer.rest-run)); };
+  const draw=()=>{ if(!el.isConnected){ clearInterval(examTick); return; } const r=left(), on=!!(examTimer&&examTimer.start);
+    el.innerHTML=`<div class="et-time ${r<=300?"low":""}" aria-live="off">${String(Math.floor(r/60)).padStart(2,"0")}:${String(r%60).padStart(2,"0")}</div>
+      <div class="row"><button class="btn primary small" data-et="go">${on?"Pause":r<total?"Weiter":"Probeklausur starten"}</button><button class="btn small" data-et="reset">Zurücksetzen</button></div>
+      <p class="note">${on?"Die Zeit läuft. Bearbeite die Aufgaben unter „Aufgaben“ – auf Papier, wie in der Klausur.":r===0?"Zeit ist um. Vergleiche jetzt mit den Musterlösungen.":"60 Minuten wie in der echten Klausur."}</p>`;
+    el.querySelector('[data-et="go"]').onclick=()=>{ haptic("tap"); if(on){ examTimer={rest:left(),start:0}; } else { examTimer={rest:left()||total,start:Date.now()}; } ls.set("dbl-examtimer",examTimer); draw(); };
+    el.querySelector('[data-et="reset"]').onclick=()=>{ examTimer=null; ls.set("dbl-examtimer",null); haptic("tap"); draw(); };
+    if(on && r===0){ examTimer={rest:0,start:0}; ls.set("dbl-examtimer",examTimer); toast("Die 60 Minuten sind um","Vergleiche jetzt mit den Musterlösungen.","win"); haptic("goal"); }
+  };
+  draw(); clearInterval(examTick); examTick=setInterval(draw,1000);
 }
 function panelFlash(m,p){
   let i=0;
@@ -2376,22 +2657,23 @@ function panelQuiz(m,p){
     })});
 }
 function panelTasks(m,p){
-  p.innerHTML=m.tasks.map(t=>`<section class="block" data-t="${t.id}">
+  if(!m.tasks.length){ p.innerHTML=`<div class="block"><p>In diesem Bereich gibt es keine eigenen Aufgaben. Die Tabellen und der Spickzettel hier helfen dir bei den Aufgaben der anderen Bereiche und im Lernpfad.</p></div>`; return; }
+  p.innerHTML=m.tasks.map(t=>{ const txt=t.kind==="text"; return `<section class="block" data-t="${t.id}">
     <div class="task-head"><h2>${esc(t.title)}</h2><span class="chip src">${esc(t.src)}</span></div>
-    <p class="quote">„${esc(t.quote)}“</p><p>${esc(t.text)}</p>
-    <details class="example"><summary>Ähnliches Beispiel ansehen</summary>${exBox("new",t.beispiel)}</details>
-    <label for="sql-${m.id}-${t.id}" class="eyebrow" style="display:block;margin-top:14px">Deine Abfrage</label>
-    <textarea class="sql" id="sql-${m.id}-${t.id}" spellcheck="false" placeholder="SELECT …"></textarea>
+    <p class="quote">„${esc(t.quote)}“</p>${t.text?`<p>${esc(t.text)}</p>`:""}
+    ${t.beispiel?`<details class="example"><summary>Ähnliches Beispiel ansehen</summary>${exBox("new",t.beispiel)}</details>`:""}
+    <label for="sql-${m.id}-${t.id}" class="eyebrow" style="display:block;margin-top:14px">${txt?"Deine Lösung":"Deine Abfrage"}</label>
+    <textarea class="sql${txt?" txt":""}" id="sql-${m.id}-${t.id}" spellcheck="${txt}" placeholder="${txt?"Notiere deine Lösung, gern auch zuerst auf Papier oder im Lernpfad-Heft …":"SELECT …"}"></textarea>
     <div class="row" style="margin-top:8px"><button class="btn primary" data-show>Lösung zeigen</button>
       ${S.progress[`${m.id}:t${t.id}`]?'<span class="done-mark">erledigt</span>':''}</div>
     <div class="solution" hidden>
-      <h3>Musterlösung</h3><pre>${esc(t.sol)}</pre>
+      <h3>Musterlösung</h3>${txt?`<div class="sol-text">${t.sol}</div>`:`<pre>${esc(t.sol)}</pre>`}
       <p><b>Erwartetes Ergebnis:</b> ${esc(t.result)}</p>
       ${t.rows?`<div class="tbl"><table><tr>${t.cols.map(c=>`<th>${c}</th>`).join("")}</tr>${t.rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</table></div>`:""}
       ${t.pit?`<div class="hint"><b>Typischer Fehler:</b> ${esc(t.pit)}</div>`:""}
-      <span class="chip src" style="margin-top:10px">erwartungshorizont … aufgabe3.pdf</span>
+      <span class="chip src" style="margin-top:10px">${esc(m.id==="sql-dql"&&!txt?"erwartungshorizont … aufgabe3.pdf":t.src)}</span>
       <div class="row" style="margin-top:12px"><button class="btn good" data-ok>Hatte ich richtig</button><button class="btn" data-again>Nochmal üben</button></div>
-    </div></section>`).join("");
+    </div></section>`; }).join("");
   p.querySelectorAll("[data-t]").forEach(sec=>{
     const key=`${m.id}:t${sec.dataset.t}`;
     sec.querySelector("[data-show]").onclick=()=>sec.querySelector(".solution").hidden=false;
