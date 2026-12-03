@@ -1229,7 +1229,8 @@ const VERSIONS = [
   {nr:37, date:"2026-12-03", text:"Impressum und Datenschutz zu einer kurzen Seite „Hinweise & Datenschutz“ für den Freundeskreis zusammengefasst, ohne Platzhalter. Die Seite wird von Suchmaschinen nicht mehr aufgenommen."},
   {nr:38, date:"2026-12-03", text:"Freunde neu: Einladen per WhatsApp, Teilen-Menü oder kopiertem Text; wer den Link annimmt, steht automatisch bei beiden in der Rangliste. Einladungen zeigen Name und Avatar. Fehler behoben, durch den Freunde auf der veröffentlichten Seite nie geladen wurden. Im Herbst leuchten gesuchte Begriffe im Baum weiß statt rot."},
   {nr:39, date:"2026-12-03", text:"Statt des roten Pfeils leuchtet ein anderer Baum beim Darüberfahren jetzt wie ein gesuchter Begriff: Strahl nach oben und ein Umriss, der nach außen pulsiert. Im Herbst in Weiß."},
-  {nr:40, date:"2026-12-03", text:"Im Winter leuchtet beim Darüberfahren der Umriss von Stamm und Ästen statt der kahlen Krone. Nachts strahlen Suchtreffer und Baum-Leuchten heller."}
+  {nr:40, date:"2026-12-03", text:"Im Winter leuchtet beim Darüberfahren der Umriss von Stamm und Ästen statt der kahlen Krone. Nachts strahlen Suchtreffer und Baum-Leuchten heller."},
+  {nr:41, date:"2026-12-03", text:"Gesuchte Begriffe zeigen keinen Strahl mehr nach oben, nur noch den pulsierenden Rahmen."}
 ];
 
 /* =====================================================================
@@ -3435,8 +3436,6 @@ function treeBodySVG(T,interactive,withLabels=true){
     if(b.kind==="slot") return `<line class="petiole" x1="${b.ax.toFixed(1)}" y1="${b.ay.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${cy.toFixed(1)}"/>
         <g class="tl slot" transform="translate(${b.x.toFixed(1)},${b.y.toFixed(1)})"><g class="tlin"><rect width="${b.w.toFixed(1)}" height="${b.h}" rx="${b.h/2}"/><text x="32" y="${b.h/2+9}">${b.label}</text></g></g>`;
     const t=TERMS[b.id], st=stateOf(b.id);
-    if(interactive&&isHit(t)){ const hh=beamH(b), cx=b.x+b.w/2;
-      beams+=`<g class="beam"><rect x="${(cx-16).toFixed(0)}" y="${(b.y-hh).toFixed(0)}" width="32" height="${hh.toFixed(0)}" rx="16" fill="url(#gBeam)" filter="url(#fGlow)"/></g>`; }
     const attrs=interactive?`data-term="${b.id}" role="button" aria-label="${esc(t.t)}"`:"";
     return `<line class="petiole ${st}" x1="${b.ax.toFixed(1)}" y1="${b.ay.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${cy.toFixed(1)}"/>
         ${interactive&&isHit(t)?`<rect class="hit-pulse" x="${b.x.toFixed(1)}" y="${b.y.toFixed(1)}" width="${b.w.toFixed(1)}" height="${b.h}" rx="${b.h/2}" filter="url(#fGlow)"/>`:""}
