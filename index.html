@@ -432,6 +432,9 @@ th{background:var(--code-bg);font-weight:500;font-family:var(--font-mono);font-s
 /* Quellenangaben ausgeblendet */
 .chip.src,.sources{display:none!important}
 /* Suchtreffer: leuchtender Ring und pulsierender Strahl */
+/* Herbst: rotes Leuchten geht im orangen Laub unter, deshalb weiß */
+.treebox[data-season="herbst"] svg{--hit:#ffffff;--hit-soft:#fffdf6}
+.treebox[data-season="herbst"] .tl.hit text{fill:#5a3410}
 .hit-ring{fill:none;stroke:var(--hit);stroke-width:7;animation:hitRing 1.8s ease-in-out infinite}
 .beam rect{transform-box:fill-box;transform-origin:50% 100%;animation:hitBeam 1.8s ease-in-out infinite}
 @keyframes hitRing{50%{stroke-width:12;opacity:.7}}
@@ -567,6 +570,19 @@ main.hero-page .start-wrap{min-height:auto;justify-content:flex-start}
 .profile-head{display:flex;align-items:center;gap:12px}
 .profile-head .avatar-svg{border-radius:50%}
 .friend-row .avatar-svg{border-radius:50%;flex:none}
+.friend-row .fr-main{display:grid;line-height:1.25;min-width:0}
+.friend-row .fr-main small{color:var(--muted);font-size:12px}
+.friend-row .fr-pct{font:600 14px var(--font-mono);margin-left:auto}
+.friend-row .fr-pct+.btn{margin-left:6px}
+.friend-row .fr-ph{width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px dashed var(--line-strong);flex:none}
+.invite-btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
+.btn.wa{background:#25d366;border-color:#1da851;color:#06301a;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.btn.wa:hover{background:#1fc05c}
+.btn.wa svg{width:18px;height:18px;flex:none}
+.mycode{font:600 15px var(--font-mono);letter-spacing:.12em}
+.invite-card{max-width:520px;margin:0 auto 18px;display:grid;gap:10px}
+.invite-card .who{display:flex;align-items:center;gap:12px}
+.invite-card .who .avatar-svg{border-radius:50%;flex:none}
 /* Aufklappbare Bereiche im Wissensstand */
 .pop details{border-top:1px solid var(--line);padding-top:8px}
 .pop summary{cursor:pointer;font:600 14px var(--font-body);list-style:none;display:flex;justify-content:space-between;align-items:center;padding:4px 2px;border-radius:6px;transition:background .15s}
@@ -1192,7 +1208,8 @@ const VERSIONS = [
   {nr:34, date:"2026-12-03", text:"Heft-Farben: Umschlagfarbe jetzt auch unter „Heft gestalten“ und sofort gespeichert. Die Akzentfarbe färbt deutlich sichtbar Überschriften, Trennlinie, Unterthemen, Aufgaben-Nummern und Code-Kästen."},
   {nr:35, date:"2026-12-03", text:"Heft: Suche über alle Seiten mit Seitenzahlen und passenden Begriffen, Treffer werden auf der Seite markiert; direkt zu einer Seitenzahl springen. Umblättern als echte Seitenbewegung am Buchrücken ohne Neuladen. Außerhalb von claude.ai: Hefte teilen, Geräte-Sync per Sync-Code und Vorschläge über Supabase."},
   {nr:36, date:"2026-12-03", text:"Alle Themenbereiche mit Inhalt: ER-Modell, Relationales Modell, Normalisierung, Gruppieren und Unterabfragen, Tabellen anlegen, Index und Trigger, Musterklausur mit 60-Minuten-Timer und alle Lösungen, Datenbank-Referenz mit allen Tabellen. Abfragen (DQL) um die restlichen Arbeitsbogen-Aufgaben ergänzt. Begrüßung für neue Besucher."},
-  {nr:37, date:"2026-12-03", text:"Impressum und Datenschutz zu einer kurzen Seite „Hinweise & Datenschutz“ für den Freundeskreis zusammengefasst, ohne Platzhalter. Die Seite wird von Suchmaschinen nicht mehr aufgenommen."}
+  {nr:37, date:"2026-12-03", text:"Impressum und Datenschutz zu einer kurzen Seite „Hinweise & Datenschutz“ für den Freundeskreis zusammengefasst, ohne Platzhalter. Die Seite wird von Suchmaschinen nicht mehr aufgenommen."},
+  {nr:38, date:"2026-12-03", text:"Freunde neu: Einladen per WhatsApp, Teilen-Menü oder kopiertem Text; wer den Link annimmt, steht automatisch bei beiden in der Rangliste. Einladungen zeigen Name und Avatar. Fehler behoben, durch den Freunde auf der veröffentlichten Seite nie geladen wurden. Im Herbst leuchten gesuchte Begriffe im Baum weiß statt rot."}
 ];
 
 /* =====================================================================
@@ -2067,21 +2084,61 @@ async function pushStats(){
   const st=myStats(), key=JSON.stringify({...st,updated:0}); if(key===lastStats) return;
   try{ await statsDoc.set(st); lastStats=key; }catch(e){}
 }
+/* ---------- Freunde ----------
+   Außerhalb von claude.ai läuft alles über Supabase: Wer einen Freundeslink annimmt, wird mit dem
+   Einladenden verbunden (Tabelle freunde, gegenseitig). Beim nächsten Laden taucht der neue Freund
+   auch beim Einladenden auf. Auf claude.ai bleibt es beim Vergleich über die Artifact-Daten. */
+const inviteLink=()=>`${shareBase()}#freund-${S.friendCode}`;
+const inviteText=()=>`Lern mit mir für die Datenbanken-Klausur! Über diesen Link sind wir direkt in der Rangliste verbunden: ${inviteLink()}`;
+const WA_ICON=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>`;
+/* Eigenen Eintrag anlegen, damit Freunde dich finden und sich mit dir verbinden können */
+async function ensureOnline(){
+  if(!offClaude()) return true;
+  if(!S.settings.sbRank){ S.settings.sbRank=true; persist(); }
+  await pushSupabase(true); return sbState==="ok";
+}
+let inviteMsg="", inviteMsgT=0;
+async function shareInvite(kind){
+  haptic("tap");
+  const wasOn=S.settings.sbRank, online=ensureOnline();   /* läuft parallel, damit das Teilen direkt auf den Klick folgt */
+  const say=t=>{ inviteMsg=t; clearTimeout(inviteMsgT); inviteMsgT=setTimeout(()=>{ inviteMsg=""; const el=document.getElementById("linkMsg"); if(el) el.hidden=true; },9000);
+    const el=document.getElementById("linkMsg"); if(el){ el.textContent=t; el.hidden=false; } else toast(t); };
+  if(kind==="wa"){ window.open("https://wa.me/?text="+encodeURIComponent(inviteText()),"_blank","noopener"); }
+  else if(kind==="native" && navigator.share){
+    try{ await navigator.share({title:"Datenbanken Lernraum", text:"Lern mit mir für die Datenbanken-Klausur! Über diesen Link sind wir direkt in der Rangliste verbunden:", url:inviteLink()}); }
+    catch(e){ if(e&&e.name==="AbortError"){ await online; return; } }
+  } else {
+    try{ await navigator.clipboard.writeText(inviteText()); say("Einladung kopiert. Füge sie in einen Chat ein."); }
+    catch(e){ say("Dein Link: "+inviteLink()); }
+  }
+  const ok=await online;
+  if(!wasOn && !setPop.hidden && setTab==="freunde") renderSettings();
+  if(!ok && offClaude()) say("Die Online-Rangliste ist gerade nicht erreichbar. Dein Freund wird verbunden, sobald sie wieder läuft.");
+}
 async function loadFriends(force){
-  if(!S.friends.length || (!dbRef && !S.settings.sbRank)) return;
   if(!force && Date.now()-friendsLoaded<60000) return;
+  if(!dbRef && !S.settings.sbRank){ S.friends.forEach(c=>{ if(friendData[c]===undefined) friendData[c]=null; }); return; }
   friendsLoaded=Date.now();
   if(dbRef) for(const code of S.friends){
     try{ const snap=await dbRef.collection("stats").where("code","==",code).limit(1).get();
       friendData[code]=snap.empty?null:snap.docs[0].data(); }catch(e){ friendData[code]=undefined; }
   }
-  if(S.settings.sbRank){   /* Einträge aus der Online-Rangliste ergänzen; der neuere Stand gewinnt */
-    try{ const rows=await sbCall("rangliste_lesen",{codes:S.friends});
+  if(S.settings.sbRank){
+    try{
+      await pushSupabase();
+      /* Wer dich über deinen Link hinzugefügt hat, kommt automatisch in deine Liste */
+      const linked=await sbCall("freunde_liste",{p_code:S.friendCode,p_secret:S.sbSecret})||[];
+      const fresh=linked.filter(c=>!S.friends.includes(c)&&!(S.friendsGone||[]).includes(c));
+      if(fresh.length){ S.friends.push(...fresh); persist(); }
+      const rows=S.friends.length?await sbCall("rangliste_lesen",{codes:S.friends}):[];
       for(const code of S.friends){ const r=rows.find(x=>x.code===code); const old=friendData[code];
         if(r){ const d={code, name:r.name, avatar:r.avatar, title:r.title||"", subjects:{db:{wissen:r.wissen, verstanden:r.verstanden}}, updated:r.updated_at};
-          if(!old || !old.updated || String(old.updated)<String(d.updated)) friendData[code]=d; }
-        else if(old===undefined) friendData[code]=null; } }
-    catch(e){ sbState="fehler"; }
+          if(!old || !old.updated || String(old.updated)<String(d.updated)) friendData[code]=d;
+          /* ältere, einseitig hinzugefügte Freunde nachträglich verbinden */
+          if(!linked.includes(code)) sbCall("freund_verbinden",{p_code:S.friendCode,p_secret:S.sbSecret,p_friend:code}).catch(()=>{}); }
+        else if(!old) friendData[code]=null; }
+      fresh.forEach(c=>{ const d=friendData[c]; if(d) toast("Neuer Freund in deiner Rangliste",`${d.name} hat deine Einladung angenommen.`,"win"); });
+    }catch(e){ sbState="fehler"; S.friends.forEach(c=>{ if(friendData[c]===undefined) friendData[c]=null; }); }
   }
   if(!pop.hidden) renderPop();
   if(!setPop.hidden && setTab==="freunde") renderSettings();
@@ -2092,31 +2149,53 @@ function addFriend(code){
   if(code.length!==6) return "Ein Freundescode hat 6 Zeichen.";
   if(code===S.friendCode) return "Das ist dein eigener Code.";
   if(S.friends.includes(code)) return "Diesen Freund hast du schon.";
-  S.friends.push(code); persist(); loadFriends(true); return "";
+  S.friends.push(code); S.friendsGone=(S.friendsGone||[]).filter(c=>c!==code); persist(); connectFriend(code); return "";
+}
+async function connectFriend(code){
+  if(offClaude()){
+    const ok=await ensureOnline();
+    if(ok){ try{ await sbCall("freund_verbinden",{p_code:S.friendCode,p_secret:S.sbSecret,p_friend:code}); }catch(e){} }
+  }
+  await loadFriends(true);
+}
+async function removeFriend(code){
+  S.friends=S.friends.filter(c=>c!==code); S.friendsGone=[...new Set([...(S.friendsGone||[]),code])].slice(-50);
+  delete friendData[code]; persist();
+  if(offClaude()&&S.settings.sbRank){ try{ await sbCall("freund_trennen",{p_code:S.friendCode,p_secret:S.sbSecret,p_friend:code}); }catch(e){} }
 }
 function renderFriends(body){
-  const link=`${shareBase()}#freund-${S.friendCode}`;
+  const off=offClaude();
+  const fRow=c=>{ const d=friendData[c];
+    return `<div class="friend-row">${d?avatarSVG(d.avatar,28):`<span class="fr-ph"></span>`}
+      <span class="fr-main"><b>${d?esc(d.name):d===null?"Noch nicht dabei":"Wird geladen …"}</b><small>${d?(d.title?esc(d.title)+" · ":"")+c:d===null?`${c} · hat die Rangliste noch nicht eingeschaltet`:c}</small></span>
+      ${d?`<span class="fr-pct">${d.subjects&&d.subjects.db?d.subjects.db.wissen:0} %</span>`:""}<button class="btn small" data-rm="${c}" aria-label="${c} entfernen">Entfernen</button></div>`; };
   body.innerHTML=`
-    <div class="set-row"><span class="lbl">Dein Freundescode</span><div class="codebox">${S.friendCode}<button class="btn small" id="copyLink">Freundeslink kopieren</button></div>
-      <p class="msg ok" id="linkMsg" hidden>Link kopiert. Schick ihn deinen Freunden.</p>
-      <p class="note">Der Link öffnet diese Lernseite und fügt dich bei deinem Freund hinzu.${shareBase()===SHARE_URL?" Damit er die Seite öffnen kann, gib sie für ihn über „Teilen“ frei.":""}</p></div>
-    <div class="set-row"><label class="lbl" for="frCode">Freund hinzufügen</label>
-      <div class="row"><input class="field" id="frCode" maxlength="8" placeholder="Code, z. B. K7Q2MX" style="flex:1;text-transform:uppercase"><button class="btn primary small" id="frAdd">Hinzufügen</button></div>
+    <div class="set-row"><span class="lbl">Freunde einladen</span>
+      <p class="note">Schick deinen Link. Wer ihn öffnet und annimmt, steht bei euch beiden in der Rangliste.</p>
+      <div class="invite-btns"><button class="btn wa" id="invWa">${WA_ICON}Per WhatsApp senden</button>
+        ${navigator.share?`<button class="btn" id="invShare">Teilen …</button>`:""}
+        <button class="btn" id="invCopy">Einladung kopieren</button></div>
+      <p class="msg ok" id="linkMsg" ${inviteMsg?"":"hidden"}>${esc(inviteMsg)}</p>
+      <p class="note">Dein Freundescode: <span class="mycode">${S.friendCode}</span>${off&&!S.settings.sbRank?" · Beim Einladen wird die Online-Rangliste eingeschaltet.":""}${!off?" · Damit Freunde die Seite auf claude.ai öffnen können, gib sie über „Teilen“ für sie frei.":""}</p></div>
+    <div class="set-row"><label class="lbl" for="frCode">Code von Freunden eingeben</label>
+      <div class="row"><input class="field" id="frCode" maxlength="8" placeholder="z. B. K7Q2MX" autocomplete="off" style="flex:1;text-transform:uppercase"><button class="btn primary small" id="frAdd">Verbinden</button></div>
       <p class="msg err" id="frErr" hidden></p></div>
-    <div class="set-row"><span class="lbl">Deine Freunde</span>
-      ${S.friends.length?S.friends.map(c=>{ const d=friendData[c]; return `<div class="friend-row">${d?avatarSVG(d.avatar,28):""}<span>${d?esc(d.name):d===null?"Noch nicht gefunden":"Wird geladen …"}</span><small class="pct">${c}</small><button class="btn small" data-rm="${c}">Entfernen</button></div>`; }).join("")
-        :`<p class="note">Noch keine Freunde. Den Vergleich pro Fach findest du dann unter deinem Wissensstand.</p>`}
+    <div class="set-row"><span class="lbl">Deine Freunde${S.friends.length?` (${S.friends.length})`:""}</span>
+      ${S.friends.length?S.friends.map(fRow).join(""):`<p class="note">Noch keine Freunde. Sobald jemand deine Einladung annimmt, erscheint er hier und in der Rangliste.</p>`}
     </div>
-    ${shareBase()===SHARE_URL?"":`<div class="set-row"><label class="switch" for="optSb"><span>Online-Rangliste (Supabase)<small class="note" style="display:block">Speichert Freundescode, Name, Avatar, Titel und Wissensstand in Prozent bei Supabase (Server in Irland), damit Freunde dich auch außerhalb von claude.ai sehen. Finden kann dich nur, wer deinen Code kennt. Beim Ausschalten wird dein Eintrag gelöscht.</small></span><input type="checkbox" id="optSb" ${S.settings.sbRank?"checked":""}></label>
-      ${S.settings.sbRank?`<p class="note" id="sbInfo">${({ok:"Dein Eintrag ist aktuell.",belegt:"Dein Freundescode ist dort schon vergeben. Bitte melde dich beim Betreiber der Seite.",fehler:"Die Online-Rangliste ist gerade nicht erreichbar.",geloescht:"Dein Eintrag wurde gelöscht."})[sbState]||"Wird abgeglichen …"}</p>`:""}</div>`}
-    ${dbRef||S.settings.sbRank?"":`<p class="msg err">Freunde vergleichen geht auf claude.ai oder mit eingeschalteter Online-Rangliste.</p>`}`;
-  body.querySelector("#copyLink").onclick=async()=>{ try{ await navigator.clipboard.writeText(link); body.querySelector("#linkMsg").hidden=false; }catch(e){ const i=document.createElement("input"); i.value=link; body.querySelector(".codebox").after(i); i.select(); } };
-  body.querySelector("#frAdd").onclick=()=>{ const err=addFriend(body.querySelector("#frCode").value); const el=body.querySelector("#frErr");
-    if(err){ el.textContent=err; el.hidden=false; } else renderSettings(); };
-  body.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{ S.friends=S.friends.filter(c=>c!==b.dataset.rm); persist(); renderSettings(); });
+    ${off?`<div class="set-row"><label class="switch" for="optSb"><span>Online-Rangliste<small class="note" style="display:block">Speichert Freundescode, Name, Avatar, Titel, Wissensstand in Prozent und mit wem du verbunden bist bei Supabase (Server in Irland). Finden kann dich nur, wer deinen Code kennt. Ausschalten löscht deinen Eintrag und deine Verbindungen.</small></span><input type="checkbox" id="optSb" ${S.settings.sbRank?"checked":""}></label>
+      ${S.settings.sbRank?`<p class="note" id="sbInfo">${({ok:"Du bist in der Rangliste.",belegt:"Dein Freundescode ist dort schon vergeben. Bitte melde dich beim Betreiber der Seite.",fehler:"Die Online-Rangliste ist gerade nicht erreichbar.",geloescht:"Dein Eintrag wurde gelöscht."})[sbState]||"Wird abgeglichen …"}</p>`:""}</div>`:""}`;
+  body.querySelector("#invWa").onclick=()=>shareInvite("wa");
+  const sh=body.querySelector("#invShare"); if(sh) sh.onclick=()=>shareInvite("native");
+  body.querySelector("#invCopy").onclick=()=>shareInvite("copy");
+  const add=()=>{ const err=addFriend(body.querySelector("#frCode").value); const el=body.querySelector("#frErr");
+    if(err){ el.textContent=err; el.hidden=false; haptic("nope"); } else { haptic("ok"); renderSettings(); } };
+  body.querySelector("#frAdd").onclick=add;
+  body.querySelector("#frCode").onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); add(); } };
+  body.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{ await removeFriend(b.dataset.rm); renderSettings(); if(parseHash().page==="start"&&!parseHash().m) renderStart(); });
   const optSb=body.querySelector("#optSb"); if(optSb) optSb.onchange=async e=>{ S.settings.sbRank=e.target.checked; persist(); haptic("tap");
     if(S.settings.sbRank){ sbState=""; renderSettings(); await pushSupabase(true); await loadFriends(true); }
-    else { await deleteSupabase(); toast("Online-Rangliste ausgeschaltet","Dein Eintrag bei Supabase wurde gelöscht."); }
+    else { await deleteSupabase(); toast("Online-Rangliste ausgeschaltet","Dein Eintrag und deine Verbindungen wurden gelöscht."); }
     if(!setPop.hidden && setTab==="freunde") renderSettings(); };
   loadFriends(false);
 }
@@ -2505,21 +2584,37 @@ function renderStart(){
          :`<button class="pod-person empty" data-invite><span class="pod-plus">+</span><b>Platz frei</b><span>Freund einladen</span></button>`}
       <div class="pod-block"><span>${place}</span></div></div>`; }).join("");
   view.innerHTML=`
-    ${pendingFriend?`<div class="block" style="max-width:520px;margin:0 auto 18px"><p>Freundescode <b>${esc(pendingFriend)}</b> hinzufügen, um euch zu vergleichen?</p>
-      <div class="row"><button class="btn primary small" id="pfAdd">Freund hinzufügen</button><button class="btn small" id="pfNo">Nein danke</button></div></div>`:""}
+    ${pendingFriend?inviteCardHTML():""}
     <section class="ranking">
       <h1>Rangliste</h1>
       <p class="lead">Datenbanken · Wissensstand im Vergleich mit deinen Freunden</p>
       <div class="podium">${podium}</div>
       <ol class="rank-list" start="4">${rows.slice(3).map((r,i)=>`<li class="${r.me?"is-me":""}"><span class="rk">${i+4}</span>${avatarSVG(r.avatar,36)}<b>${esc(r.name)}${r.me?" (du)":""}${r.title?`<small class="ttl">${esc(r.title)}</small>`:""}</b><span class="bar"><i style="width:${r.wissen}%"></i></span><span class="pct">${r.wissen} %</span></li>`).join("")}</ol>
-      ${rows.length<2?`<p class="note" style="text-align:center">Noch keine Freunde in der Rangliste. Unter Einstellungen → Freunde findest du deinen Freundeslink.</p>`:""}
+      ${rows.length<2?`<p class="note" style="text-align:center">Noch keine Freunde in der Rangliste. Tippe auf „Freund einladen“ und schick deinen Link, zum Beispiel per WhatsApp.</p>`:""}
     </section>`;
   view.querySelectorAll("[data-invite]").forEach(b=>b.onclick=e=>{ e.stopPropagation(); setTab="freunde"; togglePop("setPop","setBtn",renderSettings); });
   const pa=view.querySelector("#pfAdd");
-  if(pa){ pa.onclick=()=>{ addFriend(pendingFriend); pendingFriend=null; location.hash="#start"; renderStart(); };
-    view.querySelector("#pfNo").onclick=()=>{ pendingFriend=null; location.hash="#start"; renderStart(); }; }
+  if(pa){ pa.onclick=()=>{ const c=pendingFriend; pendingFriend=null; history.replaceState(null,"","#start");
+      const err=addFriend(c); if(err && err!=="Diesen Freund hast du schon."){ toast(err); haptic("nope"); }
+      else { const d=invitePreview[c]; toast("Ihr seid verbunden",d?`${d.name} steht jetzt in deiner Rangliste.`:"Dein Freund erscheint, sobald er die Rangliste nutzt.","win"); haptic("ok"); }
+      renderStart(); };
+    view.querySelector("#pfNo").onclick=()=>{ pendingFriend=null; history.replaceState(null,"","#start"); renderStart(); }; }
+  if(pendingFriend && invitePreview[pendingFriend]===undefined) loadInvitePreview(pendingFriend);
 }
-let pendingFriend=null;
+let pendingFriend=null, invitePreview={};
+async function loadInvitePreview(code){
+  invitePreview[code]=null;
+  if(offClaude()){ try{ const r=(await sbCall("rangliste_lesen",{codes:[code]}))[0]; if(r) invitePreview[code]={name:r.name, avatar:r.avatar, wissen:r.wissen}; }catch(e){} }
+  else if(dbRef){ try{ const snap=await dbRef.collection("stats").where("code","==",code).limit(1).get(); if(!snap.empty){ const d=snap.docs[0].data(); invitePreview[code]={name:d.name, avatar:d.avatar, wissen:d.subjects&&d.subjects.db?d.subjects.db.wissen:0}; } }catch(e){} }
+  if(pendingFriend===code && parseHash().page==="start" && !parseHash().m) renderStart();
+}
+function inviteCardHTML(){
+  const d=invitePreview[pendingFriend];
+  return `<div class="block invite-card" role="region" aria-label="Einladung">
+    <div class="who">${d?avatarSVG(d.avatar,56):""}<p style="margin:0">${d?`<b>${esc(d.name)}</b> lädt dich ein, gemeinsam für Datenbanken zu lernen.`:`Einladung mit dem Freundescode <b>${esc(pendingFriend)}</b>.`}</p></div>
+    <p class="note" style="margin:0">Nimmst du an, steht ihr beide in eurer Rangliste.${offClaude()?" Dafür werden dein Name, Avatar, Titel und Wissensstand in Prozent bei Supabase (EU) gespeichert, sichtbar nur für deine Freunde. <a href=\"#recht\">Mehr dazu</a>":""}</p>
+    <div class="row"><button class="btn primary" id="pfAdd">Annehmen</button><button class="btn" id="pfNo">Nein danke</button></div></div>`;
+}
 
 /* ---------- Anzeige-Menü unter dem Hell/Dunkel-Knopf ---------- */
 function renderModePop(){
@@ -3734,7 +3829,7 @@ function renderRecht(){
     <section class="block"><h2>Was gespeichert wird</h2>
       <ul><li><b>In deinem Browser:</b> Name, Avatar, Lernstand, Notizen und Einstellungen. Das bleibt auf deinem Gerät, es gibt keine Werbe- oder Analyse-Cookies.</li>
         <li><b>Nur wenn du es einschaltest</b>, speichert die Seite bei Supabase (Server in Irland, EU):
-          <ul><li><b>Rangliste:</b> Freundescode, Name, Avatar, Titel und Wissensstand in Prozent. Lesbar für alle, die deinen Code kennen. Ausschalten löscht den Eintrag; nach 180 Tagen ohne Nutzung wird er automatisch gelöscht.</li>
+          <ul><li><b>Rangliste:</b> Freundescode, Name, Avatar, Titel, Wissensstand in Prozent und mit welchen Freunden du verbunden bist. Lesbar für alle, die deinen Code kennen. Sie wird eingeschaltet, wenn du jemanden einlädst oder eine Einladung annimmst. Ausschalten löscht den Eintrag und deine Verbindungen; nach 180 Tagen ohne Nutzung wird er automatisch gelöscht.</li>
             <li><b>Geteiltes Heft:</b> Beschriftung, Lesezeichen und Notizen, lesbar für alle mit dem Link. „Freigabe beenden“ löscht es.</li>
             <li><b>Geräte-Sync:</b> Lernstand und Notizen unter deinem geheimen Sync-Code. „Sync beenden“ löscht sie; nach 365 Tagen ohne Abgleich werden sie automatisch gelöscht.</li>
             <li><b>Vorschläge:</b> der Text, den du absendest.</li></ul></li>
