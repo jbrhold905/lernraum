@@ -740,13 +740,29 @@ body.focus .side{display:none}
 /* Hover über einem anderen Baum: Strahl nach oben und pulsierender Umriss wie bei der Begriffssuche */
 .hover-glow{opacity:0;pointer-events:none;transition:opacity .3s}
 .hover-glow *{animation-play-state:paused!important}
-.go-tree .hover-glow,.go-tree .hover-glow *{pointer-events:none}
-.go-tree:hover .hover-glow,.go-tree:focus-visible .hover-glow{opacity:1}
-.go-tree:hover .hover-glow *,.go-tree:focus-visible .hover-glow *{animation-play-state:running!important}
+.hg-wrap,.hg-wrap *{pointer-events:none}
+.hg-wrap.on .hover-glow{opacity:1}
+.hg-wrap.on .hover-glow *{animation-play-state:running!important}
 .tg-ring circle{fill:none;stroke:var(--hit);stroke-width:24;animation:treePulse 1.8s ease-in-out infinite}
 @keyframes treePulse{0%,100%{stroke-width:24;opacity:.95}50%{stroke-width:190;opacity:.3}}
-:root[data-motion="reduce"] .tg-ring circle{animation:none}
-@media (prefers-reduced-motion:reduce){.tg-ring circle{animation:none}}
+/* Winter: Krone ist kahl, deshalb leuchtet der Umriss von Stamm und Ästen */
+.tg-wood path{fill:none;stroke:var(--hit);stroke-width:14;stroke-linejoin:round;animation:woodPulse 1.8s ease-in-out infinite}
+@keyframes woodPulse{0%,100%{stroke-width:14;opacity:.95}50%{stroke-width:90;opacity:.3}}
+.treebox[data-season="winter"] .tg-ring,.treebox[data-season="winter"] .tg-b-crown,.treebox:not([data-season="winter"]) .tg-wood,.treebox:not([data-season="winter"]) .tg-b-wood{display:none}
+/* Nachts: kräftigere Farbe und weniger Ausblenden, damit das Leuchten vor dem dunklen Himmel strahlt */
+:root[data-mode="dark"] .treebox svg{--hit:#ff7a5c}
+:root[data-mode="dark"] .treebox[data-season="herbst"] svg{--hit:#ffffff}
+:root[data-mode="dark"] .treebox .beam rect{animation-name:hitBeamN}
+@keyframes hitBeamN{0%,100%{opacity:.8;transform:scaleY(.86)}50%{opacity:1;transform:scaleY(1.03)}}
+:root[data-mode="dark"] .treebox .hit-pulse{animation-name:hitPulseN}
+@keyframes hitPulseN{0%,100%{stroke-width:5;opacity:1}50%{stroke-width:34;opacity:.6}}
+:root[data-mode="dark"] .tg-ring circle{animation-name:treePulseN}
+@keyframes treePulseN{0%,100%{stroke-width:30;opacity:1}50%{stroke-width:210;opacity:.6}}
+:root[data-mode="dark"] .tg-wood path{animation-name:woodPulseN}
+@keyframes woodPulseN{0%,100%{stroke-width:18;opacity:1}50%{stroke-width:100;opacity:.6}}
+:root[data-mode="dark"] .treebox .hover-glow,:root[data-mode="dark"] .treebox .beam,:root[data-mode="dark"] .treebox .hit-pulse{mix-blend-mode:screen}
+:root[data-motion="reduce"] .tg-ring circle,:root[data-motion="reduce"] .tg-wood path{animation:none}
+@media (prefers-reduced-motion:reduce){.tg-ring circle,.tg-wood path{animation:none}}
 .tsign{pointer-events:none}
 .go-tree .tsign{pointer-events:auto}
 :root[data-motion="reduce"] .p-tap,:root[data-motion="reduce"] .p-arm-d,:root[data-motion="reduce"] .p-swing,:root[data-motion="reduce"] .p-shiver,:root[data-motion="reduce"] .vapor circle,:root[data-motion="reduce"] .spark,
@@ -1212,7 +1228,8 @@ const VERSIONS = [
   {nr:36, date:"2026-12-03", text:"Alle Themenbereiche mit Inhalt: ER-Modell, Relationales Modell, Normalisierung, Gruppieren und Unterabfragen, Tabellen anlegen, Index und Trigger, Musterklausur mit 60-Minuten-Timer und alle Lösungen, Datenbank-Referenz mit allen Tabellen. Abfragen (DQL) um die restlichen Arbeitsbogen-Aufgaben ergänzt. Begrüßung für neue Besucher."},
   {nr:37, date:"2026-12-03", text:"Impressum und Datenschutz zu einer kurzen Seite „Hinweise & Datenschutz“ für den Freundeskreis zusammengefasst, ohne Platzhalter. Die Seite wird von Suchmaschinen nicht mehr aufgenommen."},
   {nr:38, date:"2026-12-03", text:"Freunde neu: Einladen per WhatsApp, Teilen-Menü oder kopiertem Text; wer den Link annimmt, steht automatisch bei beiden in der Rangliste. Einladungen zeigen Name und Avatar. Fehler behoben, durch den Freunde auf der veröffentlichten Seite nie geladen wurden. Im Herbst leuchten gesuchte Begriffe im Baum weiß statt rot."},
-  {nr:39, date:"2026-12-03", text:"Statt des roten Pfeils leuchtet ein anderer Baum beim Darüberfahren jetzt wie ein gesuchter Begriff: Strahl nach oben und ein Umriss, der nach außen pulsiert. Im Herbst in Weiß."}
+  {nr:39, date:"2026-12-03", text:"Statt des roten Pfeils leuchtet ein anderer Baum beim Darüberfahren jetzt wie ein gesuchter Begriff: Strahl nach oben und ein Umriss, der nach außen pulsiert. Im Herbst in Weiß."},
+  {nr:40, date:"2026-12-03", text:"Im Winter leuchtet beim Darüberfahren der Umriss von Stamm und Ästen statt der kahlen Krone. Nachts strahlen Suchtreffer und Baum-Leuchten heller."}
 ];
 
 /* =====================================================================
@@ -3038,7 +3055,7 @@ function sceneSVG(I){
   const dusk=`<g clip-path="url(#cSky)"><rect class="dusk" x="${I.x.toFixed(0)}" y="${I.y.toFixed(0)}" width="${I.w.toFixed(0)}" height="${I.h.toFixed(0)}" fill="url(#gDusk)"/></g>`;
   return {defs:defs+`<linearGradient id="gShoot"><stop offset="0" stop-color="#fffdf2" stop-opacity="0"/><stop offset="1" stop-color="#fffdf2" stop-opacity=".95"/></linearGradient>
     <linearGradient id="gDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9466" stop-opacity="0"/><stop offset=".3" stop-color="#ff9a6a" stop-opacity=".35"/><stop offset=".48" stop-color="#ffb070" stop-opacity=".95"/><stop offset=".62" stop-color="#ff8a5c" stop-opacity=".5"/></linearGradient>`,
-    back: back+dim+dusk+day+night+`<g class="shoot-layer" clip-path="url(#cSky)"></g>`, snow:`<clipPath id="cImg"><rect x="${I.x.toFixed(0)}" y="${I.y.toFixed(0)}" width="${I.w.toFixed(0)}" height="${I.h.toFixed(0)}"/></clipPath><g clip-path="url(#cImg)"><g class="snowfall" style="fill:#fff">${flakes}</g></g>`};
+    back: back+dim+dusk+smallTreeGlowSVG(I,other)+day+night+`<g class="shoot-layer" clip-path="url(#cSky)"></g>`, snow:`<clipPath id="cImg"><rect x="${I.x.toFixed(0)}" y="${I.y.toFixed(0)}" width="${I.w.toFixed(0)}" height="${I.h.toFixed(0)}"/></clipPath><g clip-path="url(#cImg)"><g class="snowfall" style="fill:#fff">${flakes}</g></g>`};
 }
 /* Grashalme als gefüllte, gebogene Spitzen */
 function blade(x,y,h,lean,w){ return `M${(x-w/2).toFixed(0)},${y.toFixed(0)} Q${(x+lean*0.25).toFixed(0)},${(y-h*0.55).toFixed(0)} ${(x+lean).toFixed(0)},${(y-h).toFixed(0)} Q${(x+lean*0.25+w*0.35).toFixed(0)},${(y-h*0.5).toFixed(0)} ${(x+w/2).toFixed(0)},${y.toFixed(0)}Z`; }
@@ -3177,14 +3194,32 @@ function treeSignSVG(T){
     <text x="${x}" y="${top+170}" text-anchor="middle" style="font:500 50px var(--font-body);fill:#3a2414">${esc(tr.info())}</text></g>`;
 }
 /* Großer roter Pfeil über dem Nachbarbaum; liegt in dessen verkleinerter Gruppe und wirkt dadurch passend weit weg */
-/* Umriss liegt unter der Krone: die Krone deckt das Innere ab, sichtbar bleibt nur der Rand, der nach außen pulsiert */
-function hoverRingSVG(T){
-  if(!T.crown||!T.crown.length) return "";
-  return `<g class="hover-glow tg-ring" filter="url(#fTreeGlow)">${T.crown.map(c=>`<circle cx="${c.x.toFixed(0)}" cy="${c.y.toFixed(0)}" r="${c.r.toFixed(0)}"/>`).join("")}</g>`;
+/* Leuchten des Nachbarbaums als eigene Ebene über der Nacht-Abdunklung (sonst würde es nachts mit abgedunkelt).
+   Eine Maske spart Krone bzw. Holz aus, sodass nur der Rand nach außen pulsiert. */
+function smallTreeGlowSVG(I,which){
+  const T=getTree(which), pl=smallPlace(I), id="hg-"+which;
+  const circles=(T.crown||[]).map(c=>`<circle cx="${c.x.toFixed(0)}" cy="${c.y.toFixed(0)}" r="${c.r.toFixed(0)}"/>`).join("");
+  const wood=[...T.trunkSecs.map(x=>x.d), ...T.limbs.flatMap(l=>[l.tail.d,...l.segs.map(x=>x.d)]), ...T.twigs.map(x=>x.d)].map(d=>`<path d="${d}"/>`).join("");
+  const area=`maskUnits="userSpaceOnUse" x="-6000" y="-9000" width="${TW+12000}" height="${GROUND+12000}"`, white=`<rect x="-6000" y="-9000" width="${TW+12000}" height="${GROUND+12000}" fill="#fff"/>`;
+  return `<g class="hg-wrap" data-for="${which}">
+    <mask id="${id}-c" ${area}>${white}<g fill="#000">${circles}</g></mask>
+    <mask id="${id}-w" ${area}>${white}<g fill="#000">${wood}</g></mask>
+    <g transform="translate(${pl.ox.toFixed(1)},${pl.oy.toFixed(1)}) scale(${pl.s})"><g transform="translate(${TW/2} ${GROUND})"><g class="sway sway-b"><g transform="translate(${-TW/2} ${-GROUND})">
+      ${circles?`<g class="hover-glow tg-ring" filter="url(#fTreeGlow)" mask="url(#${id}-c)">${circles}</g>`:""}
+      <g class="hover-glow tg-wood" filter="url(#fTreeGlow)" mask="url(#${id}-w)">${wood}</g>
+      ${hoverBeamSVG(T)}
+    </g></g></g></g></g>`;
 }
+/* Welche Ebene leuchtet, entscheidet der Zeiger über dem Baum (oder dem Hügel darunter) */
+function hoverTree(w){ document.querySelectorAll(".hg-wrap").forEach(x=>x.classList.toggle("on",x.dataset.for===w)); }
+document.addEventListener("pointerover",e=>{ const g=e.target.closest&&e.target.closest(".go-tree"); hoverTree(g?g.dataset.go:null); });
+document.addEventListener("pointerleave",()=>hoverTree(null));
 function hoverBeamSVG(T){
   const top=T.crown&&T.crown.length?Math.min(...T.crown.map(c=>c.y-c.r)):GROUND-4200, h=2600;
-  return `<g class="hover-glow beam"><rect x="${TW/2-120}" y="${(top-h).toFixed(0)}" width="240" height="${h+220}" rx="120" fill="url(#gBeam)" filter="url(#fTreeGlow)"/></g>`;
+  /* im Winter setzt der Strahl an der höchsten Astspitze an, weil die Krone fehlt */
+  const ys=T.limbs.flatMap(l=>[l.end.y,l.ctrl.y]), wTop=ys.length?Math.min(...ys):top;
+  const beam=(cls,y0)=>`<g class="hover-glow beam ${cls}"><rect x="${TW/2-120}" y="${(y0-h).toFixed(0)}" width="240" height="${h+220}" rx="120" fill="url(#gBeam)" filter="url(#fTreeGlow)"/></g>`;
+  return beam("tg-b-crown",top)+beam("tg-b-wood",wTop);
 }
 function campSVG(selected,cfg){
   const fx=CAMP.fireX, y=CAMP.y, bx=CAMP.benchX, tx=CAMP.tentX;
@@ -3417,8 +3452,8 @@ function treeBodySVG(T,interactive,withLabels=true){
     ${interactive?`<g class="fallen">${seasonBits().fallen}</g>`:""}
     ${withLabels?treeSignSVG(T)+campSVG(interactive, S.profile&&S.profile.avatar):""}
     <g transform="translate(${TW/2} ${GROUND})"><g class="sway${interactive?"":" sway-b"}"><g transform="translate(${-TW/2} ${-GROUND})"${interactive?' id="treeMain"':""}>
-    ${interactive?"":hoverRingSVG(T)}${crown}${limbs}${trunk}${twigs}
-    ${labels}${beams}${interactive?"":hoverBeamSVG(T)}</g></g></g>`;
+    ${crown}${limbs}${trunk}${twigs}
+    ${labels}${beams}</g></g></g>`;
 }
 /* ---------- Darstellung als SVG ---------- */
 let vb=null, vbFitted=false;
