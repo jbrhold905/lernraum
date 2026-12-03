@@ -737,19 +737,21 @@ body.focus .side{display:none}
 .leaf-fall{transform-box:fill-box;transform-origin:center;animation:leafFall 8s ease-in-out infinite}
 @keyframes leafFall{0%{opacity:0;transform:translate(0,0) rotate(0deg)}6%{opacity:1}30%{transform:translate(70px,220px) rotate(110deg)}55%{transform:translate(-20px,430px) rotate(220deg)}80%{opacity:1;transform:translate(40px,640px) rotate(300deg)}92%,100%{opacity:0;transform:translate(30px,700px) rotate(330deg)}}
 /* Pfeil über dem Nachbarbaum beim Überfahren */
-.hover-arrow{opacity:0;pointer-events:none;transition:opacity .25s}
-.hover-arrow *{animation-play-state:paused!important}
-#treeSvg:has(.go-tree:hover) .hover-arrow{opacity:1}
-#treeSvg:has(.go-tree:hover) .hover-arrow *{animation-play-state:running!important}
-.ha-bob{animation:haBob 1.1s ease-in-out infinite}
-@keyframes haBob{0%,100%{transform:translateY(-60px) scale(1)}50%{transform:translateY(0) scale(1.12)}}
-.ha-spin{animation:haSpin 2.4s linear infinite}
-@keyframes haSpin{0%{transform:scaleX(1)}25%{transform:scaleX(.06)}50%{transform:scaleX(-1)}75%{transform:scaleX(.06)}100%{transform:scaleX(1)}}
+/* Hover über einem anderen Baum: Strahl nach oben und pulsierender Umriss wie bei der Begriffssuche */
+.hover-glow{opacity:0;pointer-events:none;transition:opacity .3s}
+.hover-glow *{animation-play-state:paused!important}
+.go-tree .hover-glow,.go-tree .hover-glow *{pointer-events:none}
+.go-tree:hover .hover-glow,.go-tree:focus-visible .hover-glow{opacity:1}
+.go-tree:hover .hover-glow *,.go-tree:focus-visible .hover-glow *{animation-play-state:running!important}
+.tg-ring circle{fill:none;stroke:var(--hit);stroke-width:24;animation:treePulse 1.8s ease-in-out infinite}
+@keyframes treePulse{0%,100%{stroke-width:24;opacity:.95}50%{stroke-width:190;opacity:.3}}
+:root[data-motion="reduce"] .tg-ring circle{animation:none}
+@media (prefers-reduced-motion:reduce){.tg-ring circle{animation:none}}
 .tsign{pointer-events:none}
 .go-tree .tsign{pointer-events:auto}
 :root[data-motion="reduce"] .p-tap,:root[data-motion="reduce"] .p-arm-d,:root[data-motion="reduce"] .p-swing,:root[data-motion="reduce"] .p-shiver,:root[data-motion="reduce"] .vapor circle,:root[data-motion="reduce"] .spark,
-:root[data-motion="reduce"] .bfly-path,:root[data-motion="reduce"] .bfly,:root[data-motion="reduce"] .leaf-fall,:root[data-motion="reduce"] .ha-bob,:root[data-motion="reduce"] .ha-spin{animation:none!important}
-@media (prefers-reduced-motion:reduce){.p-tap,.p-arm-d,.p-swing,.p-shiver,.vapor circle,.spark,.bfly-path,.bfly,.leaf-fall,.ha-bob,.ha-spin{animation:none!important}}
+:root[data-motion="reduce"] .bfly-path,:root[data-motion="reduce"] .bfly,:root[data-motion="reduce"] .leaf-fall{animation:none!important}
+@media (prefers-reduced-motion:reduce){.p-tap,.p-arm-d,.p-swing,.p-shiver,.vapor circle,.spark,.bfly-path,.bfly,.leaf-fall{animation:none!important}}
 
 /* Leistung: Unsichtbares wird nicht gezeichnet, verdeckte Animationen pausieren */
 .treebox .flowers,.treebox .fallen,.treebox .snowfall,.treebox .snowy{transition:opacity 1.6s ease,display 1.6s allow-discrete}
@@ -1209,7 +1211,8 @@ const VERSIONS = [
   {nr:35, date:"2026-12-03", text:"Heft: Suche über alle Seiten mit Seitenzahlen und passenden Begriffen, Treffer werden auf der Seite markiert; direkt zu einer Seitenzahl springen. Umblättern als echte Seitenbewegung am Buchrücken ohne Neuladen. Außerhalb von claude.ai: Hefte teilen, Geräte-Sync per Sync-Code und Vorschläge über Supabase."},
   {nr:36, date:"2026-12-03", text:"Alle Themenbereiche mit Inhalt: ER-Modell, Relationales Modell, Normalisierung, Gruppieren und Unterabfragen, Tabellen anlegen, Index und Trigger, Musterklausur mit 60-Minuten-Timer und alle Lösungen, Datenbank-Referenz mit allen Tabellen. Abfragen (DQL) um die restlichen Arbeitsbogen-Aufgaben ergänzt. Begrüßung für neue Besucher."},
   {nr:37, date:"2026-12-03", text:"Impressum und Datenschutz zu einer kurzen Seite „Hinweise & Datenschutz“ für den Freundeskreis zusammengefasst, ohne Platzhalter. Die Seite wird von Suchmaschinen nicht mehr aufgenommen."},
-  {nr:38, date:"2026-12-03", text:"Freunde neu: Einladen per WhatsApp, Teilen-Menü oder kopiertem Text; wer den Link annimmt, steht automatisch bei beiden in der Rangliste. Einladungen zeigen Name und Avatar. Fehler behoben, durch den Freunde auf der veröffentlichten Seite nie geladen wurden. Im Herbst leuchten gesuchte Begriffe im Baum weiß statt rot."}
+  {nr:38, date:"2026-12-03", text:"Freunde neu: Einladen per WhatsApp, Teilen-Menü oder kopiertem Text; wer den Link annimmt, steht automatisch bei beiden in der Rangliste. Einladungen zeigen Name und Avatar. Fehler behoben, durch den Freunde auf der veröffentlichten Seite nie geladen wurden. Im Herbst leuchten gesuchte Begriffe im Baum weiß statt rot."},
+  {nr:39, date:"2026-12-03", text:"Statt des roten Pfeils leuchtet ein anderer Baum beim Darüberfahren jetzt wie ein gesuchter Begriff: Strahl nach oben und ein Umriss, der nach außen pulsiert. Im Herbst in Weiß."}
 ];
 
 /* =====================================================================
@@ -3174,11 +3177,14 @@ function treeSignSVG(T){
     <text x="${x}" y="${top+170}" text-anchor="middle" style="font:500 50px var(--font-body);fill:#3a2414">${esc(tr.info())}</text></g>`;
 }
 /* Großer roter Pfeil über dem Nachbarbaum; liegt in dessen verkleinerter Gruppe und wirkt dadurch passend weit weg */
-function hoverArrowSVG(T){
-  const top=T.crown&&T.crown.length?Math.min(...T.crown.map(c=>c.y-c.r)):GROUND-4200;
-  return `<g class="hover-arrow" transform="translate(${TW/2} ${(top-160).toFixed(0)}) scale(1.35)"><g class="ha-bob"><g class="ha-spin">
-    <path d="M-120 -640 L120 -640 L120 -300 L250 -300 L0 0 L-250 -300 L-120 -300Z" fill="#e0322b" stroke="#7d130f" stroke-width="18" stroke-linejoin="round"/>
-    <path d="M0 -640 L120 -640 L120 -300 L250 -300 L0 0Z" fill="#b5211b"/></g></g></g>`;
+/* Umriss liegt unter der Krone: die Krone deckt das Innere ab, sichtbar bleibt nur der Rand, der nach außen pulsiert */
+function hoverRingSVG(T){
+  if(!T.crown||!T.crown.length) return "";
+  return `<g class="hover-glow tg-ring" filter="url(#fTreeGlow)">${T.crown.map(c=>`<circle cx="${c.x.toFixed(0)}" cy="${c.y.toFixed(0)}" r="${c.r.toFixed(0)}"/>`).join("")}</g>`;
+}
+function hoverBeamSVG(T){
+  const top=T.crown&&T.crown.length?Math.min(...T.crown.map(c=>c.y-c.r)):GROUND-4200, h=2600;
+  return `<g class="hover-glow beam"><rect x="${TW/2-120}" y="${(top-h).toFixed(0)}" width="240" height="${h+220}" rx="120" fill="url(#gBeam)" filter="url(#fTreeGlow)"/></g>`;
 }
 function campSVG(selected,cfg){
   const fx=CAMP.fireX, y=CAMP.y, bx=CAMP.benchX, tx=CAMP.tentX;
@@ -3411,8 +3417,8 @@ function treeBodySVG(T,interactive,withLabels=true){
     ${interactive?`<g class="fallen">${seasonBits().fallen}</g>`:""}
     ${withLabels?treeSignSVG(T)+campSVG(interactive, S.profile&&S.profile.avatar):""}
     <g transform="translate(${TW/2} ${GROUND})"><g class="sway${interactive?"":" sway-b"}"><g transform="translate(${-TW/2} ${-GROUND})"${interactive?' id="treeMain"':""}>
-    ${crown}${limbs}${trunk}${twigs}
-    ${labels}${beams}</g></g></g>${interactive?"":hoverArrowSVG(T)}`;
+    ${interactive?"":hoverRingSVG(T)}${crown}${limbs}${trunk}${twigs}
+    ${labels}${beams}${interactive?"":hoverBeamSVG(T)}</g></g></g>`;
 }
 /* ---------- Darstellung als SVG ---------- */
 let vb=null, vbFitted=false;
@@ -3433,6 +3439,7 @@ function treeHTML(){
         <radialGradient id="gShadow"><stop offset="0" style="stop-color:var(--shadow-ground);stop-opacity:.55"/><stop offset=".6" style="stop-color:var(--shadow-ground);stop-opacity:.25"/><stop offset="1" style="stop-color:var(--shadow-ground);stop-opacity:0"/></radialGradient>
         <radialGradient id="gFire"><stop offset="0" stop-color="#ffb347" stop-opacity=".6"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
         <linearGradient id="gBeam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--hit);stop-opacity:.95"/><stop offset=".7" style="stop-color:var(--hit);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--hit);stop-opacity:0"/></linearGradient>
+        <filter id="fTreeGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="38" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
         <filter id="fGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       </defs>
       ${SC.back}
