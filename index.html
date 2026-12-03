@@ -893,6 +893,16 @@ pre.sql{background:#f4efe3;color:#2a2118;border-left:3px solid #b9ab94;padding:1
 .merke{background:#eef4e4;border-left:4px solid #4c7a2c}
 .fix{background:#fbeaea;border-left:4px solid #b0392b}
 .bsp{background:#eaf1f8;border-left:4px solid #2f5d8a}
+.formel{background:#f4efe3;color:#2a2118;border-left:3px solid #b9ab94;padding:9px 14px;border-radius:6px;margin:10px 0;font:15px/1.75 "Cambria Math","STIX Two Math","Cambria",Georgia,serif;overflow-x:auto}
+.antwort{margin:10px 0 2px;padding:8px 12px;border-radius:6px;background:#eef4e4;border-left:3px solid #4c7a2c;font-size:14px;line-height:1.5}
+[data-mode="dark"] .formel{background:#2a2620;color:#efe7d8;border-left-color:#7d705c}
+[data-mode="dark"] .antwort{background:#24301c;color:#e3ecd8}
+[data-mode="dark"] #panel .merke{background:#24301c;color:#e3ecd8}
+[data-mode="dark"] #panel .fix{background:#3a2220;color:#f3dcd8}
+[data-mode="dark"] #panel .bsp{background:#1e2a36;color:#dbe6f2}
+.rank-switch{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:-4px 0 14px}
+.rank-switch button{border:1px solid var(--line,#d8ccb6);background:transparent;color:inherit;border-radius:999px;padding:5px 12px;font:500 13px var(--font-body);cursor:pointer}
+.rank-switch button[aria-pressed="true"]{background:var(--accent,#2f5d8a);border-color:var(--accent,#2f5d8a);color:#fff}
 .fix pre.sql{background:#fff6f4}
 blockquote.quote{margin:8px 0;padding:10px 14px;background:#f6f1e6;border-left:3px solid #b9ab94;font-size:14px;line-height:1.55}
 .hp-ribbon{position:absolute;top:-6px;right:34px;width:22px;height:64px;box-shadow:0 2px 4px rgba(0,0,0,.2);animation:ribbon .4s ease-out}
@@ -1230,7 +1240,8 @@ const VERSIONS = [
   {nr:38, date:"2026-12-03", text:"Freunde neu: Einladen per WhatsApp, Teilen-Menü oder kopiertem Text; wer den Link annimmt, steht automatisch bei beiden in der Rangliste. Einladungen zeigen Name und Avatar. Fehler behoben, durch den Freunde auf der veröffentlichten Seite nie geladen wurden. Im Herbst leuchten gesuchte Begriffe im Baum weiß statt rot."},
   {nr:39, date:"2026-12-03", text:"Statt des roten Pfeils leuchtet ein anderer Baum beim Darüberfahren jetzt wie ein gesuchter Begriff: Strahl nach oben und ein Umriss, der nach außen pulsiert. Im Herbst in Weiß."},
   {nr:40, date:"2026-12-03", text:"Im Winter leuchtet beim Darüberfahren der Umriss von Stamm und Ästen statt der kahlen Krone. Nachts strahlen Suchtreffer und Baum-Leuchten heller."},
-  {nr:41, date:"2026-12-03", text:"Beim Darüberfahren über einen anderen Baum leuchtet nur noch sein pulsierender Umriss, ohne Strahl. Gesuchte Begriffe behalten ihren Strahl."}
+  {nr:41, date:"2026-12-03", text:"Beim Darüberfahren über einen anderen Baum leuchtet nur noch sein pulsierender Umriss, ohne Strahl. Gesuchte Begriffe behalten ihren Strahl."},
+  {nr:42, date:"2026-12-03", text:"Zweites Fach „Induktive Statistik“: eigener Begriffs-Baum mit 55 Begriffen, sechs Themen mit Lernteil, Karteikarten, Quiz und nachgerechneten Aufgaben, Formelübersicht, drei Altklausuren mit 90-Minuten-Timer und ein eigenes Lernpfad-Heft. Tests, Erfolge und Rangliste zählen jetzt je Fach."}
 ];
 
 /* =====================================================================
@@ -1751,6 +1762,420 @@ const UB = {
 };
 
 /* =====================================================================
+   FACH 2: INDUKTIVE STATISTIK (Prof. Dr. Franziska Bönte, FH Wedel)
+   Inhalte aus Vorlesungsfolien Teil 0–4, Übungsblatt Teil 5, Aufgaben zur Wahrscheinlichkeitsrechnung,
+   Formelsammlung und drei Altklausuren. Alle Ergebnisse nachgerechnet.
+   ===================================================================== */
+const SF=h=>`<div class="formel">${h}</div>`;
+const SM=h=>`<div class="merke"><b>Merke</b>${h}</div>`;
+const SFIX=h=>`<div class="fix"><b>Korrektur zu den Unterlagen</b>${h}</div>`;
+const SAS=h=>`<p class="antwort"><b>Antwortsatz:</b> ${h}</p>`;
+const STAT_CATS=[
+  {id:"s-wr", name:"Wahrscheinlichkeit", color:"--c1", mod:"st-wr"},
+  {id:"s-vert", name:"Verteilungen", color:"--c2", mod:"st-vert"},
+  {id:"s-stich", name:"Stichproben", color:"--c3", mod:"st-stich"},
+  {id:"s-schaetz", name:"Schätzen", color:"--c4", mod:"st-schaetz"},
+  {id:"s-test", name:"Parametrische Tests", color:"--c5", mod:"st-test"},
+  {id:"s-chi", name:"χ²-Tests & p-Wert", color:"--c6", mod:"st-chi"}
+];
+GROUPS.push(
+  {id:"st-grund", name:"Grundlagen", color:"--g-entwurf", subj:"stat"},
+  {id:"st-schliess", name:"Schätzen & Testen", color:"--g-sql", subj:"stat"},
+  {id:"st-pruef", name:"Prüfung", color:"--g-pruef", subj:"stat"});
+const ST=(cat,lv,t,def,from,neu)=>({subj:"stat",cat,lv,t,def,from:from?{text:from}:null,neu:neu?{text:neu}:null});
+TERMS.push(
+  ST("s-wr",1,"Zufallsexperiment","Ein Vorgang mit mehreren möglichen Ausgängen, dessen Ergebnis vorher nicht feststeht und der sich unter gleichen Bedingungen wiederholen lässt.","Eine Person wird zufällig aus der Bevölkerung ausgewählt und gefragt, ob sie die Tageszeitung liest.","Ein Würfel wird einmal geworfen. Mögliche Ergebnisse: 1 bis 6."),
+  ST("s-wr",1,"Ereignis","Eine Teilmenge der möglichen Ergebnisse. Das Gegenereignis Ā tritt genau dann ein, wenn A nicht eintritt; es gilt P(Ā) = 1 − P(A).","A: „Die Person ist männlich“, B: „Die Person raucht“ (Rauchen und Studieren).","„Gerade Augenzahl“ = {2, 4, 6} beim Würfeln."),
+  ST("s-wr",1,"Laplace-Wahrscheinlichkeit","Sind alle Ergebnisse gleich wahrscheinlich, gilt P(A) = Anzahl der günstigen / Anzahl der möglichen Ergebnisse.","P(Nichtraucherin | Studentin) = 250 / 400 = 0,625.","P(„Sechs“) = 1/6, P(„gerade Zahl“) = 3/6 = 0,5."),
+  ST("s-wr",1,"Vierfeldertafel","Tabelle mit zwei Merkmalen und ihren Gegenereignissen. Zeilen- und Spaltensummen liefern die Randwahrscheinlichkeiten, die inneren Felder die Schnittmengen.","1.300 Studierende: 300 männliche Raucher, 600 männliche Nichtraucher, 150 Raucherinnen, 250 Nichtraucherinnen.","Impfung (ja/nein) gegen Erkrankung (ja/nein) in einer Klasse."),
+  ST("s-wr",2,"Bedingte Wahrscheinlichkeit","P(A|B) = P(A ∩ B) / P(B): die Wahrscheinlichkeit von A, wenn man schon weiß, dass B eingetreten ist.","Von den Zuschauern über 25 Jahre hatten 80 % eine positive Meinung: P(positiv | über 25) = 0,8.","P(Sechs | gerade Zahl) = (1/6) / (1/2) = 1/3."),
+  ST("s-wr",2,"Stochastische Unabhängigkeit","A und B sind unabhängig, wenn P(A ∩ B) = P(A) · P(B) gilt. Gleichbedeutend: P(A|B) = P(A).","Rauchen: P(männlich ∩ raucht) = 0,2308, aber P(männlich) · P(raucht) = 0,2396 → abhängig.","Zwei Würfelwürfe hintereinander sind unabhängig."),
+  ST("s-wr",2,"Satz der totalen Wahrscheinlichkeit","P(A) = Σ P(A|Bᵢ) · P(Bᵢ), wenn die Ereignisse Bᵢ den Ergebnisraum vollständig und überschneidungsfrei zerlegen.","Zeitung: P(liest) = 0,4 · 0,6 + 0,3 · 0,4 = 0,36.","Ausschuss aus zwei Maschinen: P(defekt) = P(defekt|M1) · P(M1) + P(defekt|M2) · P(M2)."),
+  ST("s-wr",3,"Satz von Bayes","P(Bᵢ|A) = P(A|Bᵢ) · P(Bᵢ) / P(A). Damit dreht man eine bedingte Wahrscheinlichkeit um.","P(männlich | liest Zeitung) = 0,24 / 0,36 = 0,667.","Wie wahrscheinlich ist eine Krankheit, wenn der Test positiv ist?"),
+  ST("s-vert",1,"Zufallsvariable","Ordnet jedem Ergebnis eines Zufallsexperiments eine Zahl zu. Diskret: abzählbar viele Werte. Stetig: Werte aus einem Intervall.","X = Anzahl der Reisenden in einem Taxi (1 bis 4).","X = Augensumme zweier Würfel; Y = Wartezeit an der Haltestelle."),
+  ST("s-vert",1,"Erwartungswert","Mittelwert einer Zufallsvariablen auf lange Sicht: E(X) = Σ xᵢ · f(xᵢ) (diskret) bzw. ∫ x · f(x) dx (stetig).","Taxi: E(X) = 1 · 0,3 + 2 · 0,4 + 3 · 0,2 + 4 · 0,1 = 2,1 Reisende.","Fairer Würfel: E(X) = 3,5."),
+  ST("s-vert",1,"Varianz","Mittlere quadratische Abweichung vom Erwartungswert: Var(X) = E[(X − μ)²] = E(X²) − μ². Die Wurzel daraus ist die Standardabweichung σ.","Gleichverteilung auf [0; 10]: Var(X) = (10 − 0)² / 12 = 8,33.","Fairer Würfel: Var(X) = 35/12 ≈ 2,92."),
+  ST("s-vert",2,"Binomialverteilung","Anzahl der Erfolge bei n unabhängigen Versuchen mit gleicher Erfolgswahrscheinlichkeit π (Ziehen mit Zurücklegen). P(X = x) = (n über x) · πˣ · (1 − π)ⁿ⁻ˣ, E = nπ, Var = nπ(1 − π).","40 % fahren mit dem PKW: P(keiner von 5) = 0,6⁵ = 0,0778.","10 Münzwürfe, X = Anzahl Kopf ~ B(10; 0,5)."),
+  ST("s-vert",2,"Hypergeometrische Verteilung","Anzahl der Erfolge beim Ziehen ohne Zurücklegen von n aus N Elementen, von denen M Erfolge sind. P(X = x) = (M über x)(N−M über n−x) / (N über n).","Prüfung: 3 von 10 Gebieten, 5 vorbereitet. P(mindestens 2 vorbereitet) = 60/120 = 0,5.","Lotto 6 aus 49: Anzahl Richtige."),
+  ST("s-vert",2,"Poisson-Verteilung","Anzahl seltener, unabhängiger Ereignisse in einem festen Zeitraum oder Bereich mit mittlerer Rate λ. P(X = x) = λˣ e^(−λ) / x!, E = Var = λ.","2 Tippfehler pro Seite im Mittel: P(kein Fehler) = e⁻² = 0,1353.","Anrufe pro Minute in einer Hotline."),
+  ST("s-vert",2,"Normalverteilung","Stetige, symmetrische Glockenkurve mit Erwartungswert μ und Varianz σ²; Schreibweise N(μ; σ²). Summen und Mittelwerte vieler Zufallsgrößen sind annähernd normalverteilt.","X ~ N(10; 25), also σ = 5: P(X ≤ 15) = Φ(1) = 0,8413.","Körpergröße, Messfehler, Füllmengen."),
+  ST("s-vert",2,"Standardisierung","Z = (X − μ) / σ macht aus jeder Normalverteilung die Standardnormalverteilung N(0; 1). Ihre Verteilungsfunktion Φ(z) steht in der Tabelle; Φ(−z) = 1 − Φ(z).","P(0 ≤ X ≤ 11) bei N(10; 25) = Φ(0,2) − Φ(−2) = 0,5565.","IQ ~ N(100; 15²): IQ 130 entspricht z = 2."),
+  ST("s-vert",3,"Exponentialverteilung","Wartezeit zwischen zwei Ereignissen eines Poisson-Prozesses mit Rate λ: P(X ≤ x) = 1 − e^(−λx), E(X) = 1/λ.","6 Autos pro Stunde = 0,1 pro Minute: P(Abstand ≤ 30 min) = 1 − e⁻³ = 0,9502.","Zeit bis zum nächsten Kunden an der Kasse."),
+  ST("s-vert",3,"Approximationsregeln","Wann eine Verteilung durch eine einfachere ersetzt werden darf: hypergeometrisch → binomial bei N ≥ 20n; binomial → Poisson bei n > 10 und π < 0,05; binomial → normal bei nπ(1 − π) ≥ 9; Poisson → normal bei λ ≥ 9.","Hundefutter: 75 von 2.000 Dosen, 2.000 ≥ 20 · 75 → binomial; 75 · 0,15 · 0,85 = 9,56 ≥ 9 → normal.","B(100; 0,02) → Poisson mit λ = 2."),
+  ST("s-stich",1,"Grundgesamtheit","Die Menge aller Elemente, über die eine Aussage getroffen werden soll. Ihr Umfang heißt N, ihre Kennzahlen μ, σ², π.","Alle Studierenden der FH Wedel.","Alle Wahlberechtigten in Hamburg."),
+  ST("s-stich",1,"Stichprobe","Eine Auswahl von n Elementen aus der Grundgesamtheit. Ihre Kennzahlen x̄, s², p dienen als Schätzwerte für die Grundgesamtheit.","5 gekaufte Schoko-Weihnachtsmänner werden gewogen.","1.000 Befragte einer Wahlumfrage."),
+  ST("s-stich",1,"Zufallsstichprobe","Jedes Element der Grundgesamtheit hat dieselbe (bekannte, von null verschiedene) Chance, ausgewählt zu werden. Nur dann ist der Schluss auf die Grundgesamtheit zulässig.","Matrikelnummern per Zufallszahl ziehen statt Leute in der Mensa ansprechen.","Losverfahren aus der Kundenliste."),
+  ST("s-stich",2,"Standardfehler","Standardabweichung einer Stichprobenfunktion. Mittelwert: σ_x̄ = σ / √n. Anteil: σ_p = √(π(1 − π) / n). Er sinkt mit wachsendem n.","Personalkartei: σ_p = √(0,6 · 0,4 / 400) = 0,0245.","Vierfacher Stichprobenumfang halbiert den Standardfehler."),
+  ST("s-stich",2,"Zentraler Grenzwertsatz","Der Stichprobenmittelwert X̄ ist für große n annähernd normalverteilt mit μ und σ²/n, egal wie die Grundgesamtheit verteilt ist. Faustregel: n > 30.","Mittleres Einkommen aus 100 Haushalten ist annähernd normalverteilt, obwohl Einkommen schief verteilt sind.","Durchschnitt von 50 Würfelwürfen."),
+  ST("s-stich",3,"Endlichkeitskorrektur","Faktor √((N − n) / (N − 1)) für den Standardfehler beim Ziehen ohne Zurücklegen. Er ist nötig, wenn n/N > 0,05.","Siedlung mit 1.000 Frauen, Stichprobe 100: n/N = 0,1 → Faktor √(900/999) = 0,949.","Aus 400 Schülern einer Schule werden 80 befragt."),
+  ST("s-stich",2,"t-Verteilung","Verteilung von T = (X̄ − μ) / (S/√n), wenn σ unbekannt ist und durch s geschätzt wird (normalverteilte Grundgesamtheit). ν = n − 1 Freiheitsgrade; ab ν ≥ 30 fast wie N(0; 1).","Kopfumfang: n = 31, S² = 14 → t(0,995; 30) = 2,750 statt z = 2,576.","t(0,975; 4) = 2,776 ist deutlich größer als 1,96."),
+  ST("s-stich",3,"χ²-Verteilung","Verteilung von (n − 1)S² / σ² bei normalverteilter Grundgesamtheit mit ν = n − 1 Freiheitsgraden. Nur positive Werte, rechtsschief, Erwartungswert ν.","σ² = 100, n = 20: P(70 ≤ S² ≤ 110) = P(13,3 ≤ χ²₁₉ ≤ 20,9) = 0,4805.","χ²(0,95; 10) = 18,307."),
+  ST("s-stich",3,"Stetigkeitskorrektur","Wird eine diskrete Verteilung durch die Normalverteilung angenähert, verschiebt man die Grenze um 0,5: P(X ≤ k) ≈ Φ((k + 0,5 − μ) / σ), P(X ≥ k) ≈ 1 − Φ((k − 0,5 − μ) / σ).","Goldfische: P(X ≥ 80) ≈ 1 − Φ((79,5 − 79,9) / 3,46) = 0,546.","P(X = 32) bei B(64; 0,5) ≈ Φ(0,125) − Φ(−0,125) = 0,0995."),
+  ST("s-schaetz",1,"Punktschätzung","Ein einzelner Schätzwert für einen unbekannten Parameter der Grundgesamtheit: x̄ für μ, p für π, s² für σ².","Aktienfonds: x̄ = 9.868,70 als Schätzwert für den mittleren Erfolg.","Wahlumfrage: 31 % der Befragten → Schätzwert π̂ = 0,31."),
+  ST("s-schaetz",2,"Erwartungstreue","Ein Schätzer ist erwartungstreu, wenn sein Erwartungswert dem wahren Parameter entspricht. Deshalb teilt die Stichprobenvarianz s² durch n − 1 und nicht durch n.","E(X̄) = μ: der Stichprobenmittelwert ist erwartungstreu.","Der ML-Schätzer (1/n)Σ(xᵢ − x̄)² unterschätzt σ² im Mittel."),
+  ST("s-schaetz",3,"Maximum-Likelihood-Schätzung","Man wählt den Parameterwert, unter dem die beobachtete Stichprobe am wahrscheinlichsten ist: Likelihood-Funktion ableiten (meist ihren Logarithmus), gleich null setzen.","Normalverteilung: μ̂ = x̄ und σ̂² = (1/n) Σ(xᵢ − x̄)².","Münze: 7 Kopf in 10 Würfen → π̂ = 0,7."),
+  ST("s-schaetz",1,"Konfidenzintervall","Intervall, das den unbekannten Parameter mit der Sicherheit 1 − α überdeckt: Schätzwert ± kritischer Wert · Standardfehler.","Kopfumfang: 42 ± 2,576 · 4/10 = [40,97; 43,03] cm.","Umfrage: 31 % ± 2,9 Prozentpunkte."),
+  ST("s-schaetz",1,"Konfidenzniveau","Die Sicherheit 1 − α eines Konfidenzintervalls, z. B. 95 % oder 99 %. Höheres Niveau oder kleineres n → breiteres Intervall.","99 % → z = 2,576; 95 % → z = 1,96.","Wer sicherer sein will, muss ein ungenaueres (breiteres) Intervall hinnehmen."),
+  ST("s-schaetz",2,"Konfidenzintervall für den Anteil","p ± z(1 − α/2) · √(p(1 − p) / n). Die Normalverteilungsnäherung ist erst bei n · p · (1 − p) ≥ 9 brauchbar.","Statistik-Spaß: n = 10, p = 0,3, α = 0,1 → [0,062; 0,538], aber 10 · 0,3 · 0,7 = 2,1 < 9: nur grob.","500 Befragte, 40 % → 0,4 ± 1,96 · 0,0219 = [0,357; 0,443]."),
+  ST("s-schaetz",3,"Konfidenzintervall für die Varianz","[(n − 1)s² / χ²(1 − α/2) ; (n − 1)s² / χ²(α/2)] mit ν = n − 1. Für die Standardabweichung zieht man aus beiden Grenzen die Wurzel.","Körpergröße: n = 16, S² = 100, 90 % → σ zwischen 7,75 und 14,37 cm.","Abfüllanlage: Schwankung der Füllmenge eingrenzen."),
+  ST("s-schaetz",2,"Notwendiger Stichprobenumfang","Kleinstes n, damit die halbe Intervallbreite e eingehalten wird: n ≥ z²σ²/e² (Mittelwert), n ≥ z²π(1 − π)/e² (Anteil). Immer aufrunden. Halbe Breite gewünscht → vierfaches n.","Kurzzeitarbeitslose: Intervall halb so lang → n = 4 · 123 = 492.","Umfrage mit ±3 Prozentpunkten bei 95 %: n ≥ 1,96² · 0,25 / 0,03² = 1.068."),
+  ST("s-test",1,"Nullhypothese","Die Behauptung H₀, die getestet wird. Sie enthält immer das Gleichheitszeichen (=, ≤ oder ≥). Beibehalten heißt nur: nicht widerlegt.","Hersteller: Weihnachtsmänner wiegen im Schnitt mindestens 100 g → H₀: μ ≥ 100.","H₀: Der Würfel ist fair, π = 1/6."),
+  ST("s-test",1,"Alternativhypothese","Das Gegenteil H₁ von H₀, also das, was man nachweisen möchte. Nur die Ablehnung von H₀ ist eine abgesicherte Aussage.","H₁: μ < 100 g (der Hersteller übertreibt).","H₁: Das neue Medikament wirkt besser als das alte."),
+  ST("s-test",1,"Signifikanzniveau","Die vorher festgelegte Irrtumswahrscheinlichkeit α, H₀ abzulehnen, obwohl sie stimmt. Üblich: 0,10; 0,05; 0,01.","Arzneimittel mit H₀ „schädliche Nebenwirkungen“: α sehr klein wählen.","α = 0,05: Bei richtiger H₀ irrt man in 5 von 100 Tests."),
+  ST("s-test",1,"Kritischer Wert","Grenze zwischen Annahme- und Ablehnungsbereich, z. B. c = μ₀ − z(1 − α) · σ/√n beim linksseitigen Test. Liegt die Prüfgröße im Ablehnungsbereich, wird H₀ abgelehnt.","Spiralfedern: c = 2.000 − 1,645 · 15 = 1.975,33 p.","Zweiseitig bei α = 0,05: ±1,96."),
+  ST("s-test",2,"Einseitiger Test","H₁ zeigt in eine Richtung (μ < μ₀ oder μ > μ₀), α liegt ganz auf einer Seite. Beim zweiseitigen Test (μ ≠ μ₀) liegt je α/2 auf beiden Seiten.","„Mindestens 100 g“ → linksseitig; „korrekt zugeschnitten, Sollwert 19 cm“ → zweiseitig.","„Ist der Anteil gestiegen?“ → rechtsseitig."),
+  ST("s-test",2,"Fehler 1. Art","H₀ wird abgelehnt, obwohl sie richtig ist. Seine Wahrscheinlichkeit ist höchstens α (Produzentenrisiko).","Eine einwandfreie Mehllieferung wird zurückgewiesen.","Ein Unschuldiger wird verurteilt."),
+  ST("s-test",2,"Fehler 2. Art","H₀ wird beibehalten, obwohl sie falsch ist. Seine Wahrscheinlichkeit β hängt vom wahren Wert ab (Konsumentenrisiko). Bei festem n: kleineres α → größeres β.","Federn mit wahrer Kraft 1.960 p werden mit β = 0,153 trotzdem angenommen.","Ein Schuldiger wird freigesprochen."),
+  ST("s-test",3,"Trennschärfe","1 − β: die Wahrscheinlichkeit, eine falsche H₀ auch abzulehnen. Sie steigt mit n und mit dem Abstand zwischen wahrem Wert und μ₀.","Werkstücke: für β ≤ 0,05 bei μ₁ = 10,5 braucht man n = 44.","Je näher p an 0,3 liegt, desto schlechter erkennt der Test den Unterschied."),
+  ST("s-test",2,"Gauß-Test","Test für μ bei bekannter Varianz (oder n > 30, dann mit s): Z = (x̄ − μ₀) / (σ/√n), Vergleich mit dem z-Quantil.","Mehltüten: σ = 60 g, n = 36 → σ_x̄ = 10 g.","Abfüllmenge 500 ml mit bekannter Maschinenstreuung prüfen."),
+  ST("s-test",2,"t-Test","Test für μ bei unbekannter Varianz und normalverteilter Grundgesamtheit: T = (x̄ − μ₀) / (s/√n), Vergleich mit t(n − 1).","Werkstücke: T = (19,2 − 19) / (0,2/4) = 4,0 > t(0,975; 15) = 2,131 → ablehnen.","Kleine Stichprobe von 8 Messungen, σ unbekannt."),
+  ST("s-test",3,"Doppelter t-Test","Vergleich zweier Mittelwerte aus unabhängigen Stichproben mit gleicher Varianz. Gepoolte Varianz s² = ((n₁ − 1)s₁² + (n₂ − 1)s₂²) / (n₁ + n₂ − 2), ν = n₁ + n₂ − 2.","Autobatterien: T = 2,86 > 1,968 → Lebensdauern unterscheiden sich.","Verbundene Stichproben (Zwillinge, vorher/nachher) testet man stattdessen über die Differenzen."),
+  ST("s-test",2,"Anteilstest","Test für einen Anteilswert π: Z = (p − π₀) / √(π₀(1 − π₀) / n). Der Standardfehler verwendet π₀ aus H₀.","Raketen: p = 19/144 = 0,132, Z = 1,28 < 1,645 → Behauptung „höchstens 10 %“ nicht widerlegt.","Ist der Anteil der Unterstützer über 30 % gestiegen?"),
+  ST("s-test",3,"Varianztest","Test für σ² bei normalverteilter Grundgesamtheit: χ² = (n − 1)s² / σ₀², Vergleich mit dem χ²-Quantil (ν = n − 1).","Leuchtmittel: χ² = 29 · 170 / 100 = 49,3 < 49,59 → keine signifikante Erhöhung.","Bolzen: s = 0,135 statt σ₀ = 0,1 bei n = 8."),
+  ST("s-chi",1,"Kontingenztabelle","Kreuztabelle der beobachteten Häufigkeiten hᵢⱼ zweier Merkmale mit Zeilensummen hᵢ• und Spaltensummen h•ⱼ.","Studienrichtung (WIng, Informatik) × Verkehrsmittel (Bus, Auto, Rad).","Geschlecht × bevorzugte Partei."),
+  ST("s-chi",1,"Erwartete Häufigkeit","Die Häufigkeit, die bei Gültigkeit von H₀ zu erwarten wäre; bei Unabhängigkeit eᵢⱼ = hᵢ• · h•ⱼ / n. Jede erwartete Häufigkeit muss mindestens 5 sein, sonst Klassen zusammenfassen.","Direktion: erwartet 0,33 bzw. 0,67 → mit Ressortleitung zusammenfassen.","Fairer Würfel, 60 Würfe: je 10 erwartet."),
+  ST("s-chi",2,"Freiheitsgrade","Anzahl der frei wählbaren Werte. Anpassungstest: ν = r − m − 1 (r Klassen, m geschätzte Parameter). Unabhängigkeit und Homogenität: ν = (r − 1)(s − 1).","Poisson mit geschätztem λ, 4 Klassen: ν = 4 − 1 − 1 = 2.","3 × 4-Tabelle: ν = 2 · 3 = 6."),
+  ST("s-chi",2,"χ²-Anpassungstest","Prüft, ob beobachtete Häufigkeiten zu einer angenommenen Verteilung passen: χ² = Σ (hᵢ − eᵢ)² / eᵢ. H₀ wird abgelehnt, wenn χ² > χ²(1 − α; ν).","Lose: χ² = 10,0 > 5,99 → die Angabe 10/20/70 % ist widerlegt.","Ist ein Würfel fair?"),
+  ST("s-chi",2,"χ²-Unabhängigkeitstest","Prüft an einer Stichprobe, ob zwei Merkmale unabhängig sind. Prüfgröße χ² = Σ Σ (hᵢⱼ − eᵢⱼ)² / eᵢⱼ mit ν = (r − 1)(s − 1).","FH Wedel: χ² = 1,27 < 5,99 → kein Zusammenhang zwischen Studienrichtung und Verkehrsmittel nachweisbar.","Hängt die Wahlabsicht vom Alter ab?"),
+  ST("s-chi",3,"χ²-Homogenitätstest","Prüft, ob zwei oder mehr Stichproben aus derselben Grundgesamtheit stammen. Die Rechnung ist dieselbe wie beim Unabhängigkeitstest.","Maschine 1 und 2: χ² = 6,0 > 5,99 → nicht homogen.","Ost und West: gleiche Altersverteilung?"),
+  ST("s-chi",2,"p-Wert","Wahrscheinlichkeit, unter H₀ ein mindestens so extremes Ergebnis wie das beobachtete zu erhalten. Entscheidung: p ≤ α → H₀ ablehnen, p > α → H₀ beibehalten.","Qualitätsstufen: p = P(χ²₂ ≥ 6,0) = 0,0498 ≤ 0,05 → ablehnen.","p = 0,20: Das Ergebnis ist unter H₀ nicht ungewöhnlich.")
+);
+Object.assign(UB,{
+  "Vierfeldertafel":["st-wr","aufgaben","1"], "Stochastische Unabhängigkeit":["st-wr","aufgaben","1"], "Satz von Bayes":["st-wr","aufgaben","4"],
+  "Satz der totalen Wahrscheinlichkeit":["st-wr","aufgaben","5"], "Binomialverteilung":["st-vert","aufgaben","4"], "Hypergeometrische Verteilung":["st-vert","aufgaben","3"],
+  "Poisson-Verteilung":["st-vert","aufgaben","5"], "Exponentialverteilung":["st-vert","aufgaben","7"], "Approximationsregeln":["st-stich","aufgaben","4"],
+  "Endlichkeitskorrektur":["st-test","aufgaben","8"], "t-Verteilung":["st-stich","aufgaben","3"], "χ²-Verteilung":["st-stich","aufgaben","9"],
+  "Stetigkeitskorrektur":["st-stich","aufgaben","7"], "Maximum-Likelihood-Schätzung":["st-schaetz","aufgaben","1"], "Notwendiger Stichprobenumfang":["st-schaetz","aufgaben","6"],
+  "Konfidenzintervall für die Varianz":["st-schaetz","aufgaben","5"], "Fehler 2. Art":["st-test","aufgaben","2"], "Trennschärfe":["st-test","aufgaben","3"],
+  "t-Test":["st-test","aufgaben","4"], "Doppelter t-Test":["st-klausur","aufgaben","k2-2"], "Anteilstest":["st-test","aufgaben","6"], "Varianztest":["st-test","aufgaben","7"],
+  "p-Wert":["st-chi","aufgaben","2"], "χ²-Homogenitätstest":["st-chi","aufgaben","2"], "χ²-Anpassungstest":["st-chi","aufgaben","3"]
+});
+
+
+const SMOD=(id,group,title,short,o)=>({id,group,subj:"stat",title,short,sources:[],status:"fertig",plan:[],learn:[],flash:[],quiz:[],tasks:[],...o});
+const STX=(id,title,quote,text,sol,result)=>({id,kind:"text",title,src:"",quote,text,sol,result});
+MODULES.push(
+SMOD("st-wr","st-grund","Wahrscheinlichkeit","Ereignisse, Vierfeldertafel, bedingte Wahrscheinlichkeit, Bayes",{
+ learn:[
+  {h:"Ereignisse und Wahrscheinlichkeiten", html:`<p>Ein <b>Zufallsexperiment</b> hat mehrere mögliche Ergebnisse. Ein <b>Ereignis</b> ist eine Menge solcher Ergebnisse. Wahrscheinlichkeiten liegen immer zwischen 0 und 1.</p>
+${SF("P(Ā) = 1 − P(A)<br>P(A ∪ B) = P(A) + P(B) − P(A ∩ B)<br>Laplace: P(A) = günstige / mögliche Ergebnisse")}
+<p>Die Vorlesung unterscheidet drei Zugänge: <b>klassisch</b> (Laplace, gleich wahrscheinliche Ergebnisse), <b>statistisch</b> (relative Häufigkeit bei vielen Wiederholungen) und <b>subjektiv</b> (Einschätzung einer Person).</p>`},
+  {h:"Vierfeldertafel", html:`<p>Zwei Merkmale mit ihren Gegenereignissen ergeben vier Felder. Die Summen am Rand sind die einfachen Wahrscheinlichkeiten.</p>
+${TB(["","B: raucht","B̄: raucht nicht","Σ"],[["A: männlich","300","600","900"],["Ā: weiblich","150","250","400"],["Σ","450","850","1.300"]])}
+<p>Fehlende Felder ergeben sich aus den Summen: 400 Studentinnen − 250 Nichtraucherinnen = 150 Raucherinnen.</p>`},
+  {h:"Bedingte Wahrscheinlichkeit und Unabhängigkeit", html:`${SF("P(A|B) = P(A ∩ B) / P(B)<br>Multiplikationssatz: P(A ∩ B) = P(A|B) · P(B)<br>unabhängig ⇔ P(A ∩ B) = P(A) · P(B) ⇔ P(A|B) = P(A)")}
+<p>Die Bedingung schränkt die Grundmenge ein: Bei P(Nichtraucherin | weiblich) zählen nur die 400 Studentinnen.</p>
+${SM("Zur Prüfung der Unabhängigkeit immer beide Seiten ausrechnen und vergleichen. Schon eine kleine Abweichung bedeutet: abhängig.")}`},
+  {h:"Totale Wahrscheinlichkeit und Bayes", html:`${SF("P(A) = Σ P(A|Bᵢ) · P(Bᵢ)<br>P(Bⱼ|A) = P(A|Bⱼ) · P(Bⱼ) / P(A)")}
+<p>Zeitung: 40 % der Männer und 30 % der Frauen lesen sie, 40 % der Bevölkerung sind Frauen.</p>
+${SF("P(Z) = 0,4 · 0,6 + 0,3 · 0,4 = 0,36<br>P(m|Z) = 0,24 / 0,36 = 0,667")}
+<p>Ein Baumdiagramm hilft: erste Stufe Geschlecht, zweite Stufe Lesen. Pfade multiplizieren, passende Pfade addieren.</p>`}
+ ],
+ flash:[
+  {q:"Formel der bedingten Wahrscheinlichkeit?", a:"P(A|B) = P(A ∩ B) / P(B)."},
+  {q:"Wann sind A und B stochastisch unabhängig?", a:"Wenn P(A ∩ B) = P(A) · P(B), also P(A|B) = P(A)."},
+  {q:"Satz der totalen Wahrscheinlichkeit?", a:"P(A) = Σ P(A|Bᵢ) · P(Bᵢ) über eine vollständige Zerlegung B₁, B₂, …"},
+  {q:"Wofür braucht man den Satz von Bayes?", a:"Um eine bedingte Wahrscheinlichkeit umzudrehen: aus P(A|B) wird P(B|A)."},
+  {q:"P(A ∪ B) für beliebige Ereignisse?", a:"P(A) + P(B) − P(A ∩ B)."},
+  {q:"Drei Wahrscheinlichkeitsbegriffe der Vorlesung?", a:"Klassisch (Laplace), statistisch (relative Häufigkeit) und subjektiv."}
+ ],
+ quiz:[
+  {q:"Von 400 Studentinnen rauchen 250 nicht. Wie groß ist P(Nichtraucherin | Studentin)?", opts:["0,625","0,192","0,294"], ok:0, ex:"250 / 400 = 0,625. Die Bedingung „Studentin“ macht die 400 zur Grundmenge."},
+  {q:"P(A) = 0,5, P(B) = 0,4, P(A ∩ B) = 0,2. Sind A und B unabhängig?", opts:["Ja, denn 0,5 · 0,4 = 0,2","Nein, denn 0,2 < 0,5","Das lässt sich nicht entscheiden"], ok:0, ex:"P(A) · P(B) = 0,2 = P(A ∩ B)."},
+  {q:"Ein Behälter: 1 weißer, 2 rote Bälle. Nach „weiß“ kommt ein weißer dazu, nach „rot“ kommen zwei rote dazu. P(rot im zweiten Zug)?", opts:["0,7","0,667","0,6"], ok:0, ex:"(2/4) · (1/3) + (4/5) · (2/3) = 0,167 + 0,533 = 0,7."},
+  {q:"Was berechnet der Satz von Bayes im Zeitungsbeispiel?", opts:["P(männlich | liest)","P(liest | männlich)","P(liest)"], ok:0, ex:"Gegeben sind P(liest | Geschlecht); gesucht ist die Umkehrung P(männlich | liest) = 0,667."}
+ ],
+ tasks:[
+  STX("1","Rauchen und Studieren","300 der insgesamt 900 Studenten gaben an zu rauchen. 250 Studentinnen gaben an, nicht zu rauchen.","1.300 Studierende. (1) Vierfeldertafel mit A: männlich, B: raucht. (2) Mit welcher Wahrscheinlichkeit ist eine Studentin Nichtraucherin? (3) Sind Geschlecht und Rauchen abhängig?",
+   `${TB(["","raucht","raucht nicht","Σ"],[["männlich","300","600","900"],["weiblich","150","250","400"],["Σ","450","850","1.300"]])}<p>(2) P(B̄|Ā) = 250 / 400 = 0,625.</p><p>(3) P(A ∩ B) = 300/1.300 = 0,2308, aber P(A) · P(B) = (900/1.300) · (450/1.300) = 0,2396. Die Werte weichen ab, also abhängig.</p>${SAS("Eine zufällig angetroffene Studentin ist mit 62,5 % Nichtraucherin; Geschlecht und Rauchverhalten sind voneinander abhängig.")}`,"0,625 · abhängig"),
+  STX("2","Fernsehsendung","30 % der Zuschauer waren 25 Jahre und jünger. Von diesen hatten 50 % und von den übrigen 80 % eine positive Meinung.","Ohne Tabelle, nur mit Formeln: (1) Anteil über 25 unter den Positiven? (2) Anteil ohne positive Meinung unter den über 25-Jährigen? (3) Ist das Alter unabhängig von der Einstellung?",
+   `<p>P(J) = 0,3, P(Ä) = 0,7, P(+|J) = 0,5, P(+|Ä) = 0,8.</p>${SF("P(+) = 0,5 · 0,3 + 0,8 · 0,7 = 0,71<br>(1) P(Ä|+) = 0,56 / 0,71 = 0,789<br>(2) P(−|Ä) = 1 − 0,8 = 0,2<br>(3) P(+|J) = 0,5 ≠ P(+) = 0,71 → abhängig")}${SAS("78,9 % der positiv Urteilenden waren älter als 25, 20 % der Älteren urteilten nicht positiv; Alter und Einstellung sind abhängig.")}`,"78,9 % · 20 % · abhängig"),
+  STX("3","Mit dem PKW zur Arbeit","Von 24,8 Millionen Berufstätigen erreichten 9,92 Millionen ihren Arbeitsplatz mit dem PKW.","Wahrscheinlichkeit, dass (1) von 5 Mitarbeitern keiner, (2) von 8 alle, (3) von 10 mehr als 2 mit dem PKW kommen.",
+   `<p>π = 9,92 / 24,8 = 0,4; X ~ B(n; 0,4), da die Grundgesamtheit riesig ist.</p>${SF("(1) P(X = 0) = 0,6⁵ = 0,0778<br>(2) P(X = 8) = 0,4⁸ = 0,00066<br>(3) P(X > 2) = 1 − [0,6¹⁰ + 10 · 0,4 · 0,6⁹ + 45 · 0,4² · 0,6⁸] = 1 − 0,1673 = 0,8327")}${SAS("Keiner von 5 kommt mit 7,8 %, alle 8 mit 0,07 % und mehr als 2 von 10 mit 83,3 % Wahrscheinlichkeit mit dem PKW.")}`,"0,0778 · 0,00066 · 0,8327"),
+  STX("4","Tageszeitung","40 % der männlichen und 30 % der weiblichen Bevölkerung lesen die Zeitung. Der Frauenanteil beträgt 40 %.","Wahrscheinlichkeit, dass eine zufällige Person (1) die Zeitung liest, (2) männlich ist, wenn sie die Zeitung liest, (3) die Zeitung liest und weiblich ist.",
+   `${SF("(1) P(Z) = 0,4 · 0,6 + 0,3 · 0,4 = 0,36<br>(2) P(m|Z) = 0,24 / 0,36 = 0,667<br>(3) P(Z ∩ w) = 0,3 · 0,4 = 0,12")}${SAS("36 % lesen die Zeitung; unter den Lesern sind zwei Drittel Männer; 12 % der Bevölkerung sind Leserinnen.")}`,"0,36 · 0,667 · 0,12"),
+  STX("5","Bälle nachlegen","Ein Behälter enthält einen weißen und zwei rote Bälle …","Nach „weiß“ wird ein weißer Ball hinzugefügt, nach „rot“ zwei rote (der gezogene Ball wird jeweils zurückgelegt). Totale Wahrscheinlichkeit für „rot“ im zweiten Zug?",
+   `${SF("P(r₂) = P(r₂|w₁) · P(w₁) + P(r₂|r₁) · P(r₁) = 2/4 · 1/3 + 4/5 · 2/3 = 0,7")}${SAS("Beim zweiten Ziehen erscheint mit 70 % Wahrscheinlichkeit ein roter Ball.")}`,"0,7")
+ ]}),
+SMOD("st-vert","st-grund","Verteilungen","Erwartungswert, Binomial, hypergeometrisch, Poisson, Normal, Approximation",{
+ learn:[
+  {h:"Erwartungswert und Varianz", html:`${SF("diskret: E(X) = Σ xᵢ f(xᵢ), Var(X) = Σ (xᵢ − μ)² f(xᵢ)<br>stetig: E(X) = ∫ x f(x) dx<br>Gleichverteilung auf [α; β]: E = (α + β)/2, Var = (β − α)²/12")}
+${SM("E(g(X)) ist nicht g(E(X)). Kosten pro Reisendem im Taxi: E(60/X) = 35,50 €, nicht 60/2,1 = 28,57 €.")}`},
+  {h:"Diskrete Verteilungen", html:`${TB(["Verteilung","Situation","E(X)","Var(X)"],[["Binomial B(n; π)","n Versuche mit Zurücklegen","nπ","nπ(1 − π)"],["Hypergeometrisch H(N; M; n)","n Ziehungen ohne Zurücklegen","n·M/N","n·M/N·(1 − M/N)·(N − n)/(N − 1)"],["Poisson P(λ)","seltene Ereignisse pro Zeitraum","λ","λ"],["Geometrisch","Versuche bis zum ersten Erfolg","1/π","(1 − π)/π²"]])}
+${SF("Binomial: P(X = x) = (n über x) πˣ (1 − π)ⁿ⁻ˣ<br>Poisson: P(X = x) = λˣ e^(−λ) / x!")}`},
+  {h:"Normalverteilung und Standardisierung", html:`<p>Für N(μ; σ²) liest man Wahrscheinlichkeiten über z = (x − μ)/σ in der Tabelle der Standardnormalverteilung ab.</p>
+${SF("P(X ≤ x) = Φ((x − μ)/σ)<br>Φ(−z) = 1 − Φ(z)<br>P(a ≤ X ≤ b) = Φ((b − μ)/σ) − Φ((a − μ)/σ)")}
+${SM("In N(10; 25) ist 25 die Varianz, also σ = 5.")}`},
+  {h:"Approximationsregeln", html:`${TB(["von → nach","Bedingung","Parameter"],[["hypergeometrisch → binomial","N ≥ 20n","π = M/N"],["binomial → Poisson","n > 10, π < 0,05","λ = nπ"],["binomial → normal","nπ(1 − π) ≥ 9","μ = nπ, σ² = nπ(1 − π)"],["hypergeometrisch → normal","n·M/N·(1 − M/N) ≥ 9, N ≥ 20n","σ² mit Faktor (N − n)/(N − 1)"],["Poisson → normal","λ ≥ 9","μ = σ² = λ"],["t → Standardnormal","ν ≥ 30","t ≈ z"],["χ² → Standardnormal","ν ≥ 30","z = √(2χ²) − √(2ν − 1)"]])}
+<p>Bei diskret → stetig gehört die <b>Stetigkeitskorrektur</b> (± 0,5) dazu.</p>`}
+ ],
+ flash:[
+  {q:"E und Var der Binomialverteilung?", a:"E = nπ, Var = nπ(1 − π)."},
+  {q:"Wann nimmt man die hypergeometrische statt der Binomialverteilung?", a:"Beim Ziehen ohne Zurücklegen aus einer kleinen Grundgesamtheit (N < 20n)."},
+  {q:"Was gilt für Erwartungswert und Varianz der Poisson-Verteilung?", a:"Beide sind λ."},
+  {q:"Faustregel: Binomial durch Normal ersetzen?", a:"Wenn nπ(1 − π) ≥ 9."},
+  {q:"Faustregel: Binomial durch Poisson ersetzen?", a:"n > 10 und π < 0,05, mit λ = nπ."},
+  {q:"Zusammenhang Poisson- und Exponentialverteilung?", a:"Poisson zählt Ereignisse pro Zeitraum, die Exponentialverteilung beschreibt die Wartezeit dazwischen."},
+  {q:"Φ(−1,5) mit Φ(1,5) = 0,9332?", a:"1 − 0,9332 = 0,0668."}
+ ],
+ quiz:[
+  {q:"Ein Ausschuss mit 12 Mitgliedern, jedes kommt mit 0,8. Welche Verteilung hat die Zahl der Anwesenden?", opts:["B(12; 0,8)","P(9,6)","N(12; 0,8)"], ok:0, ex:"12 unabhängige Ja/Nein-Versuche mit gleicher Wahrscheinlichkeit."},
+  {q:"3 von 10 Prüfungsgebieten werden gezogen, 5 sind vorbereitet. Welche Verteilung?", opts:["Hypergeometrisch","Binomial","Poisson"], ok:0, ex:"Ein Gebiet kann nicht zweimal gezogen werden: ohne Zurücklegen."},
+  {q:"X ~ N(10; 25). P(X ≤ 15)?", opts:["0,8413","0,6554","0,9772"], ok:0, ex:"σ = 5, z = 1, Φ(1) = 0,8413."},
+  {q:"Mit welcher Wahrscheinlichkeit ist bei 2 Fehlern pro Seite (Poisson) eine Seite fehlerfrei?", opts:["0,1353","0,2707","0,5"], ok:0, ex:"P(X = 0) = e⁻² = 0,1353."},
+  {q:"P(X = 32) bei B(64; 0,5) über die Normalverteilung ohne Stetigkeitskorrektur?", opts:["0, ein einzelner Punkt hat bei einer stetigen Verteilung Wahrscheinlichkeit 0","0,0995","0,5"], ok:0, ex:"Erst mit Korrektur, P(31,5 ≤ X ≤ 32,5) = 0,0995, wird die Näherung sinnvoll; exakt sind es 0,0993."}
+ ],
+ tasks:[
+  STX("1","Gleichverteilung","Sei X eine auf dem Intervall [α; β] gleichverteilte stetige Zufallsvariable …","Berechne Erwartungswert und Varianz für α = 0 und β = 10.",`${SF("E(X) = ∫₀¹⁰ x/10 dx = 5<br>E(X²) = ∫₀¹⁰ x²/10 dx = 100/3<br>Var(X) = 100/3 − 25 = 8,33")}${SAS("Im Mittel liegt X bei 5, die Varianz beträgt 8,33.")}`,"E = 5 · Var = 8,33"),
+  STX("2","Taxi zum Flughafen","Die Fahrt kostet 60 €, unabhängig von der Anzahl der Reisenden.","P(X = 1, 2, 3, 4) = 0,3; 0,4; 0,2; 0,1. (1) Wie viele Reisende fahren durchschnittlich? (2) Erwartete Kosten Y pro Reisendem?",`${SF("(1) E(X) = 0,3 + 0,8 + 0,6 + 0,4 = 2,1<br>(2) E(Y) = 60 · (0,3/1 + 0,4/2 + 0,2/3 + 0,1/4) = 60 · 0,5917 = 35,50 €")}<p>Falle: 60 / 2,1 = 28,57 € ist falsch, weil E(60/X) ≠ 60/E(X).</p>${SAS("Im Mittel fahren 2,1 Personen; jeder Reisende zahlt im Mittel 35,50 €.")}`,"2,1 · 35,50 €"),
+  STX("3","Mündliche Prüfung","Für eine Prüfung werden Leistungen in 10 Gebieten verlangt. Ein Kandidat bereitet sich auf 5 Gebiete vor.","Geprüft werden 3 zufällige Gebiete. Wahrscheinlichkeit für mindestens zwei vorbereitete?",`<p>Ohne Zurücklegen: hypergeometrisch mit N = 10, M = 5, n = 3.</p>${SF("P(X ≥ 2) = [(5 über 2)(5 über 1) + (5 über 3)(5 über 0)] / (10 über 3) = (50 + 10) / 120 = 0,5")}${SAS("Mit 50 % Wahrscheinlichkeit wird er in mindestens zwei vorbereiteten Gebieten geprüft.")}`,"0,5"),
+  STX("4","Beschlussfähiger Ausschuss","Jedes Mitglied eines Ausschusses von 12 Personen geht mit der Wahrscheinlichkeit 0,8 zur nächsten Sitzung.","Beschlussfähig ab der Hälfte der Mitglieder. Wahrscheinlichkeit?",`<p>X ~ B(12; 0,8), gesucht P(X ≥ 6) = 1 − P(X ≤ 5).</p>${SF("P(X ≤ 5) = Σₓ₌₀⁵ (12 über x) 0,8ˣ 0,2¹²⁻ˣ = 0,0039<br>P(X ≥ 6) = 0,9961")}${SAS("Der Ausschuss ist mit 99,6 % Wahrscheinlichkeit beschlussfähig.")}`,"0,9961"),
+  STX("5","Tippfehler","Eine Sekretärin macht durchschnittlich 2 Tippfehler pro Seite.","Wahrscheinlichkeit für (1) keinen, (2) genau 2, (3) höchstens 2 Fehler auf einer Seite.",`<p>X ~ P(λ = 2).</p>${SF("(1) P(0) = e⁻² = 0,1353<br>(2) P(2) = 2² e⁻² / 2 = 0,2707<br>(3) P(X ≤ 2) = 0,1353 + 0,2707 + 0,2707 = 0,6767")}${SAS("Eine Seite ist mit 13,5 % fehlerfrei, hat mit 27,1 % genau zwei und mit 67,7 % höchstens zwei Fehler.")}`,"0,1353 · 0,2707 · 0,6767"),
+  STX("6","Signalgeber","Die Wahrscheinlichkeit, dass der Signalgeber beim Einschalten ausfällt, beträgt 0,02 %.","Wie oft kann er im Mittel eingeschaltet werden, bis er defekt ist (geometrische Verteilung)?",`<p>π = 0,0002 je Einschalten. X = Nummer des Einschaltens, bei dem er ausfällt.</p>${SF("E(X) = 1/π = 1/0,0002 = 5.000")}${SAS("Im Mittel fällt der Signalgeber beim 5.000. Einschalten aus, er übersteht also rund 4.999 Einschaltvorgänge.")}`,"5.000"),
+  STX("7","Einsame Landstraße","Im Durchschnitt kommen pro Stunde 6 Autos vorbei.","Y = Autos pro Stunde, X = Abstand zweier Autos in Minuten. (1) Verteilungen? (2) P(Y ≤ 3) und P(X ≤ 30).",`<p>(1) Y ~ Poisson(λ = 6), X ~ Exponential mit λ = 6/60 = 0,1 pro Minute.</p>${SF("(2) P(Y ≤ 3) = e⁻⁶ (1 + 6 + 18 + 36) = 0,1512<br>P(X ≤ 30) = 1 − e^(−0,1 · 30) = 1 − e⁻³ = 0,9502")}${SAS("Mit 15,1 % kommen höchstens 3 Autos pro Stunde; mit 95 % folgt das nächste Auto innerhalb einer halben Stunde.")}`,"0,1512 · 0,9502"),
+  STX("8","Normalverteilung mit Tabelle","X sei eine N(10; 25)-verteilte Zufallsvariable.","Bestimme P(X ≤ 15) und P(0 ≤ X ≤ 11).",`<p>σ = √25 = 5.</p>${SF("P(X ≤ 15) = Φ((15 − 10)/5) = Φ(1) = 0,8413<br>P(0 ≤ X ≤ 11) = Φ(0,2) − Φ(−2) = 0,5793 − 0,0228 = 0,5565")}${SAS("X liegt mit 84,1 % höchstens bei 15 und mit 55,7 % zwischen 0 und 11.")}`,"0,8413 · 0,5565"),
+  STX("9","Normalverteilungsapproximation","Man bestimme mit und ohne Stetigkeitskorrektur …","(1) X ~ B(64; 0,5): P(X = 32). (2) X ~ P(30): P(26 ≤ X ≤ 34).",`<p>(1) 64 · 0,5 · 0,5 = 16 ≥ 9, μ = 32, σ = 4.</p>${SF("mit Korrektur: Φ(0,5/4) − Φ(−0,5/4) = 0,0995 (exakt 0,0993)<br>ohne Korrektur: P(X = 32) = 0")}<p>(2) λ = 30 ≥ 9, μ = 30, σ = √30 = 5,477.</p>${SF("mit Korrektur: Φ(4,5/5,477) − Φ(−4,5/5,477) = 0,5887<br>ohne: Φ(4/5,477) − Φ(−4/5,477) = 0,5348 (exakt 0,5890)")}${SAS("Mit Stetigkeitskorrektur liegen die Näherungen fast genau auf den exakten Werten.")}`,"0,0995 · 0,5887"),
+  STX("10","Kennzahl mit χ²-Verteilung","X folgt einer χ²-Verteilung mit 10 Freiheitsgraden.","a) P(X ≤ 15) b) P(X ≥ 18) c) P(5 ≤ X ≤ 15) d) Grenzwert, den nur 5 % überschreiten.",`${SF("a) F(15 | 10) = 0,8679<br>b) 1 − F(18 | 10) = 0,0550<br>c) F(15 | 10) − F(5 | 10) = 0,8679 − 0,1088 = 0,7591<br>d) χ²(0,95; 10) = 18,307")}${SAS("86,8 % der Lieferungen sind unauffällig, 5,5 % werden kontrolliert, 75,9 % liegen im normalen Bereich; der Grenzwert ist 18,31.")}`,"0,868 · 0,055 · 0,759 · 18,31")
+ ]}),
+SMOD("st-stich","st-schliess","Stichproben","Mittelwert, Anteil, Varianz, Endlichkeitskorrektur",{
+ learn:[
+  {h:"Von der Stichprobe zur Grundgesamtheit", html:`<p>Die induktive Statistik schließt von einer <b>Zufallsstichprobe</b> (n Elemente) auf die <b>Grundgesamtheit</b> (N Elemente). Die Kennzahlen der Stichprobe (x̄, s², p) schwanken von Stichprobe zu Stichprobe; ihre Verteilung heißt <b>Stichprobenverteilung</b>.</p>
+${TB(["","Grundgesamtheit","Stichprobe"],[["Mittelwert","μ","x̄"],["Varianz","σ²","s² = Σ(xᵢ − x̄)² / (n − 1)"],["Anteil","π","p"],["Umfang","N","n"]])}
+<p>Auswahlverfahren: einfache Zufallsauswahl, geschichtete Auswahl (Schichten nach Merkmal, aus jeder ziehen), Klumpenauswahl (ganze Gruppen ziehen).</p>`},
+  {h:"Verteilung des Stichprobenmittels", html:`${TB(["Fall","Verteilung von X̄","Standardfehler"],[["σ bekannt, mit Zurücklegen oder n/N ≤ 0,05","N(μ; σ²/n)","σ/√n"],["σ bekannt, ohne Zurücklegen, n/N > 0,05","N(μ; σ²/n · (N − n)/(N − 1))","σ/√n · √((N − n)/(N − 1))"],["σ unbekannt, GG normalverteilt","t-Verteilung, ν = n − 1","s/√n"],["σ unbekannt, n > 30","annähernd normal","s/√n"]])}
+${SF("Z = (X̄ − μ) / σ_x̄    bzw.    T = (X̄ − μ) / (S/√n)")}`},
+  {h:"Verteilung des Anteils", html:`${SF("E(P) = π,   σ_p = √(π(1 − π)/n)   (ohne Zurücklegen mal √((N − n)/(N − 1)))")}
+<p>Normalverteilt, wenn nπ(1 − π) ≥ 9. Sonst mit Binomial- oder Poisson-Verteilung über die Anzahl X = n · P rechnen.</p>`},
+  {h:"Verteilung der Varianz", html:`${SF("(n − 1) · S² / σ² ~ χ²(ν = n − 1)<br>P(S² ≤ c) = F_χ²((n − 1)c / σ² | n − 1)")}
+<p>Beispiel: σ² = 5, n = 11. P(S² < 9,15) = F(10 · 9,15 / 5 | 10) = F(18,3 | 10) ≈ 0,95.</p>`}
+ ],
+ flash:[
+  {q:"Standardfehler des Mittelwerts?", a:"σ_x̄ = σ / √n."},
+  {q:"Wann braucht man die Endlichkeitskorrektur?", a:"Beim Ziehen ohne Zurücklegen, wenn n/N > 0,05."},
+  {q:"Endlichkeitskorrekturfaktor?", a:"√((N − n) / (N − 1))."},
+  {q:"Welche Verteilung hat X̄, wenn σ unbekannt und n klein ist?", a:"t-Verteilung mit n − 1 Freiheitsgraden (GG normalverteilt)."},
+  {q:"Standardfehler eines Anteils?", a:"σ_p = √(π(1 − π) / n)."},
+  {q:"Welche Größe ist χ²-verteilt?", a:"(n − 1)S² / σ² mit n − 1 Freiheitsgraden."},
+  {q:"Warum teilt s² durch n − 1?", a:"Damit der Schätzer erwartungstreu ist."}
+ ],
+ quiz:[
+  {q:"N = 1.000, n = 100. Endlichkeitskorrektur nötig?", opts:["Ja, n/N = 0,1 > 0,05","Nein, n > 30","Nein, nur bei Anteilen"], ok:0, ex:"Der Faktor ist √(900/999) = 0,949."},
+  {q:"Wie ändert sich der Standardfehler, wenn n vervierfacht wird?", opts:["Er halbiert sich","Er viertelt sich","Er bleibt gleich"], ok:0, ex:"σ/√(4n) = (σ/√n)/2."},
+  {q:"π = 0,6, n = 400. P(P ≥ 0,65)?", opts:["0,0206","0,0500","0,1587"], ok:0, ex:"σ_p = 0,0245, z = 0,05/0,0245 = 2,04, 1 − Φ(2,04) = 0,0206."},
+  {q:"σ² = 100, n = 20. Welche Verteilung hat 19 · S² / 100?", opts:["χ² mit 19 Freiheitsgraden","t mit 19 Freiheitsgraden","N(0; 1)"], ok:0, ex:"(n − 1)S²/σ² ~ χ²(n − 1)."}
+ ],
+ tasks:[
+  STX("1","Relative Häufigkeit","Mit Hilfe der Normalverteilungsapproximation eine untere Grenze für die Wahrscheinlichkeit, dass Hₙ für n = 200 um höchstens 0,05 von p abweicht.","Bekannt ist nur 0,1 ≤ p ≤ 0,9.",`<p>p(1 − p) ist bei p = 0,5 am größten, dort ist die Streuung maximal (ungünstigster Fall). n · 0,1 · 0,9 = 18 ≥ 9, die Näherung gilt im ganzen Bereich.</p>${SF("σ ≤ √(0,25/200) = 0,0354<br>P(|Hₙ − p| ≤ 0,05) ≥ 2Φ(0,05/0,0354) − 1 = 2Φ(1,414) − 1 = 0,843")}${SAS("Die Abweichung bleibt mit mindestens 84,3 % Wahrscheinlichkeit unter 0,05.")}`,"≥ 0,843"),
+  STX("2","Transistorenlieferung","Garantiert sind höchstens 3 % unbrauchbare Stücke. Sind alle n geprüften funktionstüchtig, wird die Lieferung angenommen.","(1) n = 10, tatsächlich 5 % unbrauchbar: P(Annahme)? (2) Wie groß muss n sein, damit eine Lieferung mit mehr als 3 % Ausschuss mit 99 % zurückgewiesen wird?",`<p>Sehr große Lieferung → binomial statt hypergeometrisch.</p>${SF("(1) P(X = 0) = 0,95¹⁰ = 0,5987<br>(2) 0,97ⁿ ≤ 0,01 ⇒ n ≥ ln 0,01 / ln 0,97 = 151,2 ⇒ n = 152")}${SAS("Die schlechte Lieferung wird bei n = 10 noch mit 59,9 % angenommen; für 99 % Sicherheit muss man 152 Stück prüfen.")}`,"0,5987 · n = 152"),
+  STX("3","Körpergewicht","Das durchschnittliche Körpergewicht von 20- bis 25-Jährigen beträgt 71,5 kg. Angaben zur Varianz existieren nicht.","Stichprobe: 90, 60, 80, 70, 50 kg (normalverteilt angenommen). Wahrscheinlichkeit, dass das Stichprobenmittel zwischen 70 und 80 kg liegt?",`<p>σ unbekannt, n = 5 klein → t-Verteilung mit 4 Freiheitsgraden. s² = 250, s = 15,81, σ̂_x̄ = 15,81/√5 = 7,07.</p>${SF("P(70 ≤ X̄ ≤ 80) = F_t((80 − 71,5)/7,07 | 4) − F_t((70 − 71,5)/7,07 | 4) = F_t(1,20) − F_t(−0,21) = 0,431")}${SAS("Das Stichprobenmittel liegt mit etwa 43 % zwischen 70 und 80 kg.")}`,"0,431"),
+  STX("4","Hundefutter","Lieferungen mit je 2.000 Dosen, ca. 15 % sind nicht in Ordnung.","Wahrscheinlichkeit, dass von 75 zufällig ausgewählten Dosen mindestens 15 nicht in Ordnung sind?",`<p>Prüfen der Regeln: N = 2.000 ≥ 20 · 75 = 1.500 → binomial; 75 · 0,15 · 0,85 = 9,56 ≥ 9 → normal mit μ = 11,25, σ = 3,09.</p>${SF("P(X ≥ 15) ≈ 1 − Φ((14,5 − 11,25)/3,09) = 1 − Φ(1,05) = 0,147")}${SAS("Mit rund 14,7 % sind mindestens 15 der 75 Dosen mangelhaft.")}`,"≈ 0,147"),
+  STX("5","Personalkartei","Der Anteil der weiblichen Arbeitnehmer liegt bei 60 %. Stichprobe n = 400 mit Zurücklegen.","Wahrscheinlichkeit, dass der Frauenanteil in der Stichprobe mindestens 65 % beträgt?",`${SF("σ_p = √(0,6 · 0,4 / 400) = 0,0245<br>P(P ≥ 0,65) = 1 − Φ(0,05/0,0245) = 1 − Φ(2,04) = 0,0206")}${SAS("Ein Frauenanteil von mindestens 65 % tritt nur mit etwa 2 % Wahrscheinlichkeit auf.")}`,"0,0206"),
+  STX("6","Schrauben für die Küche","Im Mittel sind ca. 2,5 % der Schrauben nicht verwendbar. Für die Küche werden 400 Schrauben benötigt.","Mit welcher Wahrscheinlichkeit müssen Sie höchstens 15 Schrauben mitnehmen?",`<p>X = unbrauchbare unter 400 ~ B(400; 0,025). 400 · 0,025 · 0,975 = 9,75 ≥ 9 → normal mit μ = 10, σ = 3,12.</p>${SF("P(X ≤ 15) ≈ Φ((15,5 − 10)/3,12) = Φ(1,76) = 0,961")}${SAS("Mit rund 96 % reichen 15 zusätzliche Schrauben.")}`,"≈ 0,961"),
+  STX("7","Goldfische","Heilungserfolg je Fisch 85 %, im Teich schwimmen 94 Fische.","Wahrscheinlichkeit, dass (1) mindestens 80, (2) mindestens 90 % der Fische geheilt werden?",`<p>94 · 0,85 · 0,15 = 11,99 ≥ 9 → normal mit μ = 79,9, σ = 3,46. 90 % von 94 = 84,6 → mindestens 85 Fische.</p>${SF("(1) P(X ≥ 80) ≈ 1 − Φ((79,5 − 79,9)/3,46) = 1 − Φ(−0,12) = 0,546<br>(2) P(X ≥ 85) ≈ 1 − Φ((84,5 − 79,9)/3,46) = 1 − Φ(1,33) = 0,092")}${SAS("Mindestens 80 Fische werden mit 54,6 % geheilt, mindestens 90 % der Fische nur mit 9,2 %.")}`,"0,546 · 0,092"),
+  STX("8","Arbeitslosigkeit in Hamburg","EU: Quote insgesamt 7,2 %, Akademiker 4,5 %. Hamburg insgesamt 7,9 %.","Bei gleichem Verhältnis: Wahrscheinlichkeit, dass die beobachtete Akademiker-Quote bei n = 100 unter 5 % liegt?",`<p>π = 7,9 % · 4,5/7,2 = 4,94 %. 100 · 0,0494 · 0,9506 = 4,69 < 9 → keine Normalverteilung. n > 10, π < 0,05 → Poisson mit λ = 4,94.</p>${SF("P(X < 5) = P(X ≤ 4) = Σₓ₌₀⁴ 4,94ˣ e^(−4,94) / x! = 0,452")}${SAS("Mit rund 45 % liegt die beobachtete Quote unter 5 %.")}`,"≈ 0,452"),
+  STX("9","Stichprobenvarianz","Die Varianz einer normalverteilten Zufallsvariablen beträgt 100.","Mit welcher Wahrscheinlichkeit liegt die Stichprobenvarianz bei n = 20 zwischen 70 und 110?",`${SF("P(70 ≤ S² ≤ 110) = F(19 · 110/100 | 19) − F(19 · 70/100 | 19) = F(20,9 | 19) − F(13,3 | 19) = 0,480")}${SAS("Die Stichprobenvarianz liegt mit 48 % zwischen 70 und 110.")}`,"0,480")
+ ]}),
+SMOD("st-schaetz","st-schliess","Schätzverfahren","Punktschätzung, Konfidenzintervalle, Stichprobenumfang",{
+ learn:[
+  {h:"Punktschätzung", html:`<p>Ein Schätzer soll <b>erwartungstreu</b> (im Mittel richtig), <b>effizient</b> (kleine Varianz) und <b>konsistent</b> (mit wachsendem n immer genauer) sein.</p>
+<p><b>Maximum-Likelihood:</b> Likelihood L(θ) = Π f(xᵢ | θ) aufstellen, logarithmieren, nach θ ableiten, gleich null setzen.</p>
+${SF("Normalverteilung: μ̂ = x̄,   σ̂² = (1/n) Σ (xᵢ − x̄)²")}`},
+  {h:"Konfidenzintervalle", html:`${TB(["Parameter","Bedingung","Intervall"],[["μ","σ bekannt","x̄ ± z(1 − α/2) · σ/√n"],["μ","σ unbekannt, GG normal","x̄ ± t(1 − α/2; n − 1) · s/√n"],["μ","σ unbekannt, n > 30","x̄ ± z(1 − α/2) · s/√n"],["π","n p (1 − p) ≥ 9","p ± z(1 − α/2) · √(p(1 − p)/n)"],["σ²","GG normal","[(n − 1)s²/χ²(1 − α/2) ; (n − 1)s²/χ²(α/2)]"]])}
+<p>Ohne Zurücklegen mit n/N > 0,05 kommt der Endlichkeitskorrekturfaktor dazu. Einseitige Intervalle nutzen z(1 − α) bzw. t(1 − α).</p>`},
+  {h:"Konfidenzniveau und Stichprobenumfang", html:`${SF("Konfidenzniveau aus gegebener Breite: z = e · √n / σ, dann 1 − α = 2Φ(z) − 1<br>n ≥ z² σ² / e²   (Mittelwert)<br>n ≥ z² π(1 − π) / e²   (Anteil, ohne Vorwissen π = 0,5)")}
+${SM("n immer aufrunden. Halbe Intervallbreite gewünscht → vierfacher Stichprobenumfang.")}`}
+ ],
+ flash:[
+  {q:"KI für μ bei bekanntem σ?", a:"x̄ ± z(1 − α/2) · σ/√n."},
+  {q:"KI für μ bei unbekanntem σ und kleinem n?", a:"x̄ ± t(1 − α/2; n − 1) · s/√n."},
+  {q:"z-Werte für 90 %, 95 %, 99 % (zweiseitig)?", a:"1,645 · 1,96 · 2,576."},
+  {q:"ML-Schätzer für σ² bei Normalverteilung?", a:"(1/n) Σ (xᵢ − x̄)², nicht erwartungstreu."},
+  {q:"Wie wirkt ein größeres Konfidenzniveau auf das Intervall?", a:"Es wird breiter."},
+  {q:"Stichprobenumfang für einen Anteil ohne Vorwissen?", a:"n ≥ z² · 0,25 / e² (ungünstigster Fall π = 0,5)."}
+ ],
+ quiz:[
+  {q:"n = 100, σ² = 16, x̄ = 42, 99 %. Untergrenze?", opts:["40,97","41,22","40,15"], ok:0, ex:"42 − 2,576 · 4/10 = 40,97."},
+  {q:"n = 16, Konfidenzniveau 95 %, σ unbekannt. Welches Quantil?", opts:["t(0,975; 15) = 2,131","z = 1,96","t(0,95; 16) = 1,746"], ok:0, ex:"Zweiseitig 1 − α/2 = 0,975, Freiheitsgrade n − 1 = 15."},
+  {q:"Das Intervall soll halb so lang werden. Wie ändert sich n?", opts:["Vervierfachen","Verdoppeln","Halbieren"], ok:0, ex:"Die Breite ist proportional zu 1/√n."},
+  {q:"Welches Intervall ist bei sonst gleichen Daten breiter?", opts:["99 %","95 %","90 %"], ok:0, ex:"Mehr Sicherheit kostet Genauigkeit."}
+ ],
+ tasks:[
+  STX("1","ML-Schätzer der Normalverteilung","Bestimmen Sie für μ und σ² die Maximum-Likelihood-Schätzer.","Tipp: f zeigt an denselben Stellen Extremwerte wie log f.",`${SF("ln L = −(n/2) ln(2π) − (n/2) ln σ² − (1/(2σ²)) Σ (xᵢ − μ)²<br>∂/∂μ: (1/σ²) Σ (xᵢ − μ) = 0 ⇒ μ̂ = x̄<br>∂/∂σ²: −n/(2σ²) + Σ (xᵢ − μ)²/(2σ⁴) = 0 ⇒ σ̂² = (1/n) Σ (xᵢ − x̄)²")}${SAS("Der ML-Schätzer für μ ist das arithmetische Mittel, für σ² die mittlere quadratische Abweichung mit Nenner n.")}`,"μ̂ = x̄ · σ̂² = (1/n)Σ(xᵢ − x̄)²"),
+  STX("2","Kopfumfang (σ bekannt)","Es soll der Mittelwert des normalverteilten Kopfumfangs bei Mädchengeburten geschätzt werden.","Konfidenzintervall zum Niveau 0,99 für n = 100, σ² = 16, x̄ = 42.",`${SF("42 ± 2,576 · 4/√100 = 42 ± 1,03 = [40,97; 43,03]")}${SAS("Der mittlere Kopfumfang liegt mit 99 % Sicherheit zwischen 40,97 und 43,03 cm.")}`,"[40,97; 43,03]"),
+  STX("3","Kopfumfang (σ unbekannt)","Es soll der Mittelwert des normalverteilten Kopfumfangs bei Mädchengeburten geschätzt werden.","Konfidenzintervall zum Niveau 0,99 für n = 31, x̄ = 42, S² = 14.",`<p>σ unbekannt, ν = 30 → t(0,995; 30) = 2,750.</p>${SF("42 ± 2,750 · √14/√31 = 42 ± 1,85 = [40,15; 43,85]")}${SAS("Mit 99 % Sicherheit liegt der mittlere Kopfumfang zwischen 40,15 und 43,85 cm.")}`,"[40,15; 43,85]"),
+  STX("4","Macht Statistik Spaß?","n = 10 Studierende, früher lag der Anteil bei 40 %. Die neue Stichprobe ergibt 30 %.","Konfidenzintervall für den Anteilswert mit α = 0,1.",`${SF("0,3 ± 1,645 · √(0,3 · 0,7/10) = 0,3 ± 0,238 = [0,062; 0,538]")}<p>Achtung: 10 · 0,3 · 0,7 = 2,1 < 9, die Normalverteilungsnäherung ist hier eigentlich nicht erfüllt; das Intervall ist nur grob. Die 40 % aus den Vorjahren spielen für das Intervall keine Rolle.</p>${SAS("Der Anteil der Statistik-Begeisterten liegt mit 90 % Sicherheit etwa zwischen 6 % und 54 %.")}`,"[0,062; 0,538]"),
+  STX("5","Ausgaben für Lebensmittel","n = 25 Haushalte, x̄ = 250 €, s = 50 €.","Welche Obergrenze ist mit 95 % für die Standardabweichung der Grundgesamtheit anzunehmen?",`<p>Einseitig nach oben: χ²(0,05; 24) = 13,848.</p>${SF("σ ≤ √(24 · 50² / 13,848) = √4.332,9 = 65,82 €")}<p>(Mit dem zweiseitigen Quantil χ²(0,025; 24) = 12,401 ergäbe sich 69,56 €.)</p>${SAS("Mit 95 % Sicherheit ist die Standardabweichung der Ausgaben höchstens 65,82 €.")}`,"σ ≤ 65,82 €"),
+  STX("6","Stichprobenumfang halbieren","Unter 123 Arbeitslosen ohne Ausbildung waren 86 Kurzzeitarbeitslose; 95 %-KI [0,61814; 0,78024].","Wie groß müsste der Stichprobenumfang sein, wenn das Intervall nur halb so lang sein sollte?",`${SF("Breite ∝ 1/√n ⇒ halbe Breite bei 4n: n = 4 · 123 = 492")}${SAS("Man bräuchte 492 befragte Arbeitslose.")}`,"492")
+ ]}),
+SMOD("st-test","st-schliess","Parametrische Tests","Hypothesen, Fehler 1. und 2. Art, Gauß-, t-, Anteils- und Varianztest",{
+ learn:[
+  {h:"Testablauf in vier Schritten", html:`<ol><li><b>Hypothesen und α:</b> H₀ enthält das Gleichheitszeichen, H₁ das, was gezeigt werden soll.</li><li><b>Annahme- und Ablehnungsbereich:</b> kritischen Wert aus der Tabelle bestimmen.</li><li><b>Prüfgröße</b> aus der Stichprobe berechnen.</li><li><b>Entscheidung</b> treffen und mit einem Antwortsatz begründen.</li></ol>
+${SM("Ablehnen ist eine sichere Aussage (Irrtum höchstens α). „H₀ nicht ablehnen“ heißt nur: nicht widerlegt.")}`},
+  {h:"Einseitig oder zweiseitig?", html:`${TB(["H₀","H₁","Ablehnen, wenn"],[["μ = μ₀","μ ≠ μ₀","|z| > z(1 − α/2)"],["μ ≥ μ₀","μ < μ₀","z < −z(1 − α)"],["μ ≤ μ₀","μ > μ₀","z > z(1 − α)"]])}
+<p>„Mindestens“, „höchstens“, „gestiegen“, „zu wenig“ → einseitig. „Korrekt“, „Sollwert“, „fair“, „Unterschied“ → zweiseitig.</p>`},
+  {h:"Prüfgrößen", html:`${TB(["Test","Prüfgröße","Verteilung"],[["Mittelwert, σ bekannt (Gauß)","(x̄ − μ₀)/(σ/√n)","N(0; 1)"],["Mittelwert, σ unbekannt","(x̄ − μ₀)/(s/√n)","t(n − 1); ab n > 30 ≈ N(0; 1)"],["Anteil","(p − π₀)/√(π₀(1 − π₀)/n)","N(0; 1)"],["Varianz","(n − 1)s²/σ₀²","χ²(n − 1)"],["Zwei Mittelwerte","(x̄₁ − x̄₂)/√(s²(1/n₁ + 1/n₂))","t(n₁ + n₂ − 2)"],["Zwei Anteile","(p₁ − p₂)/√(p̄(1 − p̄)(1/n₁ + 1/n₂))","N(0; 1)"]])}
+<p>Bei der Varianz: c_o = σ₀² · χ²(1 − α)/(n − 1), c_u = σ₀² · χ²(α)/(n − 1). Bei Zwillingen oder Vorher-nachher-Daten testet man die Differenzen mit einem einfachen t-Test.</p>`},
+  {h:"Fehler 1. und 2. Art", html:`${TB(["","H₀ richtig","H₀ falsch"],[["H₀ beibehalten","richtig","Fehler 2. Art (β)"],["H₀ ablehnen","Fehler 1. Art (α)","richtig"]])}
+${SF("β = P(Annahmebereich | wahrer Wert μ₁)<br>z. B. linksseitig: β = 1 − Φ((c − μ₁)/σ_x̄)<br>n für vorgegebenes α und β: n ≥ ((z(1 − α) + z(1 − β)) · σ / (μ₁ − μ₀))²")}
+<ul><li>α heißt Produzentenrisiko, β Konsumentenrisiko.</li><li>Bei festem n: kleineres α → größeres β.</li><li>Größeres n oder größerer Abstand μ₁ − μ₀ → kleineres β, höhere Trennschärfe 1 − β.</li><li>α sehr klein wählen, wenn eine irrtümliche Ablehnung von H₀ schwere Folgen hat.</li></ul>`}
+ ],
+ flash:[
+  {q:"Die vier Schritte eines Tests?", a:"Hypothesen und α festlegen, kritischen Bereich bestimmen, Prüfgröße berechnen, entscheiden und Antwortsatz."},
+  {q:"Was ist der Fehler 1. Art?", a:"H₀ wird abgelehnt, obwohl sie stimmt. Wahrscheinlichkeit höchstens α."},
+  {q:"Was ist der Fehler 2. Art?", a:"H₀ wird beibehalten, obwohl sie falsch ist. Wahrscheinlichkeit β."},
+  {q:"Wie verkleinert man α und β gleichzeitig?", a:"Durch einen größeren Stichprobenumfang n."},
+  {q:"Welcher Standardfehler gehört in den Anteilstest?", a:"√(π₀(1 − π₀)/n), also mit dem Wert aus H₀."},
+  {q:"Prüfgröße des Varianztests?", a:"χ² = (n − 1)s²/σ₀² mit n − 1 Freiheitsgraden."},
+  {q:"Was heißt Trennschärfe?", a:"1 − β: Wahrscheinlichkeit, eine falsche Nullhypothese abzulehnen."}
+ ],
+ quiz:[
+  {q:"Hersteller: „mindestens 100 g“. Welche Hypothesen?", opts:["H₀: μ ≥ 100, H₁: μ < 100","H₀: μ < 100, H₁: μ ≥ 100","H₀: μ = 100, H₁: μ ≠ 100"], ok:0, ex:"Die Behauptung mit Gleichheitszeichen ist H₀; widerlegen will man sie mit μ < 100."},
+  {q:"n = 16, s = 0,2, x̄ = 19,2, μ₀ = 19. Prüfgröße?", opts:["4,0","1,0","0,25"], ok:0, ex:"(19,2 − 19)/(0,2/4) = 4,0."},
+  {q:"Was passiert mit β, wenn man α verkleinert (n fest)?", opts:["β wird größer","β wird kleiner","β bleibt gleich"], ok:0, ex:"Der Annahmebereich wird breiter, also wird eine falsche H₀ öfter beibehalten."},
+  {q:"Wann gibt es KEINEN Fehler, obwohl man H₀ beibehält?", opts:["Wenn H₀ richtig ist","Wenn α klein ist","Wenn n groß ist"], ok:0, ex:"Beibehalten einer richtigen H₀ ist die richtige Entscheidung."},
+  {q:"Arzneimittel, H₀: „schädliche Nebenwirkungen treten auf“. Wie α wählen?", opts:["Sehr klein (0,01 oder 0,001)","Relativ groß (0,1)","Egal"], ok:0, ex:"Eine irrtümliche Ablehnung (Fehler 1. Art) hätte schwere Folgen."}
+ ],
+ tasks:[
+  STX("1","Mehlpackungen","Der Hersteller garantiert ein mittleres Gewicht von μ₀ = 1.000 g bei σ = 60 g.","(1) Hypothesen? (2) Annahme- und Ablehnungsbereich für α = 0,1 und n = 36. (3) Entscheidung für x̄ = 989,12 g bzw. 986,45 g. (4) Wahres μ = 980 g: Risiko, dass die Lieferung nicht zurückgewiesen wird?",
+   `<p>(1) H₀: μ ≥ 1.000, H₁: μ < 1.000 (der Abnehmer fürchtet zu leichte Tüten).</p>${SF("(2) σ_x̄ = 60/6 = 10; c = 1.000 − 1,2816 · 10 = 987,18<br>Annahme: x̄ ≥ 987,18 g, Ablehnung: x̄ < 987,18 g<br>(3) 989,12 → H₀ beibehalten; 986,45 → H₀ ablehnen<br>(4) β = P(X̄ ≥ 987,18 | μ = 980) = 1 − Φ(0,718) = 0,236")}${SAS("Bei x̄ = 989,12 g wird die Lieferung angenommen, bei 986,45 g zurückgewiesen. Eine Lieferung mit 980 g wird mit 23,6 % fälschlich angenommen.")}`,"c = 987,18 · β = 0,236"),
+  STX("2","Spiralfedern","Die mittlere Kraft soll mindestens 2.000 p betragen, σ = 60 p, n = 16, α = 0,05.","(1) Annahme- und Ablehnungsbereich. (2) Tatsächliche Kraft 1.960 p: Mit welcher Wahrscheinlichkeit wird die Lieferung trotzdem akzeptiert?",
+   `${SF("H₀: μ ≥ 2.000, H₁: μ < 2.000; σ_x̄ = 60/4 = 15<br>(1) c = 2.000 − 1,645 · 15 = 1.975,33 → ablehnen bei x̄ < 1.975,33 p<br>(2) β = P(X̄ ≥ 1.975,33 | μ = 1.960) = 1 − Φ(1,022) = 0,153")}${SAS("Lieferungen mit x̄ unter 1.975,33 p werden zurückgewiesen; eine Lieferung mit 1.960 p wird mit 15,3 % fälschlich akzeptiert.")}`,"c = 1.975,33 · β = 0,153"),
+  STX("3","Werkstücke: nötiger Stichprobenumfang","μ₀ = 10 cm, σ = 1. Bei μ₁ = 10,5 cm (oder 9,5 cm) soll β höchstens 0,05 sein, α ebenfalls 0,05.","Wie groß ist n zu wählen?",
+   `<p>Aus c = μ₀ + z(1 − α)σ/√n und c = μ₁ − z(1 − β)σ/√n folgt:</p>${SF("n ≥ ((1,645 + 1,645) · 1 / 0,5)² = 43,3 ⇒ n = 44")}<p>Werden beide Richtungen in einem zweiseitigen Test geprüft (α/2 je Seite), ergibt sich ((1,96 + 1,645)/0,5)² = 52,0 ⇒ n = 52.</p>${SAS("Man muss mindestens 44 Werkstücke prüfen (zweiseitig 52).")}`,"n = 44"),
+  STX("4","Werkstücke: t-Test","Sollwert μ = 19 cm, n = 16, x̄ = 19,2 cm, s = 0,2 cm.","Prüfe für α = 0,05, ob die Maschine korrekt zuschneidet.",
+   `${SF("H₀: μ = 19, H₁: μ ≠ 19<br>T = (19,2 − 19)/(0,2/√16) = 4,0<br>t(0,975; 15) = 2,131 < 4,0 → H₀ ablehnen")}${SAS("Die Maschine schneidet nicht korrekt zu, die Werkstücke sind signifikant zu lang.")}`,"T = 4,0 > 2,131"),
+  STX("5","Schoko-Weihnachtsmänner","Der Hersteller behauptet, seine Weihnachtsmänner wiegen im Schnitt mindestens 100 g.","Gewogen: 100,2; 99,5; 98,2; 100,1; 98,5 g. Lässt sich die Behauptung bei α = 5 % widerlegen?",
+   `${SF("H₀: μ ≥ 100, H₁: μ < 100<br>x̄ = 99,3, s = 0,914<br>T = (99,3 − 100)/(0,914/√5) = −1,713<br>−t(0,95; 4) = −2,132 < −1,713 → H₀ nicht ablehnen")}${SAS("Die Behauptung des Herstellers lässt sich mit dieser Stichprobe nicht widerlegen.")}`,"T = −1,71 > −2,13"),
+  STX("6","Silvesterraketen","Der Hersteller behauptet, der Anteil der Versager liegt bei maximal 10 %.","Bei n = 144 gab es 19 Versager. Ist die Behauptung bei α = 0,05 widerlegt?",
+   `${SF("H₀: π ≤ 0,1, H₁: π > 0,1<br>p = 19/144 = 0,132; σ_p = √(0,1 · 0,9/144) = 0,025<br>Z = (0,132 − 0,1)/0,025 = 1,28 < 1,645 → H₀ nicht ablehnen")}${SAS("Die Behauptung „höchstens 10 % Versager“ ist nicht widerlegt.")}`,"Z = 1,28 < 1,645"),
+  STX("7","Leuchtmittel","Die Varianz der Lebensdauer beträgt σ² = 100 h². Hat sich die Varianz mit dem neuen Verfahren erhöht?","n = 30, s² = 170 h², α = 0,01.",
+   `${SF("H₀: σ² ≤ 100, H₁: σ² > 100<br>χ² = 29 · 170/100 = 49,3<br>χ²(0,99; 29) = 49,59 > 49,3 → H₀ nicht ablehnen")}${SAS("Eine Erhöhung der Varianz ist (knapp) nicht nachweisbar.")}`,"49,3 < 49,59"),
+  STX("8","Kinder je Frau","Siedlung mit 1.000 Frauen, Stadt: 1,5 Kinder je Frau. Stichprobe 100 Frauen: x̄ = 1,6, Varianz 0,7.","Testen Sie mit α = 0,1, ob in der Siedlung überdurchschnittlich viele Kinder geboren werden.",
+   `<p>n > 30 → Normalverteilung; n/N = 0,1 > 0,05 → Endlichkeitskorrektur.</p>${SF("H₀: μ ≤ 1,5, H₁: μ > 1,5<br>σ̂_x̄ = √(0,7/100) · √(900/999) = 0,0794<br>Z = (1,6 − 1,5)/0,0794 = 1,26 < z(0,9) = 1,2816 → H₀ nicht ablehnen")}${SAS("Die These überdurchschnittlich vieler Kinder lässt sich bei α = 0,1 (knapp) nicht halten.")}`,"Z = 1,26 < 1,28"),
+  STX("9","Gezinkter Würfel?","Stichprobe n = 100, dabei 10 Sechsen. α = 0,05.","Testen Sie, ob der Würfel fair ist.",
+   `${SF("H₀: π = 1/6, H₁: π ≠ 1/6<br>σ_p = √(1/6 · 5/6 / 100) = 0,0373<br>Z = (0,10 − 0,1667)/0,0373 = −1,79; |Z| < 1,96 → H₀ nicht ablehnen")}${SAS("Der Würfel kann als fair gelten, eine Abweichung ist nicht nachweisbar.")}`,"|Z| = 1,79 < 1,96"),
+  STX("10","Bolzenproduktion","σ₀ = 0,1 mm gilt als akzeptabel. Stichprobe n = 8: s = 0,135 mm. Man vermutet, dass die Standardabweichung größer ist.","Prüfen Sie mit α = 0,05.",
+   `${SF("H₀: σ² ≤ 0,01, H₁: σ² > 0,01<br>χ² = 7 · 0,135²/0,1² = 12,76<br>χ²(0,95; 7) = 14,07 > 12,76 → H₀ nicht ablehnen")}${SAS("Die Annahme σ₀ = 0,1 mm kann aufrechterhalten werden.")}`,"12,76 < 14,07"),
+  STX("11","Fehler 2. Art beim Würfel","Der Würfel sei gezinkt, P(6) = 1/8.","Wie wahrscheinlich ist es, dass Sie den gezinkten Würfel mit dem Test aus Aufgabe 9 nicht erkennen?",
+   `${SF("Annahmebereich für p: 1/6 ± 1,96 · 0,0373 = [0,0936; 0,2397]<br>σ₁ = √(1/8 · 7/8 / 100) = 0,0331<br>β = Φ((0,2397 − 0,125)/0,0331) − Φ((0,0936 − 0,125)/0,0331) = 0,9997 − 0,1713 = 0,828")}${SAS("Mit rund 83 % bleibt der gezinkte Würfel unerkannt.")}`,"β = 0,828"),
+  STX("12","Wechsel zur Hochschule","Letztes Jahr wechselten 75 % der Abiturienten zur Hochschule. Befragung von 120.","Fehler 2. Art, wenn tatsächlich p = 0,7 gilt (α = 0,05, zweiseitig)?",
+   `${SF("σ₀ = √(0,75 · 0,25/120) = 0,0395; Annahme: [0,6725; 0,8275]<br>σ₁ = √(0,7 · 0,3/120) = 0,0418<br>β = Φ((0,8275 − 0,7)/0,0418) − Φ((0,6725 − 0,7)/0,0418) = 0,9989 − 0,2553 = 0,744")}${SAS("Mit 74 % wird der Rückgang auf 70 % nicht entdeckt.")}`,"β = 0,744"),
+  STX("13","Glücksrad","Angeblich p = 0,3 für eine Gewinnkombination, 170 Spielrunden, α = 0,05.","Fehler 2. Art, falls tatsächlich p = 0,2?",
+   `${SF("σ₀ = √(0,3 · 0,7/170) = 0,0351; Annahme: [0,2311; 0,3689]<br>σ₁ = √(0,2 · 0,8/170) = 0,0307<br>β = Φ(5,5) − Φ((0,2311 − 0,2)/0,0307) = 1 − Φ(1,01) = 0,155")}${SAS("Mit 15,5 % bleibt die zu niedrige Gewinnwahrscheinlichkeit unentdeckt.")}`,"β = 0,155"),
+  STX("14","Zwillinge: Körperlänge","Für n = 17 Zwillingspärchen (Junge xᵢ, Mädchen yᵢ) liegen Messwerte vor.","(1) Sind Jungen bei der Geburt signifikant größer (α = 0,01)? (2) Dieselbe Frage, wenn man die Stichproben als unverbunden mit gleicher Varianz behandelt.",
+   `<p>(1) Verbundene Stichproben → Differenzen dᵢ = xᵢ − yᵢ: d̄ = 1,0, s_d = 1,275.</p>${SF("H₀: μ_d ≤ 0, H₁: μ_d > 0<br>T = 1,0/(1,275/√17) = 3,23 > t(0,99; 16) = 2,583 → H₀ ablehnen")}<p>(2) x̄ = 51,0, ȳ = 50,0, s²ₓ = 6,25, s²ᵧ = 7,5, gepoolt s² = 6,875.</p>${SF("T = 1,0/√(6,875 · 2/17) = 1,11 < t(0,99; 32) = 2,449 → H₀ nicht ablehnen")}${SAS("Mit gepaarten Daten sind Jungen signifikant größer; behandelt man die Daten als unverbunden, geht dieser Nachweis verloren, weil die Streuung zwischen den Familien den Effekt überdeckt.")}`,"3,23 > 2,58 · 1,11 < 2,45")
+ ]}),
+SMOD("st-chi","st-schliess","χ²-Tests & p-Wert","Anpassungs-, Unabhängigkeits- und Homogenitätstest",{
+ learn:[
+  {h:"Drei χ²-Tests, eine Rechnung", html:`${TB(["Test","Frage","Freiheitsgrade"],[["Anpassungstest","Passen die Daten zu einer Verteilung?","r − m − 1"],["Unabhängigkeitstest","Sind zwei Merkmale unabhängig?","(r − 1)(s − 1)"],["Homogenitätstest","Stammen Stichproben aus derselben GG?","(r − 1)(s − 1)"]])}
+${SF("χ² = Σ (beobachtet − erwartet)² / erwartet<br>Unabhängigkeit: eᵢⱼ = hᵢ• · h•ⱼ / n<br>vereinfacht: χ² = n · (Σ Σ hᵢⱼ² / (hᵢ• h•ⱼ) − 1)")}
+<p>m ist die Zahl der aus der Stichprobe geschätzten Parameter (Normalverteilung mit geschätztem μ und σ: m = 2; vollständig vorgegebene Verteilung: m = 0).</p>`},
+  {h:"Vorgehen", html:`<ol><li>H₀ formulieren (z. B. „kein Zusammenhang“, „Verteilung passt“), α festlegen.</li><li>Erwartete Häufigkeiten berechnen. Jede muss mindestens 5 sein, sonst Klassen zusammenfassen (Freiheitsgrade neu zählen).</li><li>Kritischen Wert c = χ²(1 − α; ν) ablesen.</li><li>χ² berechnen und vergleichen: χ² ≤ c → H₀ beibehalten, χ² > c → H₀ ablehnen.</li></ol>`},
+  {h:"p-Wert", html:`<p>Der p-Wert ist die Wahrscheinlichkeit, unter H₀ ein mindestens so extremes Ergebnis wie das beobachtete zu bekommen. Er ersetzt den Vergleich mit dem kritischen Wert.</p>
+${SF("p ≤ α → H₀ ablehnen      p > α → H₀ beibehalten")}
+${SFIX("Auf der Folie steht p = P(X = x | H₀). Gemeint ist die Wahrscheinlichkeit für das beobachtete <i>oder ein noch extremeres</i> Ergebnis, beim χ²-Test also P(χ² ≥ beobachteter Wert | H₀). Bei stetigen Verteilungen wäre P(X = x) immer 0.")}`}
+ ],
+ flash:[
+  {q:"Erwartete Häufigkeit im Unabhängigkeitstest?", a:"eᵢⱼ = Zeilensumme · Spaltensumme / n."},
+  {q:"Was tun, wenn eine erwartete Häufigkeit unter 5 liegt?", a:"Benachbarte Klassen zusammenfassen und die Freiheitsgrade neu bestimmen."},
+  {q:"Freiheitsgrade im Anpassungstest?", a:"ν = r − m − 1 (r Klassen, m geschätzte Parameter)."},
+  {q:"Freiheitsgrade einer 2 × 3-Tabelle?", a:"(2 − 1)(3 − 1) = 2."},
+  {q:"Unterschied Unabhängigkeits- und Homogenitätstest?", a:"Unabhängigkeit: eine Stichprobe, zwei Merkmale. Homogenität: mehrere Stichproben, ein Merkmal. Die Rechnung ist gleich."},
+  {q:"Entscheidungsregel mit p-Wert?", a:"p ≤ α → H₀ ablehnen."}
+ ],
+ quiz:[
+  {q:"χ² = 6,0, ν = 2, α = 0,05 (c = 5,991). Entscheidung?", opts:["H₀ ablehnen","H₀ beibehalten","Nicht entscheidbar"], ok:0, ex:"6,0 > 5,991; der p-Wert ist 0,0498 ≤ 0,05."},
+  {q:"Poisson-Anpassung mit geschätztem λ und 4 Klassen. ν?", opts:["2","3","4"], ok:0, ex:"ν = 4 − 1 − 1 = 2."},
+  {q:"Zeilensumme 60, Spaltensumme 30, n = 120. Erwartete Häufigkeit?", opts:["15","30","7,5"], ok:0, ex:"60 · 30 / 120 = 15."},
+  {q:"p-Wert = 0,20 bei α = 0,05?", opts:["H₀ beibehalten","H₀ ablehnen","α vergrößern"], ok:0, ex:"p > α."}
+ ],
+ tasks:[
+  STX("1","Studienrichtung und Verkehrsmittel","120 befragte Studierende: WIng 33 Bus, 13 Auto, 14 Rad; Informatik 27 Bus, 17 Auto, 16 Rad.","Besteht ein Zusammenhang zwischen Studienrichtung und Verkehrsmittel (α = 0,05)?",
+   `<p>H₀: kein Zusammenhang. Erwartet je Zeile: Bus 30, Auto 15, Rad 15.</p>${SF("χ² = 9/30 + 4/15 + 1/15 + 9/30 + 4/15 + 1/15 = 1,27<br>ν = (2 − 1)(3 − 1) = 2, c = 5,991 → H₀ beibehalten")}${SAS("Ein Zusammenhang zwischen Studienrichtung und Verkehrsmittel ist nicht nachweisbar.")}`,"χ² = 1,27 < 5,99"),
+  STX("2","Qualitätsstufen zweier Maschinen","Maschine 1 (100 Produkte): 51, 32, 17. Maschine 2 (80 Produkte): 30, 40, 10.","Sind die Maschinen bezüglich der Qualität homogen (α = 0,05)? Bestimme auch den p-Wert.",
+   `${SF("Erwartet M1: 45; 40; 15 · M2: 36; 32; 12<br>χ² = 36/45 + 64/40 + 4/15 + 36/36 + 64/32 + 4/12 = 6,0<br>ν = 2, c = 5,991 → H₀ ablehnen<br>p = P(χ²₂ ≥ 6,0) = e⁻³ = 0,0498 ≤ 0,05")}${SAS("Die beiden Maschinen produzieren nicht homogen (knapp signifikant).")}`,"χ² = 6,0 · p = 0,0498"),
+  STX("3","Losverkäufer","Behauptung: 10 % Hauptgewinne, 20 % Trostpreise, 70 % Nieten. 100 gekaufte Lose: 4, 31, 65.","Lässt sich die Behauptung bei α = 5 % widerlegen?",
+   `${SF("χ² = (4 − 10)²/10 + (31 − 20)²/20 + (65 − 70)²/70 = 3,6 + 6,05 + 0,36 = 10,01<br>ν = 3 − 0 − 1 = 2, c = 5,991 → H₀ ablehnen")}${SAS("Die Angabe des Losverkäufers ist widerlegt.")}`,"χ² = 10,01 > 5,99"),
+  STX("4","Notenverteilung","Beobachtet: 10, 26, 18, 20, 6. Erwartet nach B(4; 0,5): 5, 20, 30, 20, 5.","Sind die Noten bei α = 0,05 so verteilt?",
+   `<p>Alle erwarteten Häufigkeiten sind mindestens 5, die Verteilung ist vorgegeben (m = 0).</p>${SF("χ² = 25/5 + 36/20 + 144/30 + 0 + 1/5 = 11,8<br>ν = 5 − 0 − 1 = 4, c = 9,488 → H₀ ablehnen")}${SAS("Die Noten folgen nicht der angegebenen Binomialverteilung.")}`,"χ² = 11,8 > 9,49"),
+  STX("5","Parteizugehörigkeit und Position","Einstellungen (Partei A / kein Mitglied): Sachbearbeitung 15/60, Gruppenleitung 15/30, Ressortleitung 19/10, Direktion 1/0.","Abhängigkeit zwischen Position und Parteizugehörigkeit (α = 0,05)?",
+   `<p>Für die Direktion wären 0,33 und 0,67 zu erwarten (unter 5) → mit Ressortleitung zusammenfassen: 20/10.</p>${SF("Erwartet: 25/50, 15/30, 10/20<br>χ² = 100/25 + 100/50 + 0 + 0 + 100/10 + 100/20 = 21,0<br>ν = (3 − 1)(2 − 1) = 2, c = 5,991 → H₀ ablehnen")}${SAS("Position und Parteizugehörigkeit sind abhängig: Mitglieder der Partei A sind in Leitungspositionen überrepräsentiert.")}`,"χ² = 21,0 > 5,99"),
+  STX("6","Altersverteilung Ost und West","West: 850, 1.400, 700, 1.000, 1.050. Ost: 360, 540, 240, 460, 400.","Unterscheiden sich die Altersverteilungen (α = 0,05)?",
+   `${SF("Homogenitätstest, ν = (2 − 1)(5 − 1) = 4, c = 9,488<br>χ² = 12,45 > 9,488 → H₀ ablehnen")}${SAS("Die Altersverteilungen in Ost und West unterscheiden sich signifikant.")}`,"χ² = 12,45 > 9,49"),
+  STX("7","Haushaltseinkommen normalverteilt?","x̄ = 2.840 €, s = 1.000 € (geschätzt). Klassen bis 800, 800–1.200, 1.200–1.800, 1.800–2.500, 2.500–5.000, ab 5.000 mit 202, 350, 514, 697, 1.664, 327 (Tsd.).","Prüfen Sie bei α = 0,05, ob das Einkommen normalverteilt ist.",
+   `<p>Klassenwahrscheinlichkeiten aus N(2.840; 1.000²), z. B. P(X < 800) = Φ(−2,04) = 0,0207; n = 3.754.</p>${SF("erwartet: 77,6; 112,0; 370,4; 817,5; 2.318,8; 57,8<br>χ² ≈ 2.219; ν = 6 − 2 − 1 = 3, c = 7,815 → H₀ ablehnen")}${SAS("Das Haushaltsnettoeinkommen ist nicht normalverteilt (die Verteilung ist rechtsschief).")}`,"χ² ≈ 2.219 > 7,81")
+ ]}),
+SMOD("st-formel","st-pruef","Formelübersicht","Quantile, Approximationsregeln und alle Formeln auf einen Blick",{
+ learn:[
+  {h:"Wichtige Quantile", html:`${TB(["1 − α","z(1 − α)"],[["0,90","1,2816"],["0,95","1,6449"],["0,975","1,9600"],["0,99","2,3263"],["0,995","2,5758"]])}
+<p>Zweiseitig mit α = 0,05 → z(0,975) = 1,96; einseitig → z(0,95) = 1,645. t- und χ²-Quantile stehen in der Formelsammlung (Zeile = Freiheitsgrade).</p>`},
+  {h:"Spickzettel Konfidenzintervalle und Tests", html:`${TB(["Größe","Standardfehler","KI","Prüfgröße"],[["μ, σ bekannt","σ/√n","x̄ ± z · σ/√n","(x̄ − μ₀)/(σ/√n)"],["μ, σ unbekannt","s/√n","x̄ ± t · s/√n","(x̄ − μ₀)/(s/√n)"],["π","√(p(1 − p)/n) bzw. √(π₀(1 − π₀)/n)","p ± z · √(p(1 − p)/n)","(p − π₀)/√(π₀(1 − π₀)/n)"],["σ²","–","(n − 1)s²/χ²","(n − 1)s²/σ₀²"]])}
+${SM("Endlichkeitskorrektur √((N − n)/(N − 1)) bei Ziehen ohne Zurücklegen und n/N > 0,05.")}`},
+  {h:"Klausur-Checkliste", html:`<ol><li>Welche Größe ist gefragt (μ, π, σ², Verteilung, Zusammenhang)?</li><li>σ bekannt oder geschätzt? n klein oder groß? Mit oder ohne Zurücklegen?</li><li>Ein- oder zweiseitig? Hypothesen mit Gleichheitszeichen in H₀.</li><li>Approximationsregeln prüfen und hinschreiben.</li><li>Rechenweg nachvollziehbar, Statistikfunktionen des Taschenrechners sind nicht erlaubt.</li><li>Jede Teilaufgabe mit einem Antwortsatz beenden, der die Frage beantwortet.</li></ol>`}
+ ],
+ flash:[
+  {q:"z(0,95)?", a:"1,6449."},
+  {q:"z(0,975)?", a:"1,96."},
+  {q:"z(0,995)?", a:"2,5758."},
+  {q:"z(0,99)?", a:"2,3263."},
+  {q:"z(0,90)?", a:"1,2816."}
+ ],
+ quiz:[
+  {q:"Zweiseitiger Test, α = 0,01. Kritischer z-Wert?", opts:["2,576","2,326","1,96"], ok:0, ex:"z(1 − 0,005) = z(0,995) = 2,576."},
+  {q:"Einseitiger Test, α = 0,05. Kritischer z-Wert?", opts:["1,645","1,96","1,282"], ok:0, ex:"z(0,95) = 1,645."}
+ ]}),
+SMOD("st-klausur","st-pruef","Altklausuren","90 Minuten · 90 Punkte · 3 Klausuren",{
+ learn:[
+  {h:"Aufbau und Zeitplan", html:`<p>90 Minuten, 90 Punkte; die Punkte entsprechen ungefähr den Minuten. Erlaubt ist die Formelsammlung, Statistik-Funktionen des Taschenrechners nicht. Ergebnisse zählen nur, wenn der Rechenweg nachvollziehbar ist, und jede Teilaufgabe braucht einen inhaltlichen Antwortsatz.</p>
+${TB(["Klausur","Aufgaben"],[["Sommer 2018 (1)","χ²-Anpassung Altersverteilung · Konfidenzintervalle Aktienfonds · Test zweier Anteile"],["Klausur 2","Doppelter t-Test Batterien · χ²-Anpassung Poisson · Federn mit Fehler 2. Art"],["Klausur 3","Eier-Tante (χ²) · Meerschweinchen (Gauß-Test) · KI für σ · Fehler 2. Art"]])}
+<div data-timer="90"></div>`},
+  {h:"So gehst du vor", html:`<ol><li>Alles kurz lesen und mit der sichersten Aufgabe beginnen.</li><li>Bei jeder Aufgabe zuerst notieren: gesuchte Größe, σ bekannt?, ein- oder zweiseitig?, Approximation zulässig?</li><li>Hypothesen, kritischen Wert, Prüfgröße und Entscheidung sauber trennen.</li><li>Antwortsatz in Worten der Aufgabe: „Die Lieferung wird angenommen“, nicht nur „H₀ beibehalten“.</li></ol>`}
+ ],
+ flash:[
+  {q:"Wie lange dauert die Klausur?", a:"90 Minuten für 90 Punkte."},
+  {q:"Was muss jede Teilaufgabe enthalten?", a:"Einen inhaltlichen Antwortsatz, der sich auf die Frage bezieht."},
+  {q:"Darf man Statistik-Funktionen des Taschenrechners nutzen?", a:"Nein. Der Rechenweg muss nachvollziehbar sein."}
+ ],
+ quiz:[
+  {q:"„Die mittlere Kraft soll mindestens 200 N betragen.“ Welcher Test passt?", opts:["Einseitig: H₀: μ ≥ 200, H₁: μ < 200","Zweiseitig: H₀: μ = 200","Einseitig: H₀: μ ≤ 200"], ok:0, ex:"„Mindestens“ verlangt einen linksseitigen Test."},
+  {q:"Zwei Stichproben mit n = 100 und 200 und geschätzten Varianzen: Unterschied der Mittelwerte?", opts:["Doppelter t-Test (≈ Normalverteilung)","χ²-Anpassungstest","Varianztest"], ok:0, ex:"ν = 298, das t-Quantil ist praktisch 1,96."}
+ ],
+ tasks:[
+  STX("k1-1","Klausur 1 · A1: Musterort M (20 P)","Testen Sie anhand eines geeigneten Prüfmaßes, ob das Institut seine Umfragen in „M“ durchführen sollte.","Altersverteilung BRD 2016 (0–19, 20–29, 30–59, 60–79, 80+): 15.221.437; 9.940.787; 34.568.444; 17.849.075; 4.941.910. Ort M (2.000 Einwohner): 360; 275; 850; 410; 105. α = 5 %.",
+   `<p>χ²-Anpassungstest. H₀: Die Altersverteilung in M entspricht der deutschen.</p>${SF("Erwartet = Anteil BRD · 2.000: 368,9; 240,9; 837,8; 432,6; 119,8<br>χ² = 0,22 + 4,82 + 0,18 + 1,18 + 1,82 = 8,21<br>ν = 5 − 1 = 4, c = χ²(0,95; 4) = 9,488 → H₀ nicht ablehnen")}${SAS("Die Altersverteilung in M weicht nicht signifikant von der deutschen ab; der Ort ist geeignet.")}`,"χ² = 8,21 < 9,49"),
+  STX("k1-3a","Klausur 1 · A3a: Aktienfonds (KI)","Bestimmen Sie ein zweiseitiges 99 %iges Konfidenzintervall für den Erfolg Ihres Aktienfonds.","20 Perioden: 8.932; 8.550; 11.416; 8.916; 9.866; 8.383; 10.006; 8.363; 10.120; 10.542; 10.270; 11.226; 8.010; 10.400; 10.321; 9.384; 11.528; 10.431; 11.974; 8.736. Normalverteilt.",
+   `${SF("x̄ = 9.868,70; s = 1.167,38; σ unbekannt, n = 20 → t(0,995; 19) = 2,861<br>9.868,70 ± 2,861 · 1.167,38/√20 = 9.868,70 ± 746,80<br>KI = [9.121,90; 10.615,50]")}${SAS("Der mittlere Erfolg des Fonds liegt mit 99 % Sicherheit zwischen 9.121,90 und 10.615,50.")}`,"[9.121,90; 10.615,50]"),
+  STX("k1-3b","Klausur 1 · A3b: einseitiges KI","Ihr Chef möchte den Erfolg vermarkten und strebt ein einseitiges Konfidenzintervall an.","Gleiches Signifikanzniveau wie in a).",
+   `${SF("Untergrenze: x̄ − t(0,99; 19) · s/√n = 9.868,70 − 2,539 · 261,04 = 9.205,81<br>KI = [9.205,81; ∞)")}${SAS("Mit 99 % Sicherheit beträgt der mittlere Erfolg mindestens 9.205,81.")}`,"≥ 9.205,81"),
+  STX("k1-4","Klausur 1 · A4: Transistoren (20 P)","Kann geschlossen werden, dass die Transistoren aus Lieferung 2 einen größeren Ausschussanteil aufweisen als die aus Lieferung 1?","n₁ = 300, p₁ = 0,21; n₂ = 200, p₂ = 0,25; α = 0,01.",
+   `${SF("H₀: π₂ ≤ π₁, H₁: π₂ > π₁<br>p̄ = (63 + 50)/500 = 0,226<br>Z = (0,25 − 0,21)/√(0,226 · 0,774 · (1/300 + 1/200)) = 1,048<br>z(0,99) = 2,326 > 1,048 → H₀ nicht ablehnen")}${SAS("Ein größerer Ausschussanteil in Lieferung 2 lässt sich nicht nachweisen.")}`,"Z = 1,05 < 2,33"),
+  STX("k2-2","Klausur 2 · A2: Autobatterien (20 P)","Besteht zwischen den mittleren Lebensdauern der beiden Stichproben ein signifikanter Unterschied?","A: n = 100, x̄ = 4,0 Jahre, s² = 0,6. B: n = 200, x̄ = 4,3, s² = 0,8. α = 0,05.",
+   `<p>Doppelter t-Test, wegen ν = 298 praktisch normalverteilt.</p>${SF("H₀: μ_A = μ_B, H₁: μ_A ≠ μ_B<br>s² = (99 · 0,6 + 199 · 0,8)/298 = 0,7336<br>T = (4,3 − 4,0)/√(0,7336 · (1/100 + 1/200)) = 2,86<br>t(0,975; 298) = 1,968 < 2,86 → H₀ ablehnen")}${SAS("Die mittleren Lebensdauern der beiden Stichproben unterscheiden sich signifikant.")}`,"T = 2,86 > 1,97"),
+  STX("k2-3","Klausur 2 · A3: Schadenfälle Poisson (20 P)","Überprüfen Sie zu α = 0,01, ob die Verteilung der Schadenfälle einer Poisson-Verteilung mit λ = 0,39 folgt.","Beobachtet (0, 1, 2, 3, 4, 5, 6+): 2.051; 755; 173; 16; 4; 1; 0. Theoretisch: 2.031,17; 792,16; 154,47; 20,08; 1,96; 0,15; 0,00.",
+   `<p>Erwartete Häufigkeiten ab 4 sind unter 5 → Klassen 3 und mehr zusammenfassen: beobachtet 21, erwartet 22,19.</p>${SF("χ² = 0,19 + 1,74 + 2,22 + 0,06 = 4,22<br>ν = 4 − 1 − 1 = 2 (λ geschätzt), c = χ²(0,99; 2) = 9,210 → H₀ nicht ablehnen")}${SAS("Man kann von der Poisson-Verteilung mit λ = 0,39 ausgehen.")}`,"χ² = 4,22 < 9,21"),
+  STX("k2-4a","Klausur 2 · A4a: Spiralfedern (Annahmegrenze)","Ab welchem Mittelwert der Stichprobe wird eine Lieferung abgelehnt?","Mindestens 200 N, σ = 6 N, n = 16, α = 0,05, normalverteilt.",
+   `${SF("H₀: μ ≥ 200, H₁: μ < 200; σ_x̄ = 6/4 = 1,5<br>c = 200 − 1,645 · 1,5 = 197,53")}${SFIX("Die Musterlösung testet zweiseitig (H₁: μ ≠ 200) und erhält c = 200 − 1,96 · 1,5 = 197,06. Die Aufgabe sagt aber „mindestens 200 N“, das verlangt einen einseitigen Test.")}${SAS("Liegt der Stichprobenmittelwert unter 197,53 N, wird die Lieferung abgelehnt.")}`,"c = 197,53 (Musterlösung 197,06)"),
+  STX("k2-4b","Klausur 2 · A4b: Spiralfedern (Fehler 2. Art)","Die mittlere Kraft beträgt tatsächlich 196 N. Wie wahrscheinlich ist es, die Lieferung anzunehmen?","Bedingungen wie in a).",
+   `${SF("β = P(X̄ ≥ 197,53 | μ = 196) = 1 − Φ((197,53 − 196)/1,5) = 1 − Φ(1,02) = 0,153")}<p>Mit der zweiseitigen Grenze der Musterlösung: β = 1 − Φ((197,06 − 196)/1,5) = 0,240.</p>${SAS("Die zu schwache Lieferung wird mit rund 15 % trotzdem angenommen.")}`,"β = 0,153 (Musterlösung 0,240)"),
+  STX("k3-2","Klausur 3 · A2: Die Eier-Tante (20 P)","Werden Sie die Tante auf Dauer mit der Eisortierung beauftragen? Testen Sie ihre Fähigkeiten mit α = 0,05.","101 Eier. Unter den 65 als weiblich klassierten waren 15 Hähne, unter den 36 als männlich bestimmten 8 Hühner.",
+   `${TB(["","Huhn","Hahn","Σ"],[["als weiblich klassiert","50","15","65"],["als männlich klassiert","8","28","36"],["Σ","58","43","101"]])}
+<p>Unabhängigkeitstest. H₀: Ihr Urteil hängt nicht mit dem Geschlecht zusammen (sie rät).</p>${SF("Erwartet: 37,33; 27,67; 20,67; 15,33<br>χ² = 28,4 > χ²(0,95; 1) = 3,841 → H₀ ablehnen")}
+${SFIX("Die Musterlösung vergleicht nur die Randsummen (65/36 klassiert gegen 58/43 tatsächlich) und erhält χ² = 1,98 < 3,84. Das sagt nur, dass sie ungefähr so viele Hühner vorhersagt, wie schlüpfen, nicht ob sie die richtigen Eier erwischt. Für die Fähigkeit ist der Unabhängigkeitstest der passende Test.")}
+${SAS("Ihre Einschätzung hängt signifikant mit dem tatsächlichen Geschlecht zusammen (78 von 101 richtig, 77 %). Ob das für einen Dauerauftrag reicht, ist eine wirtschaftliche Frage: Fast jedes vierte Ei wird falsch sortiert.")}`,"χ² = 28,4 > 3,84 (Musterlösung 1,98)"),
+  STX("k3-3","Klausur 3 · A3: Meerschweinchen (15 P)","Testen Sie mit α = 5 %, ob die Meerschweinchen von M. Anders im Mittel übergewichtig sind.","Gewicht N(1.017; 89²). Fett heißt: mehr als die halbe Standardabweichung über dem Durchschnitt. Gewichte: 995; 1.100; 1.200; 980; 1.100; 1.150; 1.250; 1.090; 990 g.",
+   `${SF("Grenze: 1.017 + 89/2 = 1.061,5 g<br>H₀: μ ≤ 1.061,5, H₁: μ > 1.061,5<br>x̄ = 1.095; Z = (1.095 − 1.061,5)/(89/3) = 1,13<br>z(0,95) = 1,645 > 1,13 → H₀ nicht ablehnen")}${SAS("Die Meerschweinchen sind im Mittel nicht nachweisbar übergewichtig.")}`,"Z = 1,13 < 1,645"),
+  STX("k3-4","Klausur 3 · A4: Körpergröße (10 P)","Berechnen Sie ein 90 %-Konfidenzintervall für die Standardabweichung der Körpergröße.","n = 16, x̄ = 180 cm, S² = 100 cm².",
+   `${SF("χ²(0,95; 15) = 24,996; χ²(0,05; 15) = 7,261<br>σ² ∈ [15 · 100/24,996 ; 15 · 100/7,261] = [60,01; 206,58]<br>σ ∈ [7,75; 14,37] cm")}${SAS("Die Standardabweichung der Körpergröße liegt mit 90 % Sicherheit zwischen 7,75 und 14,37 cm.")}`,"[7,75; 14,37]"),
+  STX("k3-5a","Klausur 3 · A5a: Wahlkampagne (12 P)","Bestimme die Wahrscheinlichkeit eines Fehlers 2. Art, wenn in Wirklichkeit p = 0,2 gilt.","Die Hypothese p > 0,3 gilt als bestätigt, wenn unter 100 Befragten mindestens 31 die Partei unterstützen.",
+   `<p>Fehler 2. Art: Die Hypothese „p > 0,3“ wird bestätigt, obwohl in Wirklichkeit p = 0,2 gilt.</p>${SF("β = P(X ≥ 31 | n = 100, p = 0,2) = 1 − P(X ≤ 30) = 0,0062<br>Normal mit Korrektur: 1 − Φ((30,5 − 20)/4) = 1 − Φ(2,63) = 0,0043")}${SAS("Die Wahrscheinlichkeit für einen Fehler 2. Art beträgt etwa 0,6 %.")}`,"β ≈ 0,006"),
+  STX("k3-5b","Klausur 3 · A5b: β bei Annäherung","Wie wird sich der Fehler 2. Art verändern, wenn sich der richtige Parameter dem Wert 0,3 annähert?","Nicht rechnen, Skizze genügt.",
+   `<p>Je näher der wahre Wert an 0,3 liegt, desto stärker überlappen die Verteilungen unter beiden Annahmen. Ein größerer Teil der Verteilung fällt in den Bereich „mindestens 31“, β wird größer. Bei p knapp unter 0,3 liegt β schon bei etwa 45 % (P(X ≥ 31 | p = 0,3) = 0,451).</p>${SAS("Der Fehler 2. Art wird größer, je näher der wahre Anteil an 30 % liegt.")}`,"β wird größer")
+ ]})
+);
+
+
+
+/* =====================================================================
    ZUSTAND + SPEICHERUNG
    Lokal sofort (Browser), dazu im Lernprofil des angemeldeten Kontos (privat).
    ===================================================================== */
@@ -1834,13 +2259,24 @@ const itemsOf = m => [...m.quiz.map((_,i)=>`${m.id}:q${i}`),...m.tasks.map(t=>`$
 function pct(m){ const it=itemsOf(m); if(!it.length) return null; return Math.round(it.filter(k=>S.progress[k]).length/it.length*100); }
 function groupPct(g){ const it=MODULES.filter(m=>m.group===g).flatMap(itemsOf); if(!it.length) return null; return Math.round(it.filter(k=>S.progress[k]).length/it.length*100); }
 const termsOf = cid => TERMS.map((t,i)=>[t,i]).filter(([t])=>t.cat===cid);
-const undN = () => TERMS.filter(t=>S.understood[t.t]).length;
+const subjOf = t => t.subj||"db";
+const termsIn = s => TERMS.filter(t=>subjOf(t)===s);
+const termN = (s=activeTreeId()) => termsIn(s).length;
+const undN = (s=activeTreeId()) => termsIn(s).filter(t=>S.understood[t.t]).length;
+const undAll = () => TERMS.filter(t=>S.understood[t.t]).length;
+const modsIn = s => MODULES.filter(m=>(m.subj||"db")===s);
+const groupsIn = s => GROUPS.filter(g=>(g.subj||"db")===s);
+const catsIn = s => s==="stat"?STAT_CATS:CATS;
+const catOf = id => CATS.find(c=>c.id===id)||STAT_CATS.find(c=>c.id===id);
+const SUBJ_IDS = ["db","stat"];
+const SUBJ_NAME = {db:"Datenbanken", stat:"Induktive Statistik"};
+const pctU = s => Math.round(undN(s)/Math.max(1,termN(s))*100);
 function catDone(cid){ return termsOf(cid).filter(([t])=>S.understood[t.t]).length; }
-function mastery(){
-  let hi=[]; try{ hi=heftItems("db"); }catch(e){}
-  const items=[...MODULES.flatMap(itemsOf),...hi];
-  const done=items.filter(k=>S.progress[k]).length, und=undN();
-  const total=items.length+TERMS.length;
+function mastery(s=activeTreeId()){
+  let hi=[]; try{ hi=heftItems(s); }catch(e){}
+  const items=[...modsIn(s).flatMap(itemsOf),...hi];
+  const done=items.filter(k=>S.progress[k]).length, und=undN(s);
+  const total=items.length+termN(s);
   return {pct: total?Math.round((done+und)/total*100):0, done, items:items.length, und};
 }
 const levelOf = p => p<25?"Einstieg":p<50?"Grundlagen sitzen":p<75?"Sicher unterwegs":"Klausurreif";
@@ -2031,10 +2467,13 @@ async function sbCall(fn,body){
   const r=await fetch(SB.url+fn,{method:"POST",headers:{apikey:SB.key,"Content-Type":"application/json"},body:JSON.stringify(body)});
   if(!r.ok) throw new Error("HTTP "+r.status); return r.json();
 }
+/* Gesamtwert = Mittel über alle Fächer */
+const gesamtOf=(sub,k)=>Math.round(SUBJ_IDS.reduce((a,s)=>a+((sub&&sub[s]&&sub[s][k])||0),0)/SUBJ_IDS.length);
 async function pushSupabase(force){
   if(!S.settings.sbRank||!S.profile||!navigator.onLine) return;
   const st=myStats(), key=JSON.stringify({...st,updated:0}); if(key===lastSb&&!force) return;
-  try{ const ok=await sbCall("rangliste_speichern",{p_code:st.code,p_secret:S.sbSecret,p_name:st.name,p_avatar:st.avatar,p_title:st.title,p_wissen:st.subjects.db.wissen,p_verstanden:st.subjects.db.verstanden});
+  try{ const ok=await sbCall("rangliste_speichern",{p_code:st.code,p_secret:S.sbSecret,p_name:st.name,p_avatar:st.avatar,p_title:st.title,p_wissen:gesamtOf(st.subjects,"wissen"),p_verstanden:gesamtOf(st.subjects,"verstanden"),
+      p_faecher:Object.fromEntries(SUBJ_IDS.map(s=>[s,{w:st.subjects[s].wissen,v:st.subjects[s].verstanden}]))});
     lastSb=key; sbState=ok?"ok":"belegt"; }
   catch(e){ sbState="fehler"; }
 }
@@ -2097,7 +2536,7 @@ function bindSync(body){
 const shareBase=()=>((window.claude&&window.claude.use)||/claude\.ai|claudeusercontent/.test(location.hostname)||location.protocol==="file:")?SHARE_URL:location.origin+location.pathname;
 function myStats(){
   return {code:S.friendCode, name:(S.profile&&S.profile.name)||"Ohne Namen", avatar:(S.profile&&S.profile.avatar)||null, title:myTitle(),
-    subjects:{db:{verstanden:Math.round(undN()/TERMS.length*100), wissen:mastery().pct}}, updated:new Date().toISOString()};
+    subjects:Object.fromEntries(SUBJ_IDS.map(s=>[s,{verstanden:pctU(s), wissen:mastery(s).pct}])), updated:new Date().toISOString()};
 }
 async function pushStats(){
   pushSupabase();
@@ -2153,7 +2592,7 @@ async function loadFriends(force){
       if(fresh.length){ S.friends.push(...fresh); persist(); }
       const rows=S.friends.length?await sbCall("rangliste_lesen",{codes:S.friends}):[];
       for(const code of S.friends){ const r=rows.find(x=>x.code===code); const old=friendData[code];
-        if(r){ const d={code, name:r.name, avatar:r.avatar, title:r.title||"", subjects:{db:{wissen:r.wissen, verstanden:r.verstanden}}, updated:r.updated_at};
+        if(r){ const d={code, name:r.name, avatar:r.avatar, title:r.title||"", subjects:r.faecher&&typeof r.faecher==="object"?Object.fromEntries(Object.entries(r.faecher).map(([k,v])=>[k,{wissen:+(v&&v.w)||0, verstanden:+(v&&v.v)||0}])):{db:{wissen:r.wissen, verstanden:r.verstanden}}, updated:r.updated_at};
           if(!old || !old.updated || String(old.updated)<String(d.updated)) friendData[code]=d;
           /* ältere, einseitig hinzugefügte Freunde nachträglich verbinden */
           if(!linked.includes(code)) sbCall("freund_verbinden",{p_code:S.friendCode,p_secret:S.sbSecret,p_friend:code}).catch(()=>{}); }
@@ -2189,7 +2628,7 @@ function renderFriends(body){
   const fRow=c=>{ const d=friendData[c];
     return `<div class="friend-row">${d?avatarSVG(d.avatar,28):`<span class="fr-ph"></span>`}
       <span class="fr-main"><b>${d?esc(d.name):d===null?"Noch nicht dabei":"Wird geladen …"}</b><small>${d?(d.title?esc(d.title)+" · ":"")+c:d===null?`${c} · hat die Rangliste noch nicht eingeschaltet`:c}</small></span>
-      ${d?`<span class="fr-pct">${d.subjects&&d.subjects.db?d.subjects.db.wissen:0} %</span>`:""}<button class="btn small" data-rm="${c}" aria-label="${c} entfernen">Entfernen</button></div>`; };
+      ${d?`<span class="fr-pct">${gesamtOf(d.subjects,"wissen")} %</span>`:""}<button class="btn small" data-rm="${c}" aria-label="${c} entfernen">Entfernen</button></div>`; };
   body.innerHTML=`
     <div class="set-row"><span class="lbl">Freunde einladen</span>
       <p class="note">Schick deinen Link. Wer ihn öffnet und annimmt, steht bei euch beiden in der Rangliste.</p>
@@ -2222,9 +2661,10 @@ function renderFriends(body){
 }
 function friendsCompareHTML(){
   const me=myStats();
-  const rows=[{name:"Du",val:me.subjects.db.verstanden,me:true}, ...S.friends.map(c=>friendData[c]).filter(Boolean).map(d=>({name:d.name,val:(d.subjects&&d.subjects.db&&d.subjects.db.verstanden)||0}))];
+  const sj=activeTreeId(), v=sub=>(sub&&sub[sj]&&sub[sj].verstanden)||0;
+  const rows=[{name:"Du",val:v(me.subjects),me:true}, ...S.friends.map(c=>friendData[c]).filter(Boolean).map(d=>({name:d.name,val:v(d.subjects)}))];
   return `<div><h3 style="margin-bottom:8px">Freunde im Vergleich</h3>
-    ${S.friends.length?`<p class="mini-group" style="--g:var(--leaf)"><span class="dot"></span>Datenbanken · Begriffe verstanden</p>
+    ${S.friends.length?`<p class="mini-group" style="--g:var(--leaf)"><span class="dot"></span>${SUBJ_NAME[sj]} · Begriffe verstanden</p>
       <div class="cmp">${rows.sort((a,b)=>b.val-a.val).map(r=>`<span class="${r.me?"me":""}">${esc(r.name)}</span><span class="bar" style="--g:${r.me?"var(--accent)":"var(--leaf)"}"><i style="width:${r.val}%"></i></span><span class="pct">${r.val} %</span>`).join("")}</div>`
       :`<p class="note">Füge in den Einstellungen unter „Freunde“ jemanden hinzu, um euch pro Fach zu vergleichen.</p>`}</div>`;
 }
@@ -2316,9 +2756,9 @@ function renderNav(){
         <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M12 15v7M12 18l-3-2M12 17l3-2"/></svg>
         <span><b>${t.name}</b><small>${esc(t.info())}</small></span></button>`;
     if(open){
-      html+=`<div class="subj-body"><nav class="toplinks"><a href="#begriffe" ${r.page==="begriffe"?'aria-current="page"':""}>${icons.tree}Begriffs-Baum${t.id==="db"?`<span class="pct" style="margin-left:auto">${undN()}/${TERMS.length}</span>`:""}</a><a href="#heft" ${r.page==="heft"?'aria-current="page"':""}>${icons.book}Lernpfad<span class="pct" style="margin-left:auto">${heftDoneN(t.id)}/${heftItems(t.id).length}</span></a>${t.id==="db"?`<a href="#tests" ${r.page==="tests"?'aria-current="page"':""}>${icons.test}Tests${S.tests.daily[today()]?"":'<span class="badge-dot" title="Tagestest heute noch offen"></span>'}</a>`:""}</nav>`;
-      if(t.id==="db"){
-        for(const g of GROUPS){
+      html+=`<div class="subj-body"><nav class="toplinks"><a href="#begriffe" ${r.page==="begriffe"?'aria-current="page"':""}>${icons.tree}Begriffs-Baum<span class="pct" style="margin-left:auto">${undN(t.id)}/${termN(t.id)}</span></a><a href="#heft" ${r.page==="heft"?'aria-current="page"':""}>${icons.book}Lernpfad<span class="pct" style="margin-left:auto">${heftDoneN(t.id)}/${heftItems(t.id).length}</span></a>${t.id==="db"?`<a href="#tests" ${r.page==="tests"?'aria-current="page"':""}>${icons.test}Tests${S.tests.daily[today()]?"":'<span class="badge-dot" title="Tagestest heute noch offen"></span>'}</a>`:""}</nav>`;
+      {
+        for(const g of groupsIn(t.id)){
           const gp=groupPct(g.id);
           html+=`<section class="sgroup" style="--g:var(${g.color})"><p class="sg-head"><span class="dot"></span>${g.name}<span class="pct">${gp===null?"":gp+" %"}</span></p><ul class="sg-mods">`;
           for(const m of MODULES.filter(m=>m.group===g.id)){
@@ -2329,7 +2769,7 @@ function renderNav(){
           }
           html+=`</ul></section>`;
         }
-      } else html+=`<p class="note" style="padding:4px 10px">Inhalte für dieses Fach folgen.</p>`;
+      }
       html+=`</div>`;
     }
     html+=`</section>`;
@@ -2393,11 +2833,11 @@ function listItem(t,i){ return `<div class="titem ${isHit(t)?"hit":""}" data-lea
 function listHTML(){
   const q=mmFilter.trim().toLowerCase();
   if(q){
-    const res=TERMS.map((t,i)=>[t,i,searchScore(t,q)]).filter(x=>x[2]>0).sort((a,b)=>b[2]-a[2]||a[0].t.localeCompare(b[0].t));
+    const res=TERMS.map((t,i)=>[t,i,searchScore(t,q)]).filter(x=>x[2]>0&&subjOf(x[0])===activeTreeId()).sort((a,b)=>b[2]-a[2]||a[0].t.localeCompare(b[0].t));
     return `<div class="tlist"><section class="tcat" style="--c:var(--hit)"><h3><span>Treffer für „${esc(mmFilter.trim())}“</span><span class="pct">${res.length}</span></h3>
-      ${res.length?res.map(([t,i])=>`<p class="tstage">${esc(CATS.find(c=>c.id===t.cat).name)} · ${STAGES[t.lv]}</p>${listItem(t,i)}`).join(""):`<p class="note">Kein Begriff passt. Versuch ein kürzeres Wort.</p>`}</section></div>`;
+      ${res.length?res.map(([t,i])=>`<p class="tstage">${esc(catOf(t.cat).name)} · ${STAGES[t.lv]}</p>${listItem(t,i)}`).join(""):`<p class="note">Kein Begriff passt. Versuch ein kürzeres Wort.</p>`}</section></div>`;
   }
-  return `<div class="tlist">${CATS.map((c,ci)=>{const ts=termsOf(c.id); return `<section class="tcat" style="--c:var(${c.color})">
+  return `<div class="tlist">${catsIn(activeTreeId()).map((c,ci)=>{const ts=termsOf(c.id); return `<section class="tcat" style="--c:var(${c.color})">
     <h3><span>${ci+1}. ${c.name}</span><span class="pct">${catDone(c.id)}/${ts.length}</span></h3>
     ${[1,2,3].filter(l=>ts.some(([t])=>t.lv===l)).map(l=>`<p class="tstage">${l} · ${STAGES[l]}</p>
       ${ts.filter(([t])=>t.lv===l).map(([t,i])=>listItem(t,i)).join("")}`).join("")}
@@ -2426,10 +2866,10 @@ function renderMindmap(){
   const sl=view.querySelector("#seasonSl");
   sl.oninput=()=>{ const [id,name]=SEASONS[+sl.value]; S.settings.season=id; S.settings.autoSeason=false; sl.setAttribute("aria-valuetext",name); view.querySelector("#seasonName").textContent=name;
     const tb=view.querySelector(".treebox"); if(tb) tb.dataset.season=id; persist(); };
-  view.querySelector("#allOn").onclick=()=>{ TERMS.forEach(t=>{ S.understood[t.t]=true; S.seen[t.t]=true; }); persist(); refreshAll(); rerenderTerms(); };
+  view.querySelector("#allOn").onclick=()=>{ termsIn(activeTreeId()).forEach(t=>{ S.understood[t.t]=true; S.seen[t.t]=true; }); persist(); refreshAll(); rerenderTerms(); };
   const off=view.querySelector("#allOff");
   off.onclick=()=>{ if(!off.dataset.confirm){ off.dataset.confirm="1"; off.textContent="Wirklich alle entfernen? Nochmal klicken"; off.classList.add("good"); return; }
-    S.understood={}; persist(); refreshAll(); rerenderTerms(); off.dataset.confirm=""; off.textContent="Alle Haken entfernen"; off.classList.remove("good"); };
+    termsIn(activeTreeId()).forEach(t=>{ delete S.understood[t.t]; }); persist(); refreshAll(); rerenderTerms(); off.dataset.confirm=""; off.textContent="Alle Haken entfernen"; off.classList.remove("good"); };
   view.querySelector("#viewSw").onchange=e=>{ S.settings.mmView=e.target.checked?"liste":"baum"; persist(); renderMindmap(); };
 }
 
@@ -2591,9 +3031,12 @@ function renderAvatarEditor(body){
 }
 let avEditing=false;
 /* ---------- Übersicht: Rangliste mit Podest für die drei Besten ---------- */
+let rankSubj="gesamt";
 function rankingRows(){
-  const me={me:true, name:(S.profile&&S.profile.name)||"Du", avatar:S.profile&&S.profile.avatar, title:myTitle(), wissen:mastery().pct, verstanden:Math.round(undN()/TERMS.length*100)};
-  const fr=S.friends.map(c=>friendData[c]).filter(Boolean).map(d=>({name:d.name, avatar:d.avatar, title:d.title||"", wissen:(d.subjects&&d.subjects.db&&d.subjects.db.wissen)||0, verstanden:(d.subjects&&d.subjects.db&&d.subjects.db.verstanden)||0}));
+  const pick=(sub,k)=>rankSubj==="gesamt"?gesamtOf(sub,k):((sub&&sub[rankSubj]&&sub[rankSubj][k])||0);
+  const mine=myStats().subjects;
+  const me={me:true, name:(S.profile&&S.profile.name)||"Du", avatar:S.profile&&S.profile.avatar, title:myTitle(), wissen:pick(mine,"wissen"), verstanden:pick(mine,"verstanden")};
+  const fr=S.friends.map(c=>friendData[c]).filter(Boolean).map(d=>({name:d.name, avatar:d.avatar, title:d.title||"", wissen:pick(d.subjects,"wissen"), verstanden:pick(d.subjects,"verstanden")}));
   return [me,...fr].sort((a,b)=>b.wissen-a.wissen||b.verstanden-a.verstanden);
 }
 function renderStart(){
@@ -2608,11 +3051,13 @@ function renderStart(){
     ${pendingFriend?inviteCardHTML():""}
     <section class="ranking">
       <h1>Rangliste</h1>
-      <p class="lead">Datenbanken · Wissensstand im Vergleich mit deinen Freunden</p>
+      <p class="lead">${rankSubj==="gesamt"?"Alle Fächer":SUBJ_NAME[rankSubj]} · Wissensstand im Vergleich mit deinen Freunden</p>
+      <div class="rank-switch" role="group" aria-label="Fach der Rangliste">${[["gesamt","Gesamt"],["db","Datenbanken"],["stat","Statistik"]].map(([k,l])=>`<button data-rank="${k}" aria-pressed="${rankSubj===k}">${l}</button>`).join("")}</div>
       <div class="podium">${podium}</div>
       <ol class="rank-list" start="4">${rows.slice(3).map((r,i)=>`<li class="${r.me?"is-me":""}"><span class="rk">${i+4}</span>${avatarSVG(r.avatar,36)}<b>${esc(r.name)}${r.me?" (du)":""}${r.title?`<small class="ttl">${esc(r.title)}</small>`:""}</b><span class="bar"><i style="width:${r.wissen}%"></i></span><span class="pct">${r.wissen} %</span></li>`).join("")}</ol>
       ${rows.length<2?`<p class="note" style="text-align:center">Noch keine Freunde in der Rangliste. Tippe auf „Freund einladen“ und schick deinen Link, zum Beispiel per WhatsApp.</p>`:""}
     </section>`;
+  view.querySelectorAll("[data-rank]").forEach(b=>b.onclick=()=>{ rankSubj=b.dataset.rank; renderStart(); });
   view.querySelectorAll("[data-invite]").forEach(b=>b.onclick=e=>{ e.stopPropagation(); setTab="freunde"; togglePop("setPop","setBtn",renderSettings); });
   const pa=view.querySelector("#pfAdd");
   if(pa){ pa.onclick=()=>{ const c=pendingFriend; pendingFriend=null; history.replaceState(null,"","#start");
@@ -2626,7 +3071,7 @@ let pendingFriend=null, invitePreview={};
 async function loadInvitePreview(code){
   invitePreview[code]=null;
   if(offClaude()){ try{ const r=(await sbCall("rangliste_lesen",{codes:[code]}))[0]; if(r) invitePreview[code]={name:r.name, avatar:r.avatar, wissen:r.wissen}; }catch(e){} }
-  else if(dbRef){ try{ const snap=await dbRef.collection("stats").where("code","==",code).limit(1).get(); if(!snap.empty){ const d=snap.docs[0].data(); invitePreview[code]={name:d.name, avatar:d.avatar, wissen:d.subjects&&d.subjects.db?d.subjects.db.wissen:0}; } }catch(e){} }
+  else if(dbRef){ try{ const snap=await dbRef.collection("stats").where("code","==",code).limit(1).get(); if(!snap.empty){ const d=snap.docs[0].data(); invitePreview[code]={name:d.name, avatar:d.avatar, wissen:gesamtOf(d.subjects,"wissen")}; } }catch(e){} }
   if(pendingFriend===code && parseHash().page==="start" && !parseHash().m) renderStart();
 }
 function inviteCardHTML(){
@@ -2677,19 +3122,19 @@ function renderPop(){
       ${S.settings.goal?`<div class="goal" style="margin-top:10px"><span>Tagesziel: ${Math.floor(S.time.dayActive/60)} von ${S.settings.goal} min${S.time.dayActive>=S.settings.goal*60?" · geschafft":""}</span><span class="bar" style="--g:var(--leaf)"><i style="width:${Math.min(100,S.time.dayActive/(S.settings.goal*60)*100)}%"></i></span></div>`:""}`)}
     ${sec("freunde","Freunde im Vergleich",friendsCompareHTML())}
     ${sec("themen","Nach Themen",`<div class="topic-bars">
-        <div class="tbar" style="--g:var(--leaf)"><span>Begriffe verstanden</span><span class="pct">${ms.und}/${TERMS.length}</span><div class="bar"><i style="width:${ms.und/TERMS.length*100}%"></i></div></div>
-        ${GROUPS.map(g=>{const p=groupPct(g.id);return `<div class="tbar" style="--g:var(${g.color})"><span>${g.name}</span><span class="pct">${p===null?"–":p+" %"}</span><div class="bar"><i style="width:${p||0}%"></i></div></div>`}).join("")}</div>`)}
-    ${sec("uebersicht","Übersicht Datenbanken",`
+        <div class="tbar" style="--g:var(--leaf)"><span>Begriffe verstanden</span><span class="pct">${ms.und}/${termN()}</span><div class="bar"><i style="width:${ms.und/termN()*100}%"></i></div></div>
+        ${groupsIn(activeTreeId()).map(g=>{const p=groupPct(g.id);return `<div class="tbar" style="--g:var(${g.color})"><span>${g.name}</span><span class="pct">${p===null?"–":p+" %"}</span><div class="bar"><i style="width:${p||0}%"></i></div></div>`}).join("")}</div>`)}
+    ${sec("uebersicht","Übersicht "+SUBJ_NAME[activeTreeId()],`
       <div class="time-grid" style="margin-bottom:10px">
-        ${(()=>{ const dl=daysLeft(); return dl!==null?`<div class="time-cell"><b>${dl>0?dl+" Tage":dl===0?"Heute":"vorbei"}</b><span>bis zur Klausur</span></div>`:`<div class="time-cell"><b>60 min</b><span>Klausurdauer</span></div>`; })()}
-        <div class="time-cell"><b>${MODULES.filter(m=>m.status!=="leer").length} / ${MODULES.length}</b><span>Bereiche mit Inhalt</span></div></div>
-      <a class="mini-link" href="#begriffe" data-tree="db"><span>Begriffs-Baum</span><span class="pct">${ms.und}/${TERMS.length}</span></a>
-      ${GROUPS.map(g=>`<p class="mini-group" style="--g:var(${g.color})"><span class="dot"></span>${g.name}</p>
+        ${activeTreeId()==="stat"?`<div class="time-cell"><b>90 min</b><span>Klausurdauer</span></div>`:(()=>{ const dl=daysLeft(); return dl!==null?`<div class="time-cell"><b>${dl>0?dl+" Tage":dl===0?"Heute":"vorbei"}</b><span>bis zur Klausur</span></div>`:`<div class="time-cell"><b>60 min</b><span>Klausurdauer</span></div>`; })()}
+        <div class="time-cell"><b>${modsIn(activeTreeId()).filter(m=>m.status!=="leer").length} / ${modsIn(activeTreeId()).length}</b><span>Bereiche mit Inhalt</span></div></div>
+      <a class="mini-link" href="#begriffe"><span>Begriffs-Baum</span><span class="pct">${ms.und}/${termN()}</span></a>
+      ${groupsIn(activeTreeId()).map(g=>`<p class="mini-group" style="--g:var(${g.color})"><span class="dot"></span>${g.name}</p>
         ${MODULES.filter(m=>m.group===g.id).map(m=>{ const p=pct(m); return `<a class="mini-link" href="#${m.id}"><span>${m.title}</span><span class="pct">${p===null?"–":p+" %"}</span></a>`; }).join("")}`).join("")}`)}
-    ${sec("info","So wird gerechnet",`<p class="note">Gelöste Übungen (${ms.done}/${ms.items}) und als verstanden abgehakte Begriffe (${ms.und}/${TERMS.length}) zählen gleich. Lernzeit zählt nur, solange du in der letzten Minute aktiv warst. ${esc(storeNote())}</p>
+    ${sec("info","So wird gerechnet",`<p class="note">Gelöste Übungen (${ms.done}/${ms.items}) und als verstanden abgehakte Begriffe (${ms.und}/${termN()}) zählen gleich. Die Werte gelten für das gerade gewählte Fach. Lernzeit zählt nur, solange du in der letzten Minute aktiv warst. ${esc(storeNote())}</p>
       <div class="row" style="margin-top:8px"><button class="btn small" id="resetBtn">Fortschritt zurücksetzen</button></div>`)}`;
   pop.querySelectorAll("details").forEach(d=>d.addEventListener("toggle",()=>{ popOpen[d.dataset.sec]=d.open; }));
-  pop.querySelectorAll(".mini-link").forEach(a=>a.addEventListener("click",()=>{ if(a.dataset.tree){ S.settings.activeTree="db"; TREE=null; vb=null; vbFitted=false; } closePops(); }));
+  pop.querySelectorAll(".mini-link").forEach(a=>a.addEventListener("click",()=>{ closePops(); }));
   const rb=pop.querySelector("#resetBtn");
   rb.onclick=e=>{
     e.stopPropagation();
@@ -2712,7 +3157,7 @@ function renderModule(m,tab){
     <div id="panel" class="stack"></div>`;
   const panel=document.getElementById("panel");
   if(m.status==="leer"){
-    const cat=CATS.find(c=>c.mod===m.id);
+    const cat=[...CATS,...STAT_CATS].find(c=>c.mod===m.id);
     const terms=cat?termsOf(cat.id):[];
     panel.innerHTML=`<div class="block placeholder"><span class="tag">Inhalt folgt</span>
       <h3>Geplant für diesen Bereich</h3><ul>${m.plan.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>
@@ -2802,7 +3247,7 @@ function panelTasks(m,p){
 
 /* ---------- Begriffs-Baum ---------- */
 let activeTerm=null, mmFilter="";
-const isHit = t => { const q=mmFilter.trim().toLowerCase(); return !!q && t.t.toLowerCase().includes(q); };
+const isHit = t => { const q=mmFilter.trim().toLowerCase(); return !!q && subjOf(t)===activeTreeId() && t.t.toLowerCase().includes(q); };
 function leafHTML(t,i,extra){
   return `<span class="lf ${S.understood[t.t]?"done":""} ${activeTerm===i?"active":""} ${isHit(t)?"hit":""} ${extra}" data-leaf="${i}">
     <button class="chk" data-chk="${i}" aria-pressed="${!!S.understood[t.t]}" aria-label="${esc(t.t)} als verstanden markieren" title="Als verstanden abhaken"></button>
@@ -2823,7 +3268,8 @@ const TW=2800, GROUND=4000;
 const BG={src:"", ratio:2.3, baseX:0.5, baseY:0.785, topY:0.035};
 function rng(seed){ return ()=>{ seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 const ORDER = CATS.map(c=>termsOf(c.id).sort((a,b)=>a[0].lv-b[0].lv).map(([,i])=>i));
-const PARENT = {}; ORDER.forEach(list=>list.forEach((i,k)=>{ PARENT[i]=k?list[k-1]:null; }));
+const STAT_ORDER = STAT_CATS.map(c=>termsOf(c.id).sort((a,b)=>a[0].lv-b[0].lv).map(([,i])=>i));
+const PARENT = {}; [...ORDER,...STAT_ORDER].forEach(list=>list.forEach((i,k)=>{ PARENT[i]=k?list[k-1]:null; }));
 const und = i => !!S.understood[TERMS[i].t];
 /* open = nicht abgehakt · grown = abgehakt und alle Begriffe davor sitzen · outline = abgehakt, aber ein früherer Begriff fehlt */
 function stateOf(i){ if(!und(i)) return "open"; for(let p=PARENT[i]; p!=null; p=PARENT[p]) if(!und(p)) return "outline"; return "grown"; }
@@ -2847,7 +3293,8 @@ function textW(s,font){ measureCtx=measureCtx||document.createElement("canvas").
 
 let TREE=null;
 const DB_SPEC={id:"db", seed:20261202, cats:CATS, order:ORDER, label:i=>TERMS[i].t, lv:i=>TERMS[i].lv, boxKind:"term"};
-/* Zweiter Baum: gleicher Aufbau, Plätze für Begriffe eines künftigen Fachs */
+/* Zweiter Baum: Induktive Statistik */
+const STAT_SPEC={id:"stat", seed:777123, cats:STAT_CATS, order:STAT_ORDER, label:i=>TERMS[i].t, lv:i=>TERMS[i].lv, boxKind:"term"};
 const NEXT_SPEC=(()=>{ const cats=[1,2,3,4,5,6].map(k=>({name:`Bereich ${k}`, color:`--c${k}`})), order=cats.map((c,ci)=>[0,1,2,3].map(k=>`x${ci}_${k}`));
   return {id:"next", seed:777123, cats, order, label:()=>"Begriff folgt", lv:id=>{ const k=+id.split("_")[1]; return k<2?1:k<3?2:3; }, boxKind:"slot"}; })();
 function buildTree(spec){
@@ -2998,7 +3445,7 @@ function sceneSVG(I){
     [[0,-1.5,1],[-.6,-1.1,.72],[.6,-1.15,.75]].map(([dx,dy,f])=>`<circle class="sfill" cx="${(X(u)+dx*r).toFixed(0)}" cy="${(Y(v)+dy*r).toFixed(0)}" r="${(r*f).toFixed(0)}" style="fill:var(--s-round-tree)"/>`).join(""); };
   const farTrees=[[.07,.633,1],[.09,.628,.8],[.11,.626,.9],[.66,.612,.9],[.685,.609,1.1],[.71,.606,.8],[.93,.6,1]].map(([u,v,s])=>poplar(u,v,s)).join("")
     +roundTree(.17,.664,1.1);
-  const other=activeTreeId()==="db"?"next":"db";
+  const other=otherTreeId();
   /* Frühling: Blumen auf den Wiesen */
   const nearPath=(u,v,pts)=>{ for(let k=1;k<pts.length;k++){ const [u1,v1,w1]=pts[k-1],[u2,v2]=pts[k];
       const dx=u2-u1, dy=(v2-v1)*.556, L=dx*dx+dy*dy||1e-9, t=Math.max(0,Math.min(1,((u-u1)*dx+(v-v1)*.556*dy)/L));
@@ -3101,31 +3548,32 @@ function barkSVG(){
    Jeder Baum steht auf einem eigenen Hügel. Der gewählte Baum steht groß in der Mitte,
    der andere klein auf dem Nachbarhügel; ein Klick darauf (oder in der Baumliste) führt über den Weg dorthin. */
 const TREES=[
-  {id:"db", name:"Datenbanken", art:"Laubbaum", info:()=>`${undN()} von ${TERMS.length} verstanden`},
-  {id:"next", name:"Nächstes Fach", art:"Laubbaum", info:()=>"Thema folgt"}
+  {id:"db", name:"Datenbanken", art:"Laubbaum", info:()=>`${undN("db")} von ${termN("db")} verstanden`},
+  {id:"stat", name:"Induktive Statistik", art:"Laubbaum", info:()=>`${undN("stat")} von ${termN("stat")} verstanden`}
 ];
-const activeTreeId=()=>S.settings.activeTree||"db";
+/* „next“ war der Platzhalter-Baum vor dem zweiten Fach */
+const activeTreeId=()=>{ const a=S.settings&&S.settings.activeTree; return a==="stat"||a==="next"?"stat":"db"; };
 /* Bäume werden einmal berechnet und zwischengespeichert; die Landschaft richtet sich immer nach dem Datenbanken-Baum */
 let TREECACHE={};
 function getTree(id){
-  if(!TREECACHE[id]) TREECACHE[id]=buildTree(id==="db"?DB_SPEC:NEXT_SPEC);
+  if(!TREECACHE[id]) TREECACHE[id]=buildTree(id==="db"?DB_SPEC:STAT_SPEC);
   if(id!=="db") TREECACHE[id].img=getTree("db").img;
   return TREECACHE[id];
 }
 function ensureTree(){ if(!TREE) TREE=getTree(activeTreeId()); }
-const otherTreeId=()=>activeTreeId()==="db"?"next":"db";
+const otherTreeId=()=>activeTreeId()==="db"?"stat":"db";
 /* Lage des anderen Baums auf dem Nachbarhügel: derselbe Baum, nur verkleinert */
 const SMALL_SCALE=0.36;
 function smallPlace(I){ const bx=I.x+.8*I.w, by=I.y+.735*I.h; return {bx,by,s:SMALL_SCALE,ox:bx-SMALL_SCALE*TW/2,oy:by-SMALL_SCALE*GROUND}; }
 function smallTreeSVG(I,which){
   const T=getTree(which), pl=smallPlace(I), H=I.h, h=0.27*H;
   const signX=pl.bx-h*0.62, signY=pl.by+h*0.02;
-  const t1=which==="db"?"Datenbanken":"Nächstes Fach", t2=which==="db"?`${undN()} von ${TERMS.length} verstanden`:"Thema folgt";
+  const t1=which==="db"?"Datenbanken":"Statistik", t2=`${undN(which)} von ${termN(which)} verstanden`;
   const sign=`<rect x="${(signX-h*0.006).toFixed(0)}" y="${(signY-h*0.1).toFixed(0)}" width="${(h*0.012).toFixed(0)}" height="${(h*0.1).toFixed(0)}" style="fill:#7a5a3a"/>
       <rect x="${(signX-h*0.13).toFixed(0)}" y="${(signY-h*0.15).toFixed(0)}" width="${(h*0.26).toFixed(0)}" height="${(h*0.07).toFixed(0)}" rx="${(h*0.01).toFixed(0)}" style="fill:#d9c398;stroke:#8a6a46;stroke-width:${(h*0.006).toFixed(0)}"/>
       <text x="${signX.toFixed(0)}" y="${(signY-h*0.122).toFixed(0)}" text-anchor="middle" style="font:600 ${(h*0.022).toFixed(0)}px var(--font-head);fill:#4a3420">${t1}</text>
       <text x="${signX.toFixed(0)}" y="${(signY-h*0.094).toFixed(0)}" text-anchor="middle" style="font:500 ${(h*0.019).toFixed(0)}px var(--font-body);fill:#4a3420">${esc(t2)}</text>`;
-  return `<g class="go-tree" data-go="${which}"><title>${which==="db"?"Zum Datenbanken-Baum gehen":"Zum nächsten Begriffsbaum gehen"}</title>
+  return `<g class="go-tree" data-go="${which}"><title>${which==="db"?"Zum Datenbanken-Baum gehen":"Zum Statistik-Baum gehen"}</title>
     <g transform="translate(${pl.ox.toFixed(1)},${pl.oy.toFixed(1)}) scale(${pl.s})">${treeBodySVG(T,false)}</g></g>`;
 }
 /* ---------- Lagerplatz unter jedem Baum: Feuerstelle und Bank; beim gewählten Baum zusätzlich Zelt und die eigene Figur ---------- */
@@ -3185,7 +3633,7 @@ function personSVG(a,pose,legA=0){
 }
 /* Holzschild neben dem Baum mit Fach und Fortschritt (ersetzt die Beschriftung unter dem Baum) */
 function treeSignSVG(T){
-  const id=T.spec==="db"?"db":"next", tr=TREES.find(t=>t.id===id)||TREES[0], x=TW/2-820, y=GROUND+70, w=640, top=y-470;
+  const id=T.spec==="stat"?"stat":"db", tr=TREES.find(t=>t.id===id)||TREES[0], x=TW/2-820, y=GROUND+70, w=640, top=y-470;
   return `<g class="tsign">
     <rect x="${x-w/2+70}" y="${top+120}" width="26" height="${y-top-120}" rx="6" fill="#5e3b20"/><rect x="${x+w/2-96}" y="${top+120}" width="26" height="${y-top-120}" rx="6" fill="#5e3b20"/>
     <rect x="${x-w/2}" y="${top}" width="${w}" height="220" rx="22" fill="#b98250" stroke="#6b4426" stroke-width="10"/>
@@ -3403,7 +3851,7 @@ function seasonBits(){
 }
 /* Ein Baum als SVG-Gruppe; interactive=false für die verkleinerte Darstellung auf dem Nachbarhügel */
 function treeBodySVG(T,interactive,withLabels=true){
-  const isDb=T.spec==="db";
+  const isDb=T.spec!=="next";
   let wood=()=>"br-open", trunkOn=()=>false, rootsCls="tr-open";
   if(isDb){
     const connected=l=>stateOf(l.first)==="grown";
@@ -3453,11 +3901,11 @@ let vb=null, vbFitted=false;
 function treeHTML(){
   ensureTree();
   const T=TREE; if(!vb) vb={...T.img};
-  const isDb=T.spec==="db";
-  const footer=isDb?`Datenbanken · ${undN()} von ${TERMS.length} verstanden`:"Nächstes Fach · Thema folgt";
+  const isDb=true, sj=activeTreeId();
+  const footer=`${SUBJ_NAME[sj]} · ${undN(sj)} von ${termN(sj)} verstanden`;
   const I=T.img, SC=sceneSVG(I);
   return `<div class="treebox" data-season="${S.settings.season||"sommer"}">
-    <svg id="treeSvg" data-tree="${activeTreeId()}" tabindex="0" viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}" preserveAspectRatio="xMidYMid meet" aria-label="${isDb?"Begriffs-Baum mit "+TERMS.length+" Begriffen":"Begriffsbaum für das nächste Fach"}">
+    <svg id="treeSvg" data-tree="${activeTreeId()}" tabindex="0" viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}" preserveAspectRatio="xMidYMid meet" aria-label="Begriffs-Baum ${SUBJ_NAME[sj]} mit ${termN(sj)} Begriffen">
       <defs>
         <linearGradient id="gWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--wood)"/><stop offset=".42" style="stop-color:var(--wood-hi)"/><stop offset="1" style="stop-color:var(--wood)"/></linearGradient>
         <linearGradient id="gGray" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--wood-gray)"/><stop offset=".42" style="stop-color:var(--wood-gray-hi)"/><stop offset="1" style="stop-color:var(--wood-gray)"/></linearGradient>
@@ -3569,13 +4017,13 @@ function rerenderTerms(){
 }
 function updateHits(){
   const el=document.getElementById("mmHits"); if(!el) return;
-  const n=TERMS.filter(isHit).length;
+  const n=TERMS.filter(isHit).length; /* isHit berücksichtigt das Fach */
   el.textContent = mmFilter.trim() ? (n?`${n} Treffer`:"Kein Treffer") : "";
 }
 
 const drawer=document.getElementById("drawer");
 function exerciseFor(t){
-  const c=CATS.find(x=>x.id===t.cat);
+  const c=catOf(t.cat);
   const u=UB[t.t] || (c.mod?[c.mod,"aufgaben"]:null);
   if(!u) return null;
   const m=MODULES.find(x=>x.id===u[0]);
@@ -3584,7 +4032,7 @@ function exerciseFor(t){
 }
 function openTerm(i){
   activeTerm=i; markSeen(TERMS[i].t);
-  const t=TERMS[i], c=CATS.find(x=>x.id===t.cat), ex=exerciseFor(t), und=!!S.understood[t.t];
+  const t=TERMS[i], c=catOf(t.cat), ex=exerciseFor(t), und=!!S.understood[t.t];
   const order=termsOf(t.cat).sort((a,b)=>a[0].lv-b[0].lv).map(([,j])=>j);
   const pos=order.indexOf(i), prev=order[(pos-1+order.length)%order.length], next=order[(pos+1)%order.length];
   drawer.style.setProperty("--c",`var(${c.color})`);
@@ -3642,25 +4090,28 @@ function celebrate(title,text){ toast(title,text,"win"); haptic("win"); }
 const testRecs=kind=>Object.values((S.tests&&S.tests[kind])||{});
 function dqlDone(){ const m=MODULES.find(x=>x.id==="sql-dql"), it=itemsOf(m); return [it.filter(k=>S.progress[k]).length, it.length]; }
 function streakNow(){
-  const has=k=>S.tests.daily[k]&&S.tests.daily[k].pass, d=new Date(today()+"T00:00:00Z"); let n=0;
+  const has=k=>SUBJ_IDS.some(s=>{ const r=S.tests.daily[(s==="db"?"":s+"|")+k]; return r&&r.pass; }), d=new Date(today()+"T00:00:00Z"); let n=0;
   if(!has(d.toISOString().slice(0,10))) d.setUTCDate(d.getUTCDate()-1);
   while(has(d.toISOString().slice(0,10))){ n++; d.setUTCDate(d.getUTCDate()-1); }
   return n;
 }
 function bestStreak(){
   let best=0,cur=0,prev=null;
-  Object.keys(S.tests.daily).filter(k=>S.tests.daily[k].pass).sort().forEach(k=>{ const t=Date.parse(k+"T00:00:00Z"); cur=(prev!==null&&t-prev===864e5)?cur+1:1; prev=t; best=Math.max(best,cur); });
+  [...new Set(Object.keys(S.tests.daily).filter(k=>S.tests.daily[k].pass).map(keyDate))].sort().forEach(k=>{ const t=Date.parse(k+"T00:00:00Z"); cur=(prev!==null&&t-prev===864e5)?cur+1:1; prev=t; best=Math.max(best,cur); });
   return best;
 }
 const ACH=[
-  {id:"erster-begriff", name:"Erster Ast", desc:"Einen Begriff als verstanden abhaken.", goal:()=>[undN(),1], reward:{title:"Keimling"}},
-  {id:"zehn-begriffe", name:"Zehn Äste", desc:"10 Begriffe verstanden.", goal:()=>[undN(),10], reward:{title:"Begriffssammler"}},
-  {id:"kategorie", name:"Ganzer Ast", desc:"Alle Begriffe einer Kategorie verstanden.", goal:()=>[Math.max(...CATS.map(c=>{ const n=termsOf(c.id).length; return n?catDone(c.id)/n:0; }))*100|0,100], unit:"%", reward:{title:"Astkenner"}},
-  {id:"alle-begriffe", name:"Voller Baum", desc:`Alle ${TERMS.length} Begriffe verstanden.`, goal:()=>[undN(),TERMS.length], reward:{item:"hat:krone"}},
-  {id:"wissen-25", name:"Grundlagen sitzen", desc:"25 % Wissensstand.", goal:()=>[mastery().pct,25], unit:"%", reward:{title:"Wissbegierig"}},
-  {id:"wissen-50", name:"Sicher unterwegs", desc:"50 % Wissensstand.", goal:()=>[mastery().pct,50], unit:"%", reward:{title:"Sicher unterwegs"}},
-  {id:"wissen-75", name:"Klausurreif", desc:"75 % Wissensstand.", goal:()=>[mastery().pct,75], unit:"%", reward:{title:"Klausurreif", item:"hat:doktorhut"}},
-  {id:"wissen-100", name:"Datenbank-Meister", desc:"100 % Wissensstand.", goal:()=>[mastery().pct,100], unit:"%", reward:{title:"Datenbank-Meister", item:"bg:pat:gold"}},
+  {id:"erster-begriff", name:"Erster Ast", desc:"Einen Begriff als verstanden abhaken.", goal:()=>[undAll(),1], reward:{title:"Keimling"}},
+  {id:"zehn-begriffe", name:"Zehn Äste", desc:"10 Begriffe verstanden.", goal:()=>[undAll(),10], reward:{title:"Begriffssammler"}},
+  {id:"kategorie", name:"Ganzer Ast", desc:"Alle Begriffe einer Kategorie verstanden.", goal:()=>[Math.max(...[...CATS,...STAT_CATS].map(c=>{ const n=termsOf(c.id).length; return n?catDone(c.id)/n:0; }))*100|0,100], unit:"%", reward:{title:"Astkenner"}},
+  {id:"alle-begriffe", name:"Voller Baum", desc:`Alle ${termsIn("db").length} Begriffe im Datenbanken-Baum verstanden.`, goal:()=>[undN("db"),termN("db")], reward:{item:"hat:krone"}},
+  {id:"wissen-25", name:"Grundlagen sitzen", desc:"25 % Wissensstand in Datenbanken.", goal:()=>[mastery("db").pct,25], unit:"%", reward:{title:"Wissbegierig"}},
+  {id:"wissen-50", name:"Sicher unterwegs", desc:"50 % Wissensstand in Datenbanken.", goal:()=>[mastery("db").pct,50], unit:"%", reward:{title:"Sicher unterwegs"}},
+  {id:"wissen-75", name:"Klausurreif", desc:"75 % Wissensstand in Datenbanken.", goal:()=>[mastery("db").pct,75], unit:"%", reward:{title:"Klausurreif", item:"hat:doktorhut"}},
+  {id:"wissen-100", name:"Datenbank-Meister", desc:"100 % Wissensstand in Datenbanken.", goal:()=>[mastery("db").pct,100], unit:"%", reward:{title:"Datenbank-Meister", item:"bg:pat:gold"}},
+  {id:"stat-baum", name:"Statistik-Baum", desc:`Alle ${termsIn("stat").length} Begriffe im Statistik-Baum verstanden.`, goal:()=>[undN("stat"),termN("stat")], reward:{title:"Baumeister der Statistik"}},
+  {id:"stat-50", name:"Signifikant", desc:"50 % Wissensstand in Induktiver Statistik.", goal:()=>[mastery("stat").pct,50], unit:"%", reward:{title:"Signifikant"}},
+  {id:"stat-100", name:"Statistik-Meister", desc:"100 % Wissensstand in Induktiver Statistik.", goal:()=>[mastery("stat").pct,100], unit:"%", reward:{title:"Statistik-Meister"}},
   {id:"sql-lehrling", name:"SQL-Lehrling", desc:"Alle Übungen in „Abfragen (DQL)“ gelöst.", goal:dqlDone, reward:{title:"SQL-Lehrling"}},
   {id:"test-1", name:"Erster Test", desc:"Einen Tagestest bestanden.", goal:()=>[testRecs("daily").filter(r=>r.pass).length,1], reward:{item:"hat:stirnband"}},
   {id:"test-perfekt", name:"Volltreffer", desc:"Einen Tagestest ohne Fehler.", goal:()=>[testRecs("daily").some(r=>r.score===r.total)?1:0,1], reward:{item:"glasses:sonne"}},
@@ -3730,22 +4181,24 @@ function weekKey(d=new Date()){
   const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())), day=t.getUTCDay()||7; t.setUTCDate(t.getUTCDate()+4-day);
   const y=t.getUTCFullYear(), w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7); return `${y}-W${String(w).padStart(2,"0")}`;
 }
-const testKey=kind=>kind==="daily"?today():weekKey();
+/* Datenbanken behält die alten Schlüssel (Datum/Woche), Statistik bekommt „stat|“ davor */
+const testKey=(kind,s=activeTreeId())=>(s==="db"?"":s+"|")+(kind==="daily"?today():weekKey());
+const keyDate=k=>k.slice(k.indexOf("|")+1);
 function hashSeed(s){ let h=2166136261; for(const ch of s){ h^=ch.charCodeAt(0); h=Math.imul(h,16777619); } return h>>>0; }
 const shuffleR=(a,R)=>{ a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(R()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const termNames=t=>{ const m=t.t.match(/^(.*?)\s*\((.*)\)$/); return m?[t.t,m[1],m[2]]:[t.t]; };
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 /* Begriff in seiner eigenen Beschreibung verdecken, damit die Frage die Antwort nicht verrät */
 function maskDef(t){ let d=t.def; termNames(t).flatMap(n=>n.split(/\s*\/\s*/)).filter(n=>n.length>2).sort((a,b)=>b.length-a.length).forEach(n=>{ d=d.replace(new RegExp(reEsc(n),"gi"),"…"); }); return d; }
-function buildTest(kind,seed){
-  const R=rng(hashSeed(kind+"|"+seed)), n=TEST_CFG[kind].n, order=shuffleR(TERMS.map((_,i)=>i),R); let p=0;
+function buildTest(kind,seed,subj="db"){
+  const R=rng(hashSeed(kind+"|"+seed)), n=TEST_CFG[kind].n, pool=TERMS.map((t,i)=>[t,i]).filter(([t])=>subjOf(t)===subj).map(([,i])=>i), order=shuffleR(pool,R); let p=0;
   const next=()=>order[p++%order.length];
-  const others=(i,k)=>{ const t=TERMS[i]; return [...shuffleR(TERMS.map((_,j)=>j).filter(j=>j!==i&&TERMS[j].cat===t.cat),R),...shuffleR(TERMS.map((_,j)=>j).filter(j=>j!==i&&TERMS[j].cat!==t.cat),R)].slice(0,k); };
+  const others=(i,k)=>{ const t=TERMS[i]; return [...shuffleR(pool.filter(j=>j!==i&&TERMS[j].cat===t.cat),R),...shuffleR(pool.filter(j=>j!==i&&TERMS[j].cat!==t.cat),R)].slice(0,k); };
   const Q=[];
   for(let k=0;k<n.mc;k++){ const i=next(), o=shuffleR([i,...others(i,3)],R); Q.push({type:"mc", term:i, prompt:"Welcher Begriff passt zu dieser Beschreibung?", body:maskDef(TERMS[i]), opts:o.map(j=>TERMS[j].t), ok:o.indexOf(i)}); }
   for(let k=0;k<n.rev;k++){ const i=next(), o=shuffleR([i,...others(i,3)],R); Q.push({type:"mc", term:i, prompt:`Was beschreibt „${TERMS[i].t}“?`, opts:o.map(j=>maskDef(TERMS[j])), ok:o.indexOf(i), long:true}); }
   for(let k=0;k<n.typed;k++){ const i=next(); Q.push({type:"typed", term:i, prompt:"Wie heißt der Begriff? Schreib ihn aus.", body:maskDef(TERMS[i]), answers:termNames(TERMS[i])}); }
-  const quizPool=shuffleR(MODULES.flatMap(m=>m.quiz),R);
+  const quizPool=shuffleR(modsIn(subj).flatMap(m=>m.quiz),R);
   for(let k=0;k<n.tf;k++){
     const q=quizPool[k];
     if(q && R()<.5){ const o=shuffleR(q.opts.map((_,j)=>j),R); Q.push({type:"mc", term:null, prompt:q.q, opts:o.map(j=>q.opts[j]), ok:o.indexOf(q.ok), ex:q.ex}); continue; }
@@ -3760,10 +4213,10 @@ function lev(a,b){ const m=a.length,n=b.length; let prev=Array.from({length:n+1}
 function typedOk(input,answers){ const x=normA(input); if(!x) return false;
   return answers.some(a=>{ const y=normA(a); if(!y) return false; if(x===y) return true; const tol=y.length>=10?2:y.length>=5?1:0; return lev(x,y)<=tol; }); }
 let testQs=null, testQsKey="", lastResult=null, testTimer=null;
-function runQuestions(run){ const k=run.kind+"|"+run.seed; if(testQsKey!==k){ testQs=buildTest(run.kind,run.seed); testQsKey=k; } return testQs; }
+function runQuestions(run){ const k=run.kind+"|"+run.seed; if(testQsKey!==k){ testQs=buildTest(run.kind,run.seed,run.subj||"db"); testQsKey=k; } return testQs; }
 function startTest(kind,practice){
   const key=testKey(kind);
-  S.tests.run={kind,key,practice:!!practice,seed:practice?key+"#"+Date.now():key,i:0,ans:[],started:Date.now(),left:false};
+  S.tests.run={kind,key,subj:activeTreeId(),practice:!!practice,seed:practice?key+"#"+Date.now():key,i:0,ans:[],started:Date.now(),left:false};
   lastResult=null; persist(); haptic("tap"); renderTests();
 }
 function finishTest(){
@@ -3789,7 +4242,7 @@ function answerTest(v){
 function markLeft(){ const r=S.tests&&S.tests.run; if(r && !r.ans[r.i]){ r.left=true; ls.set("dbl-state",S); } }
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden" && parseHash().page==="tests") markLeft(); });
 function renderTests(){
-  crumb.innerHTML="<b>Tests</b>"; view.style.removeProperty("--g");
+  crumb.innerHTML=`${SUBJ_NAME[activeTreeId()]} › <b>Tests</b>`; view.style.removeProperty("--g");
   clearInterval(testTimer); testTimer=null;
   if(S.tests.run) return renderTestRun();
   const card=kind=>{ const cfg=TEST_CFG[kind], key=testKey(kind), rec=S.tests[kind][key], n=Object.values(cfg.n).reduce((a,b)=>a+b,0);
@@ -4274,9 +4727,166 @@ ${MERKE(`SQL auf Papier ist schwerer als am Rechner. Übe jede Abfrage aus diese
   {type:"sql", q:"5a (4 P): Schreiben Sie auf, wie die Tabelle MITARBEITER im FH-Abbild erstellt werden könnte.", sol:"CREATE TABLE MITARBEITER (\n  PIN             INT NOT NULL,\n  GEHALTSSTUFE_ID INT,\n  KUERZEL         CHAR(4),\n  TITEL           VARCHAR(40),\n  PRIMARY KEY (PIN),\n  FOREIGN KEY (PIN) REFERENCES PERSON(PIN),\n  FOREIGN KEY (GEHALTSSTUFE_ID) REFERENCES GEHALTSSTUFE(GEHALTSSTUFE_ID)\n);", result:"Punkte für Spalten mit Typen, Primärschlüssel und beide Fremdschlüssel."},
   {type:"text", q:"Schreib dir deine drei häufigsten Fehler aus diesem Heft auf die Notizseite und eine Regel, wie du sie vermeidest.", sol:"Zum Beispiel: Anführungszeichen bei Texten vergessen → bei jedem Wert fragen „Text oder Zahl?“. OR ohne wiederholte Spalte → jede Bedingung vollständig schreiben. COUNT(*) bei LEFT JOIN → immer COUNT(spalte der rechten Tabelle)."}]}
 ];
+
+/* ---------------- Lernpfad-Heft Induktive Statistik ---------------- */
+var HEFT_STAT=[
+{sec:"Wahrscheinlichkeit", topic:"Worum geht es in der induktiven Statistik?", subs:["Deskriptiv und induktiv","Grundgesamtheit und Stichprobe"], html:`
+<p>Die <b>deskriptive</b> Statistik beschreibt vorhandene Daten. Die <b>induktive</b> (schließende) Statistik schließt von einer Stichprobe auf die Grundgesamtheit, die man nicht vollständig untersuchen kann oder will.</p>
+<p>Weil eine Stichprobe zufällig ist, sind auch ihre Ergebnisse zufällig. Deshalb braucht man Wahrscheinlichkeitsrechnung: Sie sagt, wie stark Stichprobenergebnisse schwanken und wie sicher ein Schluss ist.</p>
+${BSP(`Eine Umfrage unter 1.000 Wahlberechtigten ergibt 31 % für eine Partei. Die induktive Statistik beantwortet: In welchem Bereich liegt der wahre Anteil vermutlich (Schätzen)? Ist er seit der letzten Wahl gestiegen (Testen)?`)}
+${MERKE(`Drei große Aufgaben: Wahrscheinlichkeiten berechnen, Parameter schätzen, Hypothesen testen.`)}`,
+ tasks:[
+  {type:"mc", q:"Was unterscheidet die induktive von der deskriptiven Statistik?", opts:["Sie schließt von einer Stichprobe auf die Grundgesamtheit","Sie arbeitet nur mit Grafiken","Sie braucht keine Wahrscheinlichkeitsrechnung"], ok:0, ex:"Der Schluss von der Teil- auf die Gesamtheit ist ihr Kern."},
+  {type:"text", q:"Nenne ein Beispiel aus deinem Alltag, bei dem von einer Stichprobe auf eine Grundgesamtheit geschlossen wird.", sol:"Zum Beispiel: Wahlumfragen, Qualitätskontrolle einer Lieferung, Einschaltquoten, Kochen (ein Löffel Suppe probieren)."}]},
+{sec:"Wahrscheinlichkeit", topic:"Ereignisse und Vierfeldertafel", subs:["Ereignis, Gegenereignis","Vierfeldertafel ergänzen"], html:`
+<p>Ein Ereignis ist eine Menge von Ergebnissen. Für das Gegenereignis gilt P(Ā) = 1 − P(A), für die Vereinigung P(A ∪ B) = P(A) + P(B) − P(A ∩ B).</p>
+<p>Bei zwei Merkmalen hilft die Vierfeldertafel. Fehlende Felder ergänzt man über die Summen.</p>
+${TB(["","raucht","raucht nicht","Σ"],[["männlich","300","?","900"],["weiblich","?","250","?"],["Σ","?","?","1.300"]])}
+${MERKE(`Erst alle Summen bestimmen, dann die inneren Felder. Wahrscheinlichkeiten erhält man durch Teilen durch die Gesamtzahl.`)}`,
+ tasks:[
+  {type:"text", q:"Ergänze die Vierfeldertafel oben vollständig.", sol:"Männlich: 300 / 600 / 900. Weiblich: 150 / 250 / 400. Summe: 450 / 850 / 1.300."},
+  {type:"mc", q:"P(A) = 0,3. Wie groß ist P(Ā)?", opts:["0,7","0,3","1,3"], ok:0, ex:"P(Ā) = 1 − P(A)."}]},
+{sec:"Wahrscheinlichkeit", topic:"Bedingte Wahrscheinlichkeit und Unabhängigkeit", subs:["P(A|B)","Unabhängigkeit prüfen"], html:`
+<p>P(A|B) ist die Wahrscheinlichkeit von A, wenn feststeht, dass B eingetreten ist. Die Bedingung macht B zur neuen Grundmenge:</p>
+<p style="text-align:center"><b>P(A|B) = P(A ∩ B) / P(B)</b></p>
+<p>A und B heißen <b>unabhängig</b>, wenn das Wissen über B nichts an A ändert: P(A|B) = P(A), gleichbedeutend P(A ∩ B) = P(A) · P(B).</p>
+${BSP(`Rauchen: P(raucht | männlich) = 300/900 = 0,333, P(raucht | weiblich) = 150/400 = 0,375. Die Raucherquoten unterscheiden sich, also sind Geschlecht und Rauchen abhängig.`)}`,
+ tasks:[
+  {type:"mc", q:"P(Nichtraucherin | weiblich) in der Tafel?", opts:["250/400 = 0,625","250/1.300 = 0,192","250/850 = 0,294"], ok:0, ex:"Grundmenge sind die 400 Studentinnen."},
+  {type:"mc", q:"P(A) = 0,4, P(B) = 0,5, P(A ∩ B) = 0,25. Unabhängig?", opts:["Nein, 0,4 · 0,5 = 0,2 ≠ 0,25","Ja","Nur wenn P(A ∪ B) = 1"], ok:0, ex:"Produkt und Schnitt stimmen nicht überein."}]},
+{sec:"Wahrscheinlichkeit", topic:"Totale Wahrscheinlichkeit und Bayes", subs:["Baumdiagramm","Umkehren mit Bayes"], html:`
+<p>Zerlegt man die Grundmenge in B₁, B₂, …, gilt der Satz der totalen Wahrscheinlichkeit: <b>P(A) = Σ P(A|Bᵢ) · P(Bᵢ)</b>. Im Baumdiagramm: Pfade multiplizieren, passende Pfade addieren.</p>
+<p>Der <b>Satz von Bayes</b> dreht die Bedingung um: <b>P(Bⱼ|A) = P(A|Bⱼ) · P(Bⱼ) / P(A)</b>.</p>
+${BSP(`40 % der Männer und 30 % der Frauen lesen eine Zeitung, 40 % sind Frauen. P(liest) = 0,4 · 0,6 + 0,3 · 0,4 = 0,36. P(männlich | liest) = 0,24/0,36 = 0,667.`)}`,
+ tasks:[
+  {type:"text", q:"Ein Behälter enthält 1 weißen und 2 rote Bälle. Wird weiß gezogen, kommt ein weißer Ball dazu, bei rot zwei rote (der gezogene wird zurückgelegt). P(rot im zweiten Zug)?", sol:"P(r₂) = 2/4 · 1/3 + 4/5 · 2/3 = 0,167 + 0,533 = 0,7."},
+  {type:"mc", q:"Welche Größe liefert der Satz von Bayes im Zeitungsbeispiel?", opts:["P(männlich | liest)","P(liest | männlich)","P(liest ∩ weiblich)"], ok:0, ex:"Gegeben ist P(liest | Geschlecht), gesucht die Umkehrung."}]},
+{sec:"Verteilungen", topic:"Zufallsvariablen, Erwartungswert, Varianz", subs:["Diskret und stetig","E(X) und Var(X)"], html:`
+<p>Eine Zufallsvariable X ordnet jedem Ergebnis eine Zahl zu. Ihr <b>Erwartungswert</b> ist der Mittelwert auf lange Sicht, die <b>Varianz</b> misst die Streuung.</p>
+${TB(["","diskret","stetig"],[["E(X)","Σ xᵢ f(xᵢ)","∫ x f(x) dx"],["Var(X)","Σ (xᵢ − μ)² f(xᵢ)","∫ (x − μ)² f(x) dx"]])}
+${FIX(`Achtung bei Funktionen: E(60/X) ist nicht 60/E(X). Im Taxi-Beispiel zahlt ein Reisender im Mittel 35,50 € und nicht 60/2,1 = 28,57 €.`)}`,
+ tasks:[
+  {type:"text", q:"P(X = 1, 2, 3, 4) = 0,3; 0,4; 0,2; 0,1. Berechne E(X).", sol:"E(X) = 0,3 + 0,8 + 0,6 + 0,4 = 2,1."},
+  {type:"mc", q:"X gleichverteilt auf [0; 10]. Var(X)?", opts:["100/12 = 8,33","5","10"], ok:0, ex:"(β − α)²/12."}]},
+{sec:"Verteilungen", topic:"Binomial, hypergeometrisch, Poisson", subs:["Mit oder ohne Zurücklegen","Seltene Ereignisse"], html:`
+${TB(["Situation","Verteilung","E","Var"],[["n Versuche, gleiche Erfolgswahrscheinlichkeit (mit Zurücklegen)","B(n; π)","nπ","nπ(1 − π)"],["n aus N ziehen ohne Zurücklegen, M Erfolge","H(N; M; n)","nM/N","nM/N(1 − M/N)(N − n)/(N − 1)"],["Anzahl seltener Ereignisse pro Zeit/Fläche","P(λ)","λ","λ"]])}
+${MERKE(`Erst die Situation erkennen, dann die Formel wählen: Kann dasselbe Element zweimal gezogen werden? Gibt es eine feste Zahl n von Versuchen?`)}`,
+ tasks:[
+  {type:"mc", q:"3 von 10 Prüfungsgebieten werden gezogen. Welche Verteilung hat die Zahl der vorbereiteten Gebiete?", opts:["Hypergeometrisch","Binomial","Poisson"], ok:0, ex:"Ohne Zurücklegen aus einer kleinen Grundgesamtheit."},
+  {type:"text", q:"Im Mittel 2 Tippfehler pro Seite. P(höchstens 2 Fehler)?", sol:"Poisson mit λ = 2: e⁻²(1 + 2 + 2) = 5e⁻² = 0,6767."}]},
+{sec:"Verteilungen", topic:"Normalverteilung", subs:["Standardisieren","Tabelle lesen"], html:`
+<p>Jede Normalverteilung N(μ; σ²) wird mit <b>z = (x − μ)/σ</b> zur Standardnormalverteilung. Die Tabelle liefert Φ(z) = P(Z ≤ z), für negative z gilt Φ(−z) = 1 − Φ(z).</p>
+${BSP(`X ~ N(10; 25), also σ = 5. P(X ≤ 15) = Φ(1) = 0,8413. P(0 ≤ X ≤ 11) = Φ(0,2) − Φ(−2) = 0,5793 − 0,0228 = 0,5565.`)}
+${MERKE(`Der zweite Parameter in N(μ; σ²) ist die Varianz. Vor dem Standardisieren die Wurzel ziehen.`)}`,
+ tasks:[
+  {type:"mc", q:"X ~ N(100; 225). z-Wert für x = 130?", opts:["2","0,13","8,67"], ok:0, ex:"σ = 15, (130 − 100)/15 = 2."},
+  {type:"text", q:"Berechne P(X > 112) für X ~ N(100; 144).", sol:"σ = 12, z = 1, P = 1 − Φ(1) = 0,1587."}]},
+{sec:"Verteilungen", topic:"Approximationsregeln", subs:["Wann darf ich nähern?","Stetigkeitskorrektur"], html:`
+${TB(["von → nach","Bedingung"],[["hypergeometrisch → binomial","N ≥ 20n"],["binomial → Poisson","n > 10 und π < 0,05"],["binomial → normal","nπ(1 − π) ≥ 9"],["Poisson → normal","λ ≥ 9"],["t → normal","ν ≥ 30"],["χ² → normal","ν ≥ 30, z = √(2χ²) − √(2ν − 1)"]])}
+<p>Wird eine diskrete Verteilung durch die Normalverteilung ersetzt, verschiebt man die Grenze um 0,5 (<b>Stetigkeitskorrektur</b>): P(X ≤ k) ≈ Φ((k + 0,5 − μ)/σ).</p>
+${MERKE(`In der Klausur die Bedingung immer hinschreiben und nachrechnen, bevor du näherst.`)}`,
+ tasks:[
+  {type:"mc", q:"B(75; 0,15) aus einer Lieferung mit N = 2.000. Was ist erlaubt?", opts:["Binomial und dann Normal (9,56 ≥ 9)","Nur Poisson","Gar keine Näherung"], ok:0, ex:"2.000 ≥ 20 · 75 und 75 · 0,15 · 0,85 = 9,56 ≥ 9."},
+  {type:"text", q:"Goldfische: n = 94, π = 0,85. Berechne P(X ≥ 80) mit Normalverteilung und Stetigkeitskorrektur.", sol:"μ = 79,9, σ = √11,99 = 3,46. P(X ≥ 80) ≈ 1 − Φ((79,5 − 79,9)/3,46) = 1 − Φ(−0,12) = 0,546."}]},
+{sec:"Stichproben", topic:"Stichproben ziehen", subs:["Zufallsauswahl","Geschichtet und Klumpen"], html:`
+<p>Nur eine <b>Zufallsstichprobe</b> erlaubt den Schluss auf die Grundgesamtheit. Varianten:</p>
+<ul><li><b>Einfache Zufallsauswahl:</b> jedes Element hat dieselbe Chance.</li><li><b>Geschichtete Auswahl:</b> Grundgesamtheit in Schichten (z. B. Studiengänge) teilen, aus jeder Schicht zufällig ziehen.</li><li><b>Klumpenauswahl:</b> ganze Gruppen (z. B. Seminargruppen) zufällig auswählen und vollständig befragen.</li></ul>
+${FIX(`Wer Leute in der Mensa anspricht, zieht keine Zufallsstichprobe: Wer nie in die Mensa geht, hat keine Chance, befragt zu werden.`)}`,
+ tasks:[
+  {type:"mc", q:"Aus jedem Studiengang werden 20 Studierende zufällig gezogen. Welches Verfahren?", opts:["Geschichtete Auswahl","Klumpenauswahl","Einfache Zufallsauswahl"], ok:0, ex:"Die Studiengänge sind Schichten."},
+  {type:"text", q:"Nenne zwei Methoden, nach denen die Studierenden der FH Wedel in Klumpen bzw. Schichten aufgeteilt werden könnten.", sol:"Schichten z. B. nach Studiengang oder Semester; Klumpen z. B. Übungsgruppen oder Vorlesungen, die vollständig befragt werden."}]},
+{sec:"Stichproben", topic:"Verteilung des Stichprobenmittels", subs:["Standardfehler","Endlichkeitskorrektur","t-Verteilung"], html:`
+<p>Der Mittelwert X̄ hat den Erwartungswert μ und den <b>Standardfehler σ/√n</b>. Nach dem zentralen Grenzwertsatz ist er für n > 30 annähernd normalverteilt.</p>
+${TB(["Fall","Standardfehler","Verteilung"],[["σ bekannt, mit Zurücklegen oder n/N ≤ 0,05","σ/√n","normal"],["ohne Zurücklegen, n/N > 0,05","σ/√n · √((N − n)/(N − 1))","normal"],["σ unbekannt, n klein, GG normal","s/√n","t(n − 1)"],["σ unbekannt, n > 30","s/√n","≈ normal"]])}
+${BSP(`Zuckerpakete N(1.000; 625): σ = 25. Für n = 100 ist σ_x̄ = 2,5, also P(X̄ > 1.005) = 1 − Φ(2) = 0,0228.`)}`,
+ tasks:[
+  {type:"mc", q:"N = 1.000, n = 100. Endlichkeitskorrektur?", opts:["Ja, Faktor √(900/999) = 0,949","Nein, n > 30","Nur bei Anteilen"], ok:0, ex:"n/N = 0,1 > 0,05."},
+  {type:"text", q:"Sparlampen: μ = 8.000 h, σ = 50 h, n = 100. P(X̄ > 8.010)?", sol:"σ_x̄ = 5, z = 2, P = 1 − Φ(2) = 0,0228."}]},
+{sec:"Stichproben", topic:"Anteil und Varianz in der Stichprobe", subs:["Standardfehler des Anteils","χ²-Verteilung"], html:`
+<p>Für den Stichprobenanteil P gilt E(P) = π und <b>σ_p = √(π(1 − π)/n)</b>, normalverteilt bei nπ(1 − π) ≥ 9.</p>
+<p>Für die Stichprobenvarianz gilt bei normalverteilter Grundgesamtheit: <b>(n − 1)S²/σ² ~ χ²(n − 1)</b>.</p>
+${BSP(`σ² = 100, n = 20: P(70 ≤ S² ≤ 110) = F(20,9 | 19) − F(13,3 | 19) = 0,480.`)}`,
+ tasks:[
+  {type:"text", q:"70 % mögen das Mensaessen, n = 50. P(0,66 ≤ P ≤ 0,74)?", sol:"σ_p = √(0,7 · 0,3/50) = 0,0648. P = Φ(0,04/0,0648) − Φ(−0,04/0,0648) = 2Φ(0,617) − 1 = 0,463."},
+  {type:"mc", q:"σ² = 5, n = 11. Welche Grenze c erfüllt P(S² < c) = 0,95?", opts:["c = 5 · 18,307/10 = 9,15","c = 18,307","c = 5 · 1,645"], ok:0, ex:"c = σ² · χ²(0,95; 10)/(n − 1)."}]},
+{sec:"Schätzen", topic:"Punktschätzung", subs:["Gute Schätzer","Maximum-Likelihood"], html:`
+<p>Ein guter Schätzer ist <b>erwartungstreu</b> (trifft im Mittel), <b>effizient</b> (streut wenig) und <b>konsistent</b> (wird mit n genauer).</p>
+<p>Die <b>Maximum-Likelihood-Methode</b> wählt den Parameter, unter dem die Stichprobe am wahrscheinlichsten ist: L(θ) aufstellen, logarithmieren, ableiten, null setzen.</p>
+${MERKE(`Normalverteilung: μ̂ = x̄, σ̂² = (1/n) Σ (xᵢ − x̄)². Der ML-Schätzer für σ² ist nicht erwartungstreu; erwartungstreu ist s² mit n − 1.`)}`,
+ tasks:[
+  {type:"mc", q:"Warum teilt s² durch n − 1?", opts:["Damit der Schätzer erwartungstreu ist","Weil n zu groß wäre","Damit s² kleiner wird"], ok:0, ex:"Mit n würde σ² im Mittel unterschätzt."},
+  {type:"text", q:"Leite den ML-Schätzer für μ der Normalverteilung her (σ² bekannt).", sol:"ln L = const − (1/(2σ²)) Σ (xᵢ − μ)². Ableitung (1/σ²) Σ (xᵢ − μ) = 0 ⇒ Σ xᵢ = nμ ⇒ μ̂ = x̄."}]},
+{sec:"Schätzen", topic:"Konfidenzintervalle für den Mittelwert", subs:["σ bekannt","σ unbekannt"], html:`
+<p>Ein Konfidenzintervall überdeckt den unbekannten Parameter mit der Sicherheit 1 − α:</p>
+${TB(["Fall","Intervall"],[["σ bekannt","x̄ ± z(1 − α/2) · σ/√n"],["σ unbekannt, GG normal","x̄ ± t(1 − α/2; n − 1) · s/√n"],["σ unbekannt, n > 30","x̄ ± z(1 − α/2) · s/√n"]])}
+${BSP(`Kopfumfang: n = 100, σ² = 16, x̄ = 42, 99 %: 42 ± 2,576 · 0,4 = [40,97; 43,03].`)}
+${FIX(`Falsch ist: „μ liegt mit 99 % Wahrscheinlichkeit im Intervall.“ μ ist fest. Richtig: Das Verfahren liefert in 99 % aller Stichproben ein Intervall, das μ enthält.`)}`,
+ tasks:[
+  {type:"text", q:"n = 31, x̄ = 42, S² = 14, Konfidenzniveau 0,99. Berechne das Intervall.", sol:"t(0,995; 30) = 2,750. 42 ± 2,750 · √14/√31 = 42 ± 1,85 = [40,15; 43,85]."},
+  {type:"mc", q:"Was macht das Intervall schmaler?", opts:["Größeres n","Höheres Konfidenzniveau","Größere Streuung"], ok:0, ex:"Die Breite ist proportional zu σ/√n."}]},
+{sec:"Schätzen", topic:"Anteil, Varianz und Stichprobenumfang", subs:["KI für π","KI für σ²","Wie groß muss n sein?"], html:`
+${TB(["Parameter","Intervall"],[["π","p ± z · √(p(1 − p)/n)"],["σ²","[(n − 1)s²/χ²(1 − α/2) ; (n − 1)s²/χ²(α/2)]"]])}
+<p>Für eine gewünschte halbe Breite e: <b>n ≥ z²σ²/e²</b> (Mittelwert) bzw. <b>n ≥ z²π(1 − π)/e²</b> (Anteil). Immer aufrunden.</p>
+${BSP(`Körpergröße: n = 16, S² = 100, 90 %. σ ∈ [√(1.500/24,996); √(1.500/7,261)] = [7,75; 14,37] cm.`)}`,
+ tasks:[
+  {type:"mc", q:"Das Intervall soll halb so lang werden. Neues n bei bisher 123?", opts:["492","246","62"], ok:0, ex:"Halbe Breite → vierfaches n."},
+  {type:"text", q:"Umfrage: Anteil auf ± 3 Prozentpunkte genau bei 95 %, ohne Vorwissen. Wie viele Befragte?", sol:"n ≥ 1,96² · 0,25/0,03² = 1.067,1 → 1.068 Befragte."}]},
+{sec:"Testen", topic:"Hypothesen aufstellen", subs:["H₀ und H₁","Ein- oder zweiseitig"], html:`
+<p>Die <b>Nullhypothese H₀</b> enthält immer das Gleichheitszeichen. Die <b>Alternative H₁</b> ist das, was man nachweisen möchte, denn nur eine Ablehnung von H₀ ist eine abgesicherte Aussage.</p>
+${TB(["Formulierung","H₀","H₁"],[["„mindestens 100 g“","μ ≥ 100","μ < 100"],["„höchstens 10 % Versager“","π ≤ 0,1","π > 0,1"],["„Sollwert 19 cm“, „fair“","μ = 19","μ ≠ 19"]])}
+${MERKE(`Ablauf: 1. Hypothesen und α. 2. Kritischen Bereich bestimmen. 3. Prüfgröße berechnen. 4. Entscheiden und Antwortsatz schreiben.`)}`,
+ tasks:[
+  {type:"mc", q:"Eine Partei will zeigen, dass ihr Anteil über 30 % gestiegen ist. H₁?", opts:["π > 0,3","π ≤ 0,3","π ≠ 0,3"], ok:0, ex:"Das Nachzuweisende steht in H₁."},
+  {type:"text", q:"Ein Gastwirt soll die Gläser ausreichend füllen (Sollmenge 0,2 l). Formuliere H₀ und H₁ aus Sicht der Kontrolle.", sol:"H₀: μ ≥ 0,2 l (er füllt korrekt), H₁: μ < 0,2 l (er schenkt zu wenig aus)."}]},
+{sec:"Testen", topic:"Tests für den Mittelwert", subs:["Gauß-Test","t-Test"], html:`
+${TB(["Fall","Prüfgröße","kritischer Wert"],[["σ bekannt","Z = (x̄ − μ₀)/(σ/√n)","z(1 − α) bzw. z(1 − α/2)"],["σ unbekannt, n klein","T = (x̄ − μ₀)/(s/√n)","t(1 − α; n − 1)"],["σ unbekannt, n > 30","Z mit s","z-Quantil"]])}
+${BSP(`Werkstücke, Sollwert 19 cm: n = 16, x̄ = 19,2, s = 0,2. T = 0,2/0,05 = 4,0 > t(0,975; 15) = 2,131 → H₀ ablehnen.`)}`,
+ tasks:[
+  {type:"text", q:"Weihnachtsmänner, angeblich mindestens 100 g: 100,2; 99,5; 98,2; 100,1; 98,5. Test mit α = 5 %.", sol:"H₀: μ ≥ 100. x̄ = 99,3, s = 0,914, T = −0,7/(0,914/√5) = −1,71. −t(0,95; 4) = −2,132 < −1,71 → H₀ nicht ablehnen; die Behauptung ist nicht widerlegt."},
+  {type:"mc", q:"Welches Quantil braucht ein zweiseitiger t-Test mit n = 16, α = 0,05?", opts:["t(0,975; 15)","t(0,95; 16)","z(0,975)"], ok:0, ex:"α/2 je Seite, ν = n − 1."}]},
+{sec:"Testen", topic:"Tests für Anteil und Varianz", subs:["Anteilstest","Varianztest"], html:`
+<p><b>Anteil:</b> Z = (p − π₀)/√(π₀(1 − π₀)/n). Im Standardfehler steht π₀ aus H₀, nicht p.</p>
+<p><b>Varianz:</b> χ² = (n − 1)s²/σ₀², verglichen mit dem χ²-Quantil (ν = n − 1).</p>
+${BSP(`Silvesterraketen: 19 Versager unter 144, p = 0,132. Z = (0,132 − 0,1)/0,025 = 1,28 < 1,645 → „höchstens 10 %“ ist nicht widerlegt.`)}`,
+ tasks:[
+  {type:"text", q:"Leuchtmittel: σ² = 100 h², nach Umstellung n = 30, s² = 170 h². Hat sich die Varianz erhöht (α = 0,01)?", sol:"H₀: σ² ≤ 100. χ² = 29 · 170/100 = 49,3 < χ²(0,99; 29) = 49,59 → H₀ nicht ablehnen; eine Erhöhung ist knapp nicht nachweisbar."},
+  {type:"mc", q:"Welcher Wert gehört in den Standardfehler des Anteilstests?", opts:["π₀ aus der Nullhypothese","p aus der Stichprobe","0,5"], ok:0, ex:"Man rechnet unter der Annahme, dass H₀ gilt."}]},
+{sec:"Testen", topic:"Fehler 1. und 2. Art", subs:["α und β","β berechnen","Stichprobenumfang"], html:`
+${TB(["Entscheidung","H₀ richtig","H₀ falsch"],[["H₀ beibehalten","richtig","Fehler 2. Art (β)"],["H₀ ablehnen","Fehler 1. Art (α)","richtig"]])}
+<p>β berechnet man mit dem <b>wahren</b> Wert: Wie wahrscheinlich landet die Prüfgröße trotzdem im Annahmebereich?</p>
+${BSP(`Federn: H₀: μ ≥ 2.000, σ_x̄ = 15, c = 1.975,33. Wahre Kraft 1.960: β = P(X̄ ≥ 1.975,33 | μ = 1.960) = 1 − Φ(1,02) = 0,153.`)}
+${MERKE(`Kleineres α → größeres β. Beide sinken nur mit größerem n: n ≥ ((z(1 − α) + z(1 − β)) · σ/(μ₁ − μ₀))².`)}`,
+ tasks:[
+  {type:"text", q:"Mehltüten: H₀: μ ≥ 1.000, σ = 60, n = 36, α = 0,1. Bestimme c und β für μ = 980.", sol:"σ_x̄ = 10, c = 1.000 − 1,2816 · 10 = 987,18. β = P(X̄ ≥ 987,18 | 980) = 1 − Φ(0,718) = 0,236."},
+  {type:"mc", q:"Welches Risiko trägt der Abnehmer einer Lieferung?", opts:["β (Konsumentenrisiko)","α (Produzentenrisiko)","Keines"], ok:0, ex:"Eine schlechte Lieferung wird fälschlich angenommen."}]},
+{sec:"χ²-Tests", topic:"χ²-Anpassungstest", subs:["Beobachtet gegen erwartet","Freiheitsgrade"], html:`
+<p>Passen beobachtete Häufigkeiten hᵢ zu einer angenommenen Verteilung mit erwarteten Häufigkeiten eᵢ?</p>
+<p style="text-align:center"><b>χ² = Σ (hᵢ − eᵢ)²/eᵢ,   ν = r − m − 1</b></p>
+<p>r = Klassen, m = aus der Stichprobe geschätzte Parameter. Jede erwartete Häufigkeit muss mindestens 5 sein, sonst Klassen zusammenfassen.</p>
+${BSP(`Lose (10/20/70 %): beobachtet 4, 31, 65 von 100. χ² = 3,6 + 6,05 + 0,36 = 10,0 > χ²(0,95; 2) = 5,99 → Behauptung widerlegt.`)}`,
+ tasks:[
+  {type:"text", q:"Noten 1–5 beobachtet 10, 26, 18, 20, 6; erwartet nach B(4; 0,5): 5, 20, 30, 20, 5. Test mit α = 0,05.", sol:"χ² = 5 + 1,8 + 4,8 + 0 + 0,2 = 11,8. ν = 5 − 0 − 1 = 4, c = 9,488 → H₀ ablehnen; die Noten sind nicht so verteilt."},
+  {type:"mc", q:"Poisson-Anpassung, λ aus den Daten geschätzt, nach Zusammenfassen 4 Klassen. ν?", opts:["2","3","4"], ok:0, ex:"4 − 1 − 1 = 2."}]},
+{sec:"χ²-Tests", topic:"Unabhängigkeit und Homogenität", subs:["Erwartete Häufigkeiten","Entscheidung"], html:`
+<p>Bei einer Kreuztabelle erwartet man unter Unabhängigkeit <b>eᵢⱼ = hᵢ• · h•ⱼ / n</b>. Die Prüfgröße ist wieder Σ (h − e)²/e mit <b>ν = (r − 1)(s − 1)</b>.</p>
+<p>Der <b>Homogenitätstest</b> (mehrere Stichproben, ein Merkmal) wird genauso gerechnet.</p>
+${BSP(`Maschinen und Qualitätsstufen: χ² = 6,0 > 5,991 (ν = 2) → nicht homogen. p-Wert = 0,0498.`)}
+${FIX(`Die Folie definiert den p-Wert als P(X = x | H₀). Gemeint ist die Wahrscheinlichkeit, unter H₀ ein mindestens so extremes Ergebnis zu erhalten, hier P(χ² ≥ 6,0).`)}`,
+ tasks:[
+  {type:"text", q:"WIng: 33 Bus, 13 Auto, 14 Rad. Informatik: 27, 17, 16. Zusammenhang bei α = 0,05?", sol:"Erwartet je Zeile 30, 15, 15. χ² = 2 · (9/30 + 4/15 + 1/15) = 1,27 < 5,991 → kein Zusammenhang nachweisbar."},
+  {type:"mc", q:"Eine erwartete Häufigkeit ist 0,33. Was tun?", opts:["Mit einer Nachbarklasse zusammenfassen","Weglassen und weiterrechnen","Auf 5 aufrunden"], ok:0, ex:"Danach die Freiheitsgrade neu zählen."}]},
+{sec:"Klausurtraining", topic:"Antwortsätze und typische Fehler", subs:["So gibt es volle Punkte","Checkliste"], html:`
+<p>In der Klausur zählt jede Teilaufgabe nur mit einem <b>Antwortsatz</b>, der die Frage in ihren eigenen Worten beantwortet, und mit einem nachvollziehbaren Rechenweg.</p>
+${TB(["schwach","stark"],[["„H₀ wird nicht abgelehnt.“","„Die Behauptung des Herstellers lässt sich bei α = 5 % nicht widerlegen.“"],["„c = 197,53“","„Liegt der Stichprobenmittelwert unter 197,53 N, wird die Lieferung abgelehnt.“"]])}
+${MERKE(`Typische Fehler: σ und σ² verwechseln, ein- und zweiseitig verwechseln, Approximationsbedingung nicht geprüft, t statt z (oder umgekehrt), Endlichkeitskorrektur vergessen, erwartete Häufigkeiten unter 5 nicht zusammengefasst.`)}`,
+ tasks:[
+  {type:"text", q:"Schreibe einen Antwortsatz: Aktienfonds, 99 %-KI [9.121,90; 10.615,50].", sol:"Der mittlere Erfolg des Aktienfonds liegt mit 99 % Sicherheit zwischen 9.121,90 und 10.615,50."},
+  {type:"text", q:"Schreib dir deine drei häufigsten Fehler aus diesem Heft auf die Notizseite und eine Regel, wie du sie vermeidest.", sol:"Zum Beispiel: Varianz statt Standardabweichung eingesetzt → in N(μ; σ²) immer zuerst die Wurzel ziehen. Einseitig/zweiseitig verwechselt → Signalwörter „mindestens“, „höchstens“ unterstreichen."}]}
+];
+
 var HEFTE=[
   {id:"db", name:"Datenbanken", pages:HEFT_DB},
-  {id:"next", name:"Nächstes Fach", pages:[{sec:"Vorbereitung", topic:"Inhalt folgt", subs:["Notizen schon möglich"], html:`<p>Für dieses Fach gibt es noch keine Unterlagen. Du kannst die Notizseite aber schon benutzen, zum Beispiel für erste Mitschriften.</p>`, tasks:[]}]}
+  {id:"stat", name:"Induktive Statistik", pages:HEFT_STAT},
 ];
 
 /* =====================================================================
@@ -4309,7 +4919,8 @@ function heftSections(hid){ const out=[]; heftOf(hid).pages.forEach((p,i)=>{ let
 ACH.push(
   {id:"heft-seite", name:"Erste Heftseite", desc:"Alle Aufgaben einer Seite im Lernpfad erledigt.", goal:()=>[heftOf("db").pages.some((_,i)=>pageDone("db",i+1))?1:0,1], reward:{title:"Heftführer"}},
   {id:"heft-abschnitt", name:"Abschnitt geschafft", desc:"Einen ganzen Lernabschnitt im Heft abgeschlossen.", goal:()=>[heftSections("db").some(s=>s.pages.every(n=>pageDone("db",n)))?1:0,1], reward:{title:"Durchstarter"}},
-  {id:"heft-komplett", name:"Heft durchgearbeitet", desc:"Alle Aufgaben im Heft Datenbanken erledigt.", goal:()=>[heftDoneN("db"),heftItems("db").length], reward:{title:"Lernpfad-Profi"}}
+  {id:"heft-komplett", name:"Heft durchgearbeitet", desc:"Alle Aufgaben im Heft Datenbanken erledigt.", goal:()=>[heftDoneN("db"),heftItems("db").length], reward:{title:"Lernpfad-Profi"}},
+  {id:"heft-stat", name:"Statistik-Heft durchgearbeitet", desc:"Alle Aufgaben im Heft Induktive Statistik erledigt.", goal:()=>[heftDoneN("stat"),heftItems("stat").length], reward:{title:"Konfidenzprofi"}}
 );
 
 /* ---------- Notizen: Speicher ---------- */
@@ -4811,14 +5422,14 @@ function heftIndex(H){
   const pages=H.pages.map((p,i)=>{ d.innerHTML=p.html; const body=d.textContent.replace(/\s+/g," ").trim();
     const tasks=p.tasks.map(t=>[t.q,...(t.opts||[])].join(" ")).join(" · ");
     const all=[p.topic,p.subs.join(", "),body,tasks].join(" · "), low=all.toLowerCase();
-    const terms=H.id==="db"?TERMS.map((t,ti)=>[t,ti]).filter(([t])=>termNames(t).some(nm=>nm.length>2&&low.includes(nm.toLowerCase()))).map(([,ti])=>ti):[];
+    const terms=SUBJ_IDS.includes(H.id)?TERMS.map((t,ti)=>[t,ti]).filter(([t])=>subjOf(t)===H.id&&termNames(t).some(nm=>nm.length>2&&low.includes(nm.toLowerCase()))).map(([,ti])=>ti):[];
     return {n:i+1,p,all,low,terms}; });
   heftIdx={id:H.id,pages}; return pages;
 }
 function heftSearchHTML(H,q){
   const ql=q.trim().toLowerCase(); if(ql.length<2) return `<p class="note hs-empty">Mindestens zwei Zeichen eingeben, zum Beispiel „join“ oder „Schlüssel“.</p>`;
   const idx=heftIndex(H);
-  const termHits=H.id==="db"?TERMS.map((t,i)=>[t,i]).filter(([t])=>t.t.toLowerCase().includes(ql)).slice(0,5):[];
+  const termHits=SUBJ_IDS.includes(H.id)?TERMS.map((t,i)=>[t,i]).filter(([t])=>subjOf(t)===H.id&&t.t.toLowerCase().includes(ql)).slice(0,5):[];
   const pages=idx.filter(x=>x.low.includes(ql)).map(x=>({...x,score:(x.p.topic.toLowerCase().includes(ql)?20:0)+(x.p.subs.join(" ").toLowerCase().includes(ql)?8:0)+x.low.split(ql).length-1}))
     .sort((a,b)=>b.score-a.score||a.n-b.n).slice(0,14);
   const snip=x=>{ const i=x.low.indexOf(ql), a=Math.max(0,i-45); return (a>0?"…":"")+esc(x.all.slice(a,i))+"<mark>"+esc(x.all.slice(i,i+ql.length))+"</mark>"+esc(x.all.slice(i+ql.length,i+ql.length+70))+"…"; };
@@ -4910,6 +5521,7 @@ function refreshAll(){ checkAchievements(); renderNav(); renderTracker(); }
 let lastPage=null;
 function route(){
   const r=parseHash();
+  if(r.m && (r.m.subj||"db")!==activeTreeId()){ S.settings.activeTree=r.m.subj||"db"; persist(); TREE=null; vb=null; vbFitted=false; }
   if(lastPage==="tests" && r.page!=="tests") markLeft();
   lastPage=r.m?"modul":r.page;
   closeTerm(); closePops();
