@@ -688,8 +688,6 @@ body.focus .side{display:none}
 @keyframes shoot{0%{transform:translateX(0);opacity:0}12%{opacity:1}100%{transform:translateX(var(--sd));opacity:0}}
 .cl{animation-name:drift;animation-timing-function:linear;animation-fill-mode:forwards;animation-iteration-count:1}
 @keyframes drift{from{transform:translateX(0)}to{transform:translateX(var(--cx))}}
-.sway{animation:sway 9s ease-in-out infinite}
-.sway-b{animation-duration:7.5s;animation-delay:-3s}
 @keyframes sway{0%,100%{transform:skewX(-.25deg)}30%{transform:skewX(-.85deg)}45%{transform:skewX(-.5deg)}62%{transform:skewX(-1deg)}80%{transform:skewX(-.4deg)}}
 :root[data-motion="reduce"] .person *,:root[data-motion="reduce"] .sway,:root[data-motion="reduce"] .cl,:root[data-motion="reduce"] .cst-s .halo{animation:none!important}
 @media (prefers-reduced-motion:reduce){.person *,.sway,.cl,.cst-s .halo{animation:none!important}}
@@ -1151,6 +1149,42 @@ mark.ph{background:color-mix(in srgb,#f2c230 35%,transparent);color:inherit;padd
 .br-outline{fill:var(--wood-gray);stroke:var(--grown);stroke-width:7}
 .lit{fill:var(--wood-gray-hi);pointer-events:none}
 .lit-grown{fill:var(--wood-hi)}
+/* v0.48: Szene füllt die Fläche (Himmel oben, Boden unten), Dunst, Vögel, Glühwürmchen, Licht nach Tageszeit, Tätigkeiten */
+#treeSvg{background:linear-gradient(to bottom,color-mix(in srgb,#86b8de,#0b1322 calc(var(--scene-dim)*100%)) 50%,color-mix(in srgb,var(--s-front),#0b1322 calc(var(--scene-dim)*100%)) 50%)}
+.treebox{--haze:#e6eef3}
+.treebox[data-season="fruehling"]{--haze:#e9f2ea}
+.treebox[data-season="herbst"]{--haze:#efe5d3}
+.treebox[data-season="winter"]{--haze:#f1f4f7}
+.haze,.warm,.bird-layer,.ffly-layer{pointer-events:none}
+.warm{opacity:calc(var(--warm,0)*var(--day)*.16);transition:opacity 3s ease}
+.bird-layer{opacity:var(--day);transition:opacity 1.2s ease}
+.bw{fill:none;stroke:#2c3340;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:flap .5s ease-in-out infinite}
+@keyframes flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.55)}}
+.bfl{animation:birdFly var(--bd) linear forwards}
+@keyframes birdFly{to{transform:translate(var(--bx),var(--by))}}
+.ffly-layer{opacity:var(--night);transition:opacity 1.6s ease}
+.ffw{animation:ffWander var(--fd) ease-in-out var(--fo) infinite alternate}
+@keyframes ffWander{0%{transform:translate(0,0)}33%{transform:translate(var(--fx),calc(var(--fy)*-.6))}66%{transform:translate(calc(var(--fx)*-.5),var(--fy))}100%{transform:translate(calc(var(--fx)*.4),calc(var(--fy)*.3))}}
+.ffg{animation:ffGlow var(--fg) ease-in-out var(--fo) infinite}
+@keyframes ffGlow{0%,100%{opacity:.15}40%{opacity:1}60%{opacity:.85}}
+.ffly{fill:#fff6a8}.ffh{fill:#ffe66a;opacity:.28}
+:root:not([data-mode="dark"]) :is(.ffw,.ffg){animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.bw,.bfl,.ffw,.ffg{animation:none}}
+/* Tätigkeiten der Figur (gewichtet zufällig gewählt) */
+.act-winken .pose-day .p-shield{animation:pWave 1.1s ease-in-out infinite}
+@keyframes pWave{0%,100%{transform:rotate(16deg)}50%{transform:rotate(44deg)}}
+.act-umsehen .pose-day .p-look{animation:pLook2 4.5s ease-in-out infinite}
+@keyframes pLook2{0%,100%{transform:rotate(0deg)}25%,40%{transform:rotate(-12deg)}65%,80%{transform:rotate(10deg)}}
+.act-wippen .pose-day .p-tap{animation:pTap2 1.4s ease-in-out infinite}
+@keyframes pTap2{0%,50%,100%{transform:rotate(0deg)}25%{transform:rotate(-14deg)}}
+.act-wippen .pose-day .p-up-d{animation:pBob 1.4s ease-in-out infinite}
+@keyframes pBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.act-doesen .pose-night .p-nod{animation:pDoze 6s ease-in-out infinite}
+@keyframes pDoze{0%,100%{transform:rotate(0deg)}55%,78%{transform:rotate(15deg)}82%{transform:rotate(-2deg)}}
+.act-doesen .pose-night :is(.p-rub,.p-rub2),.act-feuer .pose-night :is(.p-rub,.p-rub2){animation:none}
+.act-feuer .pose-night .p-nod{animation:pStare 8s ease-in-out infinite}
+@keyframes pStare{0%,100%{transform:rotate(5deg)}50%{transform:rotate(8deg)}}
+.act-feuer .pose-night .p-up-n{animation-duration:10s}
 /* v0.45: Avatar-Baukasten (eigenes Fenster, auf dem Handy Vollbild) */
 .av-ov{z-index:80}
 .av-edit{width:min(900px,100%);height:min(640px,calc(100dvh - 32px));background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.28);display:grid;grid-template-columns:232px minmax(0,1fr);overflow:hidden;color:var(--fg)}
@@ -1314,7 +1348,8 @@ const VERSIONS = [
   {nr:44, date:"2026-12-03", text:"Fehlersuche: Seitenleiste, Fenster und Begriffs-Panel lassen die Seite dahinter nicht mehr mitscrollen, Antwortfelder wachsen mit dem Text statt selbst zu scrollen, Tabellen im Heft passen aufs Handy, kein Zoomen mehr beim Tippen auf dem iPhone. Bedienung: größere Tippflächen auf dem Handy, besser lesbarer Ranglisten-Umschalter im Dunkelmodus, Sprunglink „Zum Inhalt“ für die Tastatur."},
   {nr:45, date:"2026-12-04", text:"Neuer Avatar: Gesicht, Haare und Kleidung haben jetzt Licht und Schatten und wirken dadurch plastisch. Dein Avatar blinzelt, atmet leicht, schaut zum Mauszeiger und lächelt bei Erfolgen (aus bei „Animationen reduzieren“). Neu zum Anpassen: Gesichtsform, Nase, Ohren, Lippen, Hautunterton, acht weitere Frisuren (z. B. Afro, Braids, Undercut, Man-Bun), Pulli, Rollkragen, Jacke, Beanie, Fischerhut, Haarreif, Schal, Kopfhörer und mehr; jede Farbe auch frei wählbar. Der Baukasten ist neu: große Vorschau, Bereiche als Reiter, jede Auswahl als kleines Bild, Zufall und Rückgängig, auf dem Handy als Vollbild. Gespeicherte Avatare bleiben erhalten."},
   {nr:46, date:"2026-12-04", text:"Neuer Begriffs-Baum: geschwungene Äste mit Licht- und Schattenseite, eine weiche Krone in drei Tönen und Begriffe als Knospen an den Zweigspitzen. Grundlagen sitzen nah am Stamm, schwierige Begriffe außen. Verstandene Knospen leuchten golden, so siehst du deinen Fortschritt auch von weitem. Jede Kategorie hat ein Holzschild am Ast. Von weitem siehst du Äste, Schilder und Knospen, beim Heranzoomen erscheinen die Begriffs-Namen ohne Überlappung. Suchtreffer bleiben in jeder Zoomstufe lesbar. Die Figur am Lagerfeuer trägt jetzt auch die neuen Oberteile, Schal und Kopfhörer."},
-  {nr:47, date:"2026-12-04", text:"Der Begriffs-Baum hat wieder seine bewährte Laubkrone und die Begriffs-Schilder wie zuvor, immer sichtbar. Stamm und Äste behalten die neue Form: geschwungen, mit Licht- und Schattenseite und kleinen Nebenzweigen."}
+  {nr:47, date:"2026-12-04", text:"Der Begriffs-Baum hat wieder seine bewährte Laubkrone und die Begriffs-Schilder wie zuvor, immer sichtbar. Stamm und Äste behalten die neue Form: geschwungen, mit Licht- und Schattenseite und kleinen Nebenzweigen."},
+  {nr:48, date:"2026-12-04", text:"Lebendigere Landschaft: Die Szene füllt jetzt die ganze Fläche, auch auf dem Handy. Ferne Berge und Hügel liegen im Dunst und wirken dadurch tiefer. Der Wind weht in unregelmäßigen Böen, der Nachbarbaum folgt etwas später. Tagsüber ziehen ab und zu Vogelschwärme vorbei, nachts schweben Glühwürmchen um den Baum. Morgens und abends ist das Licht wärmer. Die Figur wechselt zufällig ihre Tätigkeit: Sie schaut in die Ferne, winkt, sieht sich um oder wippt; nachts wärmt sie sich am Feuer, döst ein oder schaut in die Flammen. Bei „Animationen reduzieren“ bleibt alles still."}
 ];
 
 /* =====================================================================
@@ -3865,16 +3900,22 @@ function sceneSVG(I){
       <circle cx="${mx}" cy="${my}" r="${(mr*2.6).toFixed(0)}" fill="url(#gMoonGlow)"/>
       <circle cx="${mx}" cy="${my}" r="${mr.toFixed(0)}" style="fill:var(--moon)" mask="url(#mMoon)"/></g></g>`;
   const defs=`<linearGradient id="gSkyN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86b8de"/><stop offset=".38" stop-color="#c4ddee"/><stop offset=".58" stop-color="#efe4cc"/></linearGradient>
+    <linearGradient id="gHaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--haze);stop-opacity:0"/><stop offset="1" style="stop-color:var(--haze);stop-opacity:1"/></linearGradient>
     <radialGradient id="gSunGlow"><stop offset="0" style="stop-color:var(--sun-glow);stop-opacity:.9"/><stop offset=".35" style="stop-color:var(--sun-glow);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--sun-glow);stop-opacity:0"/></radialGradient>
     <radialGradient id="gMoonGlow"><stop offset="0" style="stop-color:var(--moon);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--moon);stop-opacity:0"/></radialGradient>
     ${clipSky}
     <mask id="mMoon" maskUnits="userSpaceOnUse"><rect x="${(mx-mr*2).toFixed(0)}" y="${(my-mr*2).toFixed(0)}" width="${(mr*4).toFixed(0)}" height="${(mr*4).toFixed(0)}" fill="#fff"/><circle cx="${(mx+mr*0.42).toFixed(0)}" cy="${(my-mr*0.18).toFixed(0)}" r="${(mr*0.86).toFixed(0)}" fill="#000"/></mask>`;
   const dim=`<rect x="${I.x.toFixed(0)}" y="${I.y.toFixed(0)}" width="${I.w.toFixed(0)}" height="${I.h.toFixed(0)}" class="dim" style="fill:#0b1322"/>`;
-  const back = sky+mountains+farHills+farTrees+midLeft+midRight+`<g class="go-tree" data-go="${other}"><title>Zum anderen Baum gehen</title>${knoll2}</g>`+knoll+front+sidePath+mainPath+smallTreeSVG(I,other)+`<g class="flowers">${flowers}</g>`;
+  const haze=(v0,v1,o)=>`<rect class="haze" x="${I.x.toFixed(0)}" y="${Y(v0).toFixed(0)}" width="${I.w.toFixed(0)}" height="${(Y(v1)-Y(v0)).toFixed(0)}" fill="url(#gHaze)" opacity="${o}"/>`;
+  const warm=`<rect class="warm" x="${I.x.toFixed(0)}" y="${I.y.toFixed(0)}" width="${I.w.toFixed(0)}" height="${I.h.toFixed(0)}" style="fill:#ff9c52"/>`;
+  const FR=rng(4242); let ffly="";
+  for(let k=0;k<10;k++){ const x=TW/2+(FR()-.5)*2600, y=GROUND-120-FR()*1500;
+    ffly+=`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)})"><g class="ffw" style="--fx:${((FR()-.5)*260).toFixed(0)}px;--fy:${((FR()-.5)*200).toFixed(0)}px;--fd:${(7+FR()*9).toFixed(1)}s;--fg:${(2.3+FR()*3.1).toFixed(1)}s;--fo:-${(FR()*9).toFixed(1)}s"><g class="ffg"><circle class="ffh" r="48"/><circle class="ffly" r="14"/></g></g></g>`; }
+  const back = sky+mountains+haze(.4,.66,.55)+farHills+farTrees+haze(.56,.71,.3)+midLeft+midRight+`<g class="go-tree" data-go="${other}"><title>Zum anderen Baum gehen</title>${knoll2}</g>`+knoll+front+sidePath+mainPath+smallTreeSVG(I,other)+`<g class="flowers">${flowers}</g>`+warm;
   const dusk=`<g clip-path="url(#cSky)"><rect class="dusk" x="${I.x.toFixed(0)}" y="${I.y.toFixed(0)}" width="${I.w.toFixed(0)}" height="${I.h.toFixed(0)}" fill="url(#gDusk)"/></g>`;
   return {defs:defs+`<linearGradient id="gShoot"><stop offset="0" stop-color="#fffdf2" stop-opacity="0"/><stop offset="1" stop-color="#fffdf2" stop-opacity=".95"/></linearGradient>
     <linearGradient id="gDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9466" stop-opacity="0"/><stop offset=".3" stop-color="#ff9a6a" stop-opacity=".35"/><stop offset=".48" stop-color="#ffb070" stop-opacity=".95"/><stop offset=".62" stop-color="#ff8a5c" stop-opacity=".5"/></linearGradient>`,
-    back: back+dim+dusk+smallTreeGlowSVG(I,other)+day+night+`<g class="shoot-layer" clip-path="url(#cSky)"></g>`, snow:`<clipPath id="cImg"><rect x="${I.x.toFixed(0)}" y="${I.y.toFixed(0)}" width="${I.w.toFixed(0)}" height="${I.h.toFixed(0)}"/></clipPath><g clip-path="url(#cImg)"><g class="snowfall" style="fill:#fff">${flakes}</g></g>`};
+    back: back+dim+dusk+smallTreeGlowSVG(I,other)+day+night+`<g class="shoot-layer" clip-path="url(#cSky)"></g><g class="bird-layer"></g>`, snow:`<clipPath id="cImg"><rect x="${I.x.toFixed(0)}" y="${I.y.toFixed(0)}" width="${I.w.toFixed(0)}" height="${I.h.toFixed(0)}"/></clipPath><g clip-path="url(#cImg)"><g class="snowfall" style="fill:#fff">${flakes}</g></g><g class="ffly-layer">${ffly}</g>`};
 }
 /* Grashalme als gefüllte, gebogene Spitzen */
 function blade(x,y,h,lean,w){ return `M${(x-w/2).toFixed(0)},${y.toFixed(0)} Q${(x+lean*0.25).toFixed(0)},${(y-h*0.55).toFixed(0)} ${(x+lean).toFixed(0)},${(y-h).toFixed(0)} Q${(x+lean*0.25+w*0.35).toFixed(0)},${(y-h*0.5).toFixed(0)} ${(x+w/2).toFixed(0)},${y.toFixed(0)}Z`; }
@@ -4164,6 +4205,60 @@ function shootStar(){
   layer.appendChild(g); setTimeout(()=>g.remove(),1500);
 }
 (function shootLoop(){ setTimeout(()=>{ shootStar(); shootLoop(); }, 5000+Math.random()*11000); })();
+/* ---------- Szene-Takt (v0.48): Wind in Böen, Vögel, Tätigkeiten der Figur, Licht nach Tageszeit ----------
+   Ein requestAnimationFrame-Takt mit höchstens 30 Bildern/s; läuft nur, solange der Baum zu sehen ist,
+   die Seite sichtbar ist und Animationen erlaubt sind. */
+const hash1=n=>{ const x=Math.sin(n*127.1+311.7)*43758.5453; return x-Math.floor(x); };
+function vnoise(t){ const i=Math.floor(t), f=t-i, u=f*f*(3-2*f); return hash1(i)*(1-u)+hash1(i+1)*u; }
+/* Wind: ruhiges Grundwehen aus mehreren Rausch-Oktaven plus seltene Böen – wiederholt sich nicht */
+function windAt(t){
+  const base=vnoise(t*.13)*.6+vnoise(t*.41+17)*.3+vnoise(t*1.1+5)*.1;
+  const gust=Math.max(0,vnoise(t*.07+40)-.55)/.45;
+  return (base-.5)*1.2-gust*gust*(.6+.4*vnoise(t*.9+3));
+}
+/* Wärme des Lichts nach Uhrzeit: morgens und abends warm, mittags neutral */
+function moodAt(h){ const b=(c,w)=>Math.max(0,1-((h-c)/w)**2); return Math.max(b(7,2.2),b(19,2.4)); }
+function setMood(){ const d=new Date(); document.documentElement.style.setProperty("--warm",moodAt(d.getHours()+d.getMinutes()/60).toFixed(3)); }
+setMood(); setInterval(setMood,60000);
+/* Tätigkeiten der Figur, gewichtet zufällig */
+const ACTS={day:[["schauen",4],["winken",1],["umsehen",2],["wippen",2]], night:[["waermen",4],["doesen",2],["feuer",3]]};
+function pickAct(list,r){ const tot=list.reduce((a,x)=>a+x[1],0); let v=r*tot; for(const [id,w] of list){ v-=w; if(v<0) return id; } return list[list.length-1][0]; }
+const SCENE={raf:0,last:0,t0:performance.now(),actT:0,birdT:performance.now()+8000};
+function nextAct(){
+  SCENE.actT=performance.now()+8000+Math.random()*12000;
+  const p=document.querySelector("#treeSvg .camp.sel .person"); if(!p) return;
+  const a=pickAct(document.documentElement.dataset.mode==="dark"?ACTS.night:ACTS.day,Math.random());
+  [...p.classList].filter(c=>c.startsWith("act-")).forEach(c=>p.classList.remove(c)); p.classList.add("act-"+a);
+}
+SCENE.nextAct=nextAct;
+/* Vogelschwarm (3–7 Vögel in V-Form) quer über den sichtbaren Himmel; Größe unabhängig vom Zoom */
+function spawnBirds(dur){
+  const svg=document.getElementById("treeSvg"), layer=svg&&svg.querySelector(".bird-layer"); if(!layer||!vb) return 0;
+  dur=dur||(14+Math.random()*10);
+  const upp=vb.w/Math.max(200,svg.clientWidth), n=3+Math.floor(Math.random()*5), dir=Math.random()<.5?1:-1;
+  const y=vb.y+vb.h*(.08+Math.random()*.22), x0=dir>0?vb.x-upp*90:vb.x+vb.w+upp*90, dx=dir*(vb.w+upp*180);
+  let s=""; for(let k=0;k<n;k++){ const j=Math.ceil(k/2), bx=-dir*j*upp*24, by=(k%2?1:-1)*j*upp*13+(Math.random()-.5)*upp*4;
+    s+=`<g transform="translate(${bx.toFixed(1)} ${by.toFixed(1)}) scale(${upp.toFixed(3)})"><path class="bw" style="animation-duration:${(.42+Math.random()*.2).toFixed(2)}s;animation-delay:-${Math.random().toFixed(2)}s" d="M-9,0 Q-4.5,-6 0,0 Q4.5,-6 9,0"/></g>`; }
+  const g=document.createElementNS("http://www.w3.org/2000/svg","g");
+  g.setAttribute("class","birds"); g.setAttribute("transform",`translate(${x0.toFixed(0)} ${y.toFixed(0)})`);
+  g.innerHTML=`<g class="bfl" style="--bx:${dx.toFixed(0)}px;--by:${(-dx*.05*dir).toFixed(0)}px;--bd:${dur.toFixed(1)}s">${s}</g>`;
+  layer.appendChild(g); setTimeout(()=>g.remove(),dur*1000+150); return dur;
+}
+function sceneOn(){ return !!document.getElementById("treeMain") && !document.hidden && !reduceMotion(); }
+function sceneTick(now){
+  SCENE.raf=0; if(!sceneOn()) return;
+  if(now-SCENE.last>=33){
+    SCENE.last=now; const t=(now-SCENE.t0)/1000, sk=w=>`skewX(${(-.55+w*.5).toFixed(3)})`;
+    const m=document.getElementById("treeMain"); m.parentElement.setAttribute("transform",sk(windAt(t)));
+    const lag=sk(windAt(t-.7)); document.querySelectorAll("#treeSvg .sway-b").forEach(g=>g.setAttribute("transform",lag));
+    if(now>SCENE.actT) nextAct();
+    if(now>SCENE.birdT){ SCENE.birdT=now+(25+Math.random()*45)*1000; if(document.documentElement.dataset.mode!=="dark" && !walking) spawnBirds(); }
+  }
+  SCENE.raf=requestAnimationFrame(sceneTick);
+}
+function sceneStart(){ if(!SCENE.raf && sceneOn()) SCENE.raf=requestAnimationFrame(sceneTick); }
+setInterval(sceneStart,1000);
+document.addEventListener("visibilitychange",sceneStart);
 /* Baumwechsel: Feuer geht aus, Zelt wird eingepackt, die Figur läuft den Weg entlang und die Kamera folgt ihr.
    Am Ziel wechselt der gewählte Baum, dort baut sich das Zelt auf und das Feuer brennt (nachts) wieder. */
 let walking=false;
