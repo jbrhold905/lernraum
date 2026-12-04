@@ -1145,46 +1145,12 @@ mark.ph{background:color-mix(in srgb,#f2c230 35%,transparent);color:inherit;padd
 @media (max-width:420px){ .pill-btn .tb-text b{font-size:12.5px} .crumb{display:none} }
 @media (prefers-reduced-motion:reduce){.flash-inner,.side,.ring .val,.switch input,.switch input::after{transition:none}}
 
-/* v0.46: Baum in Cel-Optik (Licht oben links), Knospen, Kategorie-Schilder und Zoomstufen */
+/* v0.46: Holz in Cel-Optik (Licht oben links) */
 .br-open,.tr-open{fill:var(--wood-gray)}
 .br-grown,.tr-grown{fill:var(--wood)}
 .br-outline{fill:var(--wood-gray);stroke:var(--grown);stroke-width:7}
 .lit{fill:var(--wood-gray-hi);pointer-events:none}
 .lit-grown{fill:var(--wood-hi)}
-.crown .cr-d{fill:var(--s-crown-line)}
-.crown .cr-m{fill:var(--s-crown)}
-.crown .cr-h{fill:var(--s-crown-hi)}
-.crown .cr-s{fill:var(--s-crown-line);opacity:.3}
-.bud{cursor:pointer;transform-box:fill-box;transform-origin:center;transform:scale(var(--bs,1))}
-.bud.slot{cursor:default}
-.bud-halo{fill:url(#gBud);opacity:0}
-.bud.grown .bud-halo,.bud.outline .bud-halo{opacity:1}
-.bud-b{fill:#a8957c;stroke:#5a4632;stroke-width:3}
-.bud.grown .bud-b{fill:#ffd24a;stroke:#9a6a10}
-.bud.outline .bud-b{fill:#fff8e0;stroke:#d9a520;stroke-dasharray:6 4}
-.bud.hit .bud-b{stroke:var(--hit);stroke-width:6}
-.bud.active .bud-b{stroke:var(--accent);stroke-width:5}
-.bud:not(.slot):hover .bud-b{fill:#fff6cf;stroke:#d39b1c}
-.bud-s{fill:#fff;opacity:.45;pointer-events:none}
-.cat-anchor{stroke:#6b4426;stroke-width:4;stroke-dasharray:2 8;stroke-linecap:round;pointer-events:none}
-.cat-sign{pointer-events:none;transform-box:fill-box;transform-origin:0 50%;transform:scale(var(--cs,1))}
-.cat-sign.cs-l{transform-origin:100% 50%}
-.cat-sign rect{fill:#c99a63;stroke:#6b4426;stroke-width:4}
-.cat-sign .cs-bar{fill:var(--cc);stroke:none}
-.cat-sign text{font:600 31px var(--font-head);fill:#2e1c0e}
-.cat-sign .cs-num rect{fill:var(--cc)}
-.cat-sign .cs-num text{fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.4);stroke-width:5px}
-.cs-num{display:none}
-.treebox[data-signs="num"] .cs-full{display:none}
-.treebox[data-signs="num"] .cs-num{display:inline}
-#treeMain .tl,#treeMain .petiole{transition:opacity .25s ease}
-.treebox[data-zoom="far"] #treeMain :is(.tl,.petiole):not(.hit){opacity:0;pointer-events:none}
-/* Suchtreffer bleiben von weitem lesbar: Schild und Puls wachsen wie die Kategorie-Schilder mit */
-.treebox[data-zoom="far"] #treeMain .tl.hit .tlin,.treebox[data-zoom="far"] #treeMain .hit-pulse{transform-box:fill-box;transform-origin:center;transform:scale(var(--cs,1))}
-.zhint{display:none}
-.treebox[data-zoom="far"] .zhint{display:inline}
-:root[data-motion="reduce"] #treeMain :is(.tl,.petiole){transition:none}
-@media (prefers-reduced-motion:reduce){#treeMain :is(.tl,.petiole){transition:none}}
 /* v0.45: Avatar-Baukasten (eigenes Fenster, auf dem Handy Vollbild) */
 .av-ov{z-index:80}
 .av-edit{width:min(900px,100%);height:min(640px,calc(100dvh - 32px));background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.28);display:grid;grid-template-columns:232px minmax(0,1fr);overflow:hidden;color:var(--fg)}
@@ -1347,7 +1313,8 @@ const VERSIONS = [
   {nr:43, date:"2026-12-03", text:"Ohne Seitennamen: Oben in der Seitenleiste steht jetzt direkt die Übersicht, der Browser-Tab zeigt die aktuelle Seite. Einladungen nennen beide Fächer."},
   {nr:44, date:"2026-12-03", text:"Fehlersuche: Seitenleiste, Fenster und Begriffs-Panel lassen die Seite dahinter nicht mehr mitscrollen, Antwortfelder wachsen mit dem Text statt selbst zu scrollen, Tabellen im Heft passen aufs Handy, kein Zoomen mehr beim Tippen auf dem iPhone. Bedienung: größere Tippflächen auf dem Handy, besser lesbarer Ranglisten-Umschalter im Dunkelmodus, Sprunglink „Zum Inhalt“ für die Tastatur."},
   {nr:45, date:"2026-12-04", text:"Neuer Avatar: Gesicht, Haare und Kleidung haben jetzt Licht und Schatten und wirken dadurch plastisch. Dein Avatar blinzelt, atmet leicht, schaut zum Mauszeiger und lächelt bei Erfolgen (aus bei „Animationen reduzieren“). Neu zum Anpassen: Gesichtsform, Nase, Ohren, Lippen, Hautunterton, acht weitere Frisuren (z. B. Afro, Braids, Undercut, Man-Bun), Pulli, Rollkragen, Jacke, Beanie, Fischerhut, Haarreif, Schal, Kopfhörer und mehr; jede Farbe auch frei wählbar. Der Baukasten ist neu: große Vorschau, Bereiche als Reiter, jede Auswahl als kleines Bild, Zufall und Rückgängig, auf dem Handy als Vollbild. Gespeicherte Avatare bleiben erhalten."},
-  {nr:46, date:"2026-12-04", text:"Neuer Begriffs-Baum: geschwungene Äste mit Licht- und Schattenseite, eine weiche Krone in drei Tönen und Begriffe als Knospen an den Zweigspitzen. Grundlagen sitzen nah am Stamm, schwierige Begriffe außen. Verstandene Knospen leuchten golden, so siehst du deinen Fortschritt auch von weitem. Jede Kategorie hat ein Holzschild am Ast. Von weitem siehst du Äste, Schilder und Knospen, beim Heranzoomen erscheinen die Begriffs-Namen ohne Überlappung. Suchtreffer bleiben in jeder Zoomstufe lesbar. Die Figur am Lagerfeuer trägt jetzt auch die neuen Oberteile, Schal und Kopfhörer."}
+  {nr:46, date:"2026-12-04", text:"Neuer Begriffs-Baum: geschwungene Äste mit Licht- und Schattenseite, eine weiche Krone in drei Tönen und Begriffe als Knospen an den Zweigspitzen. Grundlagen sitzen nah am Stamm, schwierige Begriffe außen. Verstandene Knospen leuchten golden, so siehst du deinen Fortschritt auch von weitem. Jede Kategorie hat ein Holzschild am Ast. Von weitem siehst du Äste, Schilder und Knospen, beim Heranzoomen erscheinen die Begriffs-Namen ohne Überlappung. Suchtreffer bleiben in jeder Zoomstufe lesbar. Die Figur am Lagerfeuer trägt jetzt auch die neuen Oberteile, Schal und Kopfhörer."},
+  {nr:47, date:"2026-12-04", text:"Der Begriffs-Baum hat wieder seine bewährte Laubkrone und die Begriffs-Schilder wie zuvor, immer sichtbar. Stamm und Äste behalten die neue Form: geschwungen, mit Licht- und Schattenseite und kleinen Nebenzweigen."}
 ];
 
 /* =====================================================================
@@ -3722,10 +3689,9 @@ function buildTree(spec){
       const q={x:end.x+Math.cos(a)*fl, y:end.y+Math.sin(a)*fl-fl*.15}, cp={x:end.x+Math.cos(a)*fl*.5, y:end.y+Math.sin(a)*fl*.5-fl*.1};
       forks+=taper(end,cp,q,W1*.9,3); });
     limbs.push({c,ci,h,segs,tail,lit,forks,start,c1,c2,end,f,ctrl:{x:(c1.x+c2.x)/2,y:(c1.y+c2.y)/2},first:ids[0]});
-    /* Kategorie-Schild am Astabgang, neben dem Stamm */
     let at=.02; while(at<.3 && Math.hypot(f(at).x-start.x,f(at).y-start.y)<160) at+=.01;
-    const anc=f(at), catText=`${ci+1}. ${c.name}`, cw=textW(catText,"600 31px "+headFont)+40, ch=50, tW=trunkW(h)/2;
-    boxes.push({kind:"cat", ci, c, side, w:cw, h:ch, x:side>0?start.x+tW+24:start.x-tW-24-cw, y:anc.y-ch-50, ax:anc.x, ay:anc.y});
+    const anc=f(at), catText=`${ci+1}. ${c.name}`, cw=textW(catText,"600 31px "+headFont)+16;
+    boxes.push({kind:"cat", ci, c, w:cw, h:40, x:anc.x-cw/2+d.x*20, y:anc.y-80, ax:anc.x, ay:anc.y});
     /* Zweige: gebogen und aufwärts, je Zweig ein Nebenzweig; schwierigere Begriffe sitzen weiter außen */
     nodes.forEach((nd,k)=>{
       const lv=spec.lv(nd.id), label=spec.label(nd.id);
@@ -3742,37 +3708,41 @@ function buildTree(spec){
       twigs.push({id:nd.id, d:taper(nd.p,cp,tip,tw0,4), tip, base:nd.p, spur:taper(sp,spC,spEnd,Math.max(4,tw0*.45),2)});
       const endA=Math.atan2(tip.y-cp.y,tip.x-cp.x);
       buds.push({id:nd.id, x:tip.x, y:tip.y, ang:endA, lv, ci});
-      const w=textW(label,"500 25px "+bodyFont)+64, hh=44, off=Math.abs(Math.cos(endA))*w/2+Math.abs(Math.sin(endA))*hh/2+28;
+      const w=textW(label,"500 25px "+bodyFont)+64, hh=44, off=Math.abs(Math.cos(endA))*w/2+Math.abs(Math.sin(endA))*hh/2+16;
       boxes.push({kind:spec.boxKind, id:nd.id, label, c, w, h:hh, x:tip.x+Math.cos(endA)*off-w/2, y:tip.y+Math.sin(endA)*off-hh/2, ax:tip.x, ay:tip.y});
     });
   });
   relax(boxes,{x:base.x-110,y:top.y-60,w:220,h:GROUND-top.y+60});
-  /* Wie stark sich die Schilder vergrößern dürfen, ohne einander zu berühren (für die Zoomstufe „weit“) */
-  const cats=boxes.filter(b=>b.kind==="cat");
-  const grown=(b,wh,sc)=>{ const [w,h]=wh(b), cx=b.x+b.w/2, cy=b.y+b.h/2, ox=b.side>0?cx-w/2:cx+w/2, x0=cx-w/2, x1=cx+w/2;
-    return {l:ox+(x0-ox)*sc, r:ox+(x1-ox)*sc, t:cy-h/2*sc-8, b:cy+h/2*sc+8}; };
-  const room=wh=>{ let sc=1; for(;sc<6;sc+=.05){ const R2=cats.map(b=>grown(b,wh,sc+.05));
-      if(R2.some((a,i)=>R2.some((q,j)=>j>i&&a.l<q.r&&q.l<a.r&&a.t<q.b&&q.t<a.b))) break; } return sc; };
-  const csMax=room(b=>[b.w,b.h]), csNum=room(()=>[60,56]);
-
-  /* Krone: runde Gesamtform um Äste und Knospen, aus großen weichen Massen; keine Blatt-Ausbuchtungen.
-     Umriss je 10°-Sektor aus dem weitesten Ast- bzw. Knospenpunkt, geglättet; unten endet sie am untersten Ast. */
-  const crown=[], pts=[];
-  limbs.forEach(l=>{ for(let t=.1;t<=1.001;t+=.1) pts.push(l.f(t)); pts.push(l.end); });
-  buds.forEach(b=>pts.push({x:b.x,y:b.y-40}));
-  const lowest=Math.max(...limbs.map(l=>l.start.y)), budLow=Math.max(...buds.map(b=>b.y));
-  const ccx=TW/2, ccy=(Math.min(...pts.map(p=>p.y))+budLow)/2, NB=36;
-  let env=new Array(NB).fill(0);
-  pts.forEach(p=>{ const a=Math.atan2(p.y-ccy,p.x-ccx), k=((Math.round(a/(2*Math.PI)*NB)%NB)+NB)%NB; env[k]=Math.max(env[k],Math.hypot(p.x-ccx,p.y-ccy)+170); });
-  for(let pass=0;pass<3;pass++) env=env.map((r,k)=>{ const a=env[(k+NB-1)%NB], b=env[(k+1)%NB]; return Math.max(r*.5+(a+b)*.25, r*.8); });
-  const capY=Math.max(lowest+80, budLow-40);
-  env=env.map((r,k)=>{ const a=k/NB*2*Math.PI, sy=Math.sin(a); return sy>.2?Math.min(r,(capY-ccy)/sy):r; });
-  const envAt=a=>{ const f=((a/(2*Math.PI)*NB)%NB+NB)%NB, k0=Math.floor(f), k1=(k0+1)%NB, u=f-k0; return env[k0]*(1-u)+env[k1]*u; };
-  for(let a=0;a<2*Math.PI;a+=Math.PI/22){ const rr=210+R()*90, re=envAt(a)-rr*.8; if(re<=0) continue; crown.push({x:ccx+Math.cos(a)*re, y:ccy+Math.sin(a)*re, r:rr}); }
-  for(let gx=ccx-3400; gx<=ccx+3400; gx+=240) for(let gy=ccy-3400; gy<=ccy+3400; gy+=240){
-    const dx=gx-ccx, dy=gy-ccy, d=Math.hypot(dx,dy); if(d<envAt(Math.atan2(dy,dx))-180) crown.push({x:gx+(R()-.5)*60, y:gy+(R()-.5)*60, r:240}); }
-  /* Glanz nur auf Massen, deren obere linke Seite frei liegt */
-  crown.forEach(c=>{ c.hi=c.r>=200 && !crown.some(o=>o!==c && (o.x-(c.x-.55*c.r))**2+(o.y-(c.y-.65*c.r))**2<o.r*o.r*.8); });
+  /* Krone: verschmolzene Laubfläche, deckt alle Äste, Zweige und Schilder ab */
+  const crown=[];
+  boxes.forEach(b=>crown.push({x:b.x+b.w/2, y:b.y+b.h/2, r:Math.max(b.w,b.h)/2+70}));
+  limbs.forEach(l=>{ for(let t=0.1;t<=1.001;t+=0.1){ const p=l.f(t); crown.push({x:p.x, y:p.y-30, r:190}); }
+                     crown.push({x:l.end.x, y:l.end.y, r:200}); });
+  twigs.forEach(t=>crown.push({x:t.tip.x, y:t.tip.y, r:170}));
+  for(let k=0;k<9;k++) crown.push({x:top.x+(R()-.5)*700, y:top.y-60+R()*300, r:230+R()*110});
+  const lowest=Math.max(...limbs.map(l=>l.start.y));
+  for(let y=top.y; y<lowest; y+=170){ for(const dx of [-260,0,260]) crown.push({x:TW/2+dx, y, r:280}); }
+  const inC=(x,y)=>crown.some(c=>(c.x-x)**2+(c.y-y)**2<c.r*c.r*0.85);
+  { const cx0=Math.min(...crown.map(c=>c.x-c.r)), cx1=Math.max(...crown.map(c=>c.x+c.r)), cy0=Math.min(...crown.map(c=>c.y-c.r)), cy1=Math.max(...crown.map(c=>c.y+c.r));
+    const add=[];
+    for(let gx=cx0; gx<cx1; gx+=90) for(let gy=cy0; gy<cy1; gy+=90){
+      if(inC(gx,gy)) continue;
+      const hit=(dx,dy)=>{ for(let k=1;k<=14;k++) if(inC(gx+dx*k*70,gy+dy*k*70)) return true; return false; };
+      if(hit(1,0)&&hit(-1,0)&&hit(0,1)&&hit(0,-1)) add.push({x:gx,y:gy,r:150});
+    }
+    crown.push(...add); }
+  /* blattartiger Rand: viele kleine Ausbuchtungen entlang der Außenkante */
+  const cxm=crown.reduce((a,c)=>a+c.x,0)/crown.length, cym=crown.reduce((a,c)=>a+c.y,0)/crown.length;
+  const lobes=[];
+  for(let a=0;a<360;a+=1.6){
+    const rad=a*Math.PI/180, dx=Math.cos(rad), dy=Math.sin(rad); let last=0;
+    for(let r=0;r<5200;r+=20){ if(inC(cxm+dx*r,cym+dy*r)) last=r; }
+    if(!last) continue;
+    const y=cym+dy*last; if(y>lowest+40 && Math.abs(cxm+dx*last-TW/2)<260) continue;
+    const rr=26+R()*42, out=rr*(0.15+R()*0.45);
+    lobes.push({x:cxm+dx*(last+out)+(R()-.5)*20, y:cym+dy*(last+out)+(R()-.5)*20, r:rr});
+  }
+  crown.push(...lobes);
 
   /* Stamm in Abschnitte zwischen den Astansätzen geteilt */
   const cuts=[0,...limbs.map(l=>l.h).sort((a,b)=>a-b),1];
@@ -3781,11 +3751,11 @@ function buildTree(spec){
   const roots=[-1,1,-0.5,0.6,0.15,-0.2].map((s,k)=>taper({x:TW/2+s*50,y:GROUND-70},{x:TW/2+s*(190+R()*40),y:GROUND-10},{x:TW/2+s*(330+R()*170),y:GROUND+30+R()*24},70-k*8,5));
 
   /* Hintergrundbild so groß, dass der ganze Baum samt Schildern hineinpasst; der Stammfuß steht auf dem Hügel */
-  const minY=Math.min(...crown.map(c=>c.y-c.r), ...boxes.map(b=>b.y-80));
+  const minY=Math.min(...crown.map(c=>c.y-c.r));
   const IH=(GROUND-minY)/(BG.baseY-BG.topY), IW=IH*BG.ratio;
   const img={x:base.x-BG.baseX*IW, y:GROUND-BG.baseY*IH, w:IW, h:IH};
   const crownLeft=Math.min(...crown.map(c=>c.x-c.r)), crownRight=Math.max(...crown.map(c=>c.x+c.r));
-  return {kind:"laub",spec:spec.id,limbs,twigs,buds,boxes,crown,trunkSecs,roots,img,trunk:{base,tc,top},crownTop:minY,crownLeft,crownRight,csMax,csNum};
+  return {kind:"laub",spec:spec.id,limbs,twigs,buds,boxes,crown,trunkSecs,roots,img,trunk:{base,tc,top},crownTop:minY,crownLeft,crownRight};
 }
 /* Schilder so lange auseinanderschieben, bis sich nichts mehr überlappt */
 function relax(boxes,T){
@@ -4271,48 +4241,31 @@ function treeBodySVG(T,interactive,withLabels=true){
     rootsCls=T.limbs.some(connected)?"tr-grown":"tr-open";
   }
   const wood=i=>"br-"+st(i), lit=(id,d)=>`<path class="lit lit-${st(id)}" d="${d}"/>`;
-  /* Krone in drei Tönen: Schatten, Grundton nach oben links versetzt, Glanz auf den freien Massen */
-  const C=(x,y,r)=>`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(0)}"/>`;
-  const crown=`<g class="crown"><g class="cr-d sfill">${T.crown.map(c=>C(c.x,c.y,c.r)).join("")}</g>`
-    +`<g class="cr-m sfill">${T.crown.map(c=>C(c.x-.07*c.r,c.y-.09*c.r,.92*c.r)).join("")}</g>`
-    +`<g class="cr-s">${T.limbs.map(l=>[.2,.32,.44,.56,.68,.8,.92].map(t=>{ const p=l.f(t); return C(p.x,p.y+60,150-t*60); }).join("")).join("")}</g>`
-    +`<g class="cr-h sfill">${T.crown.filter(c=>c.hi).map(c=>C(c.x-.32*c.r,c.y-.36*c.r,.5*c.r)).join("")}</g></g>`;
+  const circles=T.crown.map(c=>`<circle cx="${c.x.toFixed(0)}" cy="${c.y.toFixed(0)}" r="${c.r.toFixed(0)}"/>`).join("");
+  const crown=`<g class="crown"><g class="sfill" style="fill:var(--s-crown);stroke:var(--s-crown-line);stroke-width:14">${circles}</g><g class="sfill" style="fill:var(--s-crown)">${circles}</g></g>`;
   /* Holz mit Licht- und Schattenseite */
   const limbs=T.limbs.map(l=>`<path class="${wood(l.tail.id)}" d="${l.forks}"/><path class="${wood(l.tail.id)}" d="${l.tail.d}"/>`
     +l.segs.map(s=>`<path class="${wood(s.id)}" d="${s.d}"/>`).join("")+l.lit.map(s=>lit(s.id,s.d)).join("")).join("");
   const trunk=T.trunkSecs.map(s=>{ const c=trunkOn(s)?"grown":"open"; return `<path class="tr-${c}" d="${s.d}"/><path class="lit lit-${c}" d="${s.lit}"/>`; }).join("");
   const twigs=T.twigs.map(t=>`<path class="${wood(t.id)}" d="${t.d}"/><path class="${wood(t.id)}" d="${t.spur}"/>`).join("");
-  /* Knospen an den Zweigspitzen; verstandene leuchten, damit der Fortschritt auch von weitem sichtbar ist */
-  const buds=T.buds.map(b=>{ const s=isDb?st(b.id):"open", hit=interactive&&isDb&&isHit(TERMS[b.id]);
-    const x=b.x.toFixed(1), y=b.y.toFixed(1), a=(b.ang*180/Math.PI).toFixed(0);
-    return `<g class="bud ${s}${hit?" hit":""}${isDb?"":" slot"}${interactive&&activeTerm===b.id?" active":""}"${interactive&&isDb?` data-term="${b.id}"`:""}>`
-      +`<circle class="bud-halo" cx="${x}" cy="${y}" r="42"/><path class="bud-b" transform="translate(${x} ${y}) rotate(${a})" d="M-13,0C-13,-12 3,-14 21,0C3,14 -13,12 -13,0Z"/>`
-      +`<circle class="bud-s" cx="${(b.x-5).toFixed(1)}" cy="${(b.y-5).toFixed(1)}" r="4"/></g>`; }).join("");
-  /* Kategorie-Schild als Brett am Astabgang; von weitem nur die Nummer, wenn der Platz nicht reicht */
-  const signs=!(withLabels&&interactive)?"":T.boxes.filter(b=>b.kind==="cat").map(b=>{ const cx=b.x+b.w/2, cy=b.y+b.h/2;
-    return `<line class="cat-anchor" x1="${b.ax.toFixed(0)}" y1="${b.ay.toFixed(0)}" x2="${cx.toFixed(0)}" y2="${cy.toFixed(0)}"/>
-      <g class="cat-sign ${b.side>0?"cs-r":"cs-l"}" style="--cc:var(${b.c.color})"><g class="cs-full"><rect x="${b.x.toFixed(0)}" y="${b.y.toFixed(0)}" width="${b.w.toFixed(0)}" height="${b.h}" rx="10"/>
-        <rect class="cs-bar" x="${(b.x+8).toFixed(0)}" y="${(b.y+9).toFixed(0)}" width="8" height="${b.h-18}" rx="4"/>
-        <text x="${(b.x+26).toFixed(0)}" y="${(b.y+b.h/2+11).toFixed(0)}">${esc(b.ci+1+". "+b.c.name)}</text></g>
-        <g class="cs-num"><rect x="${(cx-30).toFixed(0)}" y="${(cy-28).toFixed(0)}" width="60" height="56" rx="12"/><text x="${cx.toFixed(0)}" y="${(cy+11).toFixed(0)}" text-anchor="middle">${b.ci+1}</text></g></g>`; }).join("");
   /* Leuchtender Ring und Strahl bis knapp unter den nächsten höher liegenden Hauptast */
   const beamH=b=>{ const cx=b.x+b.w/2; let best=-Infinity;
     T.limbs.forEach(l=>{ for(let t=0;t<=1.001;t+=0.02){ const q=l.f(t); if(Math.abs(q.x-cx)<70 && q.y<b.y-30 && q.y>best) best=q.y; } });
     return Math.max(140, Math.min(900, best===-Infinity?700:b.y-best-40)); };
   let beams="";
-  const labels=!(withLabels&&interactive)?"":T.boxes.map(b=>{
-    if(b.kind==="cat") return "";
+  const labels=!withLabels?"":T.boxes.map(b=>{
+    if(b.kind==="cat") return `<text class="catlbl" x="${(b.x+8).toFixed(1)}" y="${(b.y+30).toFixed(1)}" style="fill:var(${b.c.color})">${esc(b.ci+1+". "+b.c.name)}</text>`;
     const cx=Math.min(Math.max(b.ax,b.x),b.x+b.w), cy=Math.min(Math.max(b.ay,b.y),b.y+b.h);
     if(b.kind==="slot") return `<line class="petiole" x1="${b.ax.toFixed(1)}" y1="${b.ay.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${cy.toFixed(1)}"/>
         <g class="tl slot" transform="translate(${b.x.toFixed(1)},${b.y.toFixed(1)})"><g class="tlin"><rect width="${b.w.toFixed(1)}" height="${b.h}" rx="${b.h/2}"/><text x="32" y="${b.h/2+9}">${b.label}</text></g></g>`;
-    const t=TERMS[b.id], s=stateOf(b.id), hit=isHit(t);
+    const t=TERMS[b.id], s=stateOf(b.id), hit=interactive&&isHit(t);
     if(hit){ const hh=beamH(b), bx=b.x+b.w/2;
       beams+=`<g class="beam"><rect x="${(bx-16).toFixed(0)}" y="${(b.y-hh).toFixed(0)}" width="32" height="${hh.toFixed(0)}" rx="16" fill="url(#gBeam)" filter="url(#fGlow)"/></g>`; }
     return `<line class="petiole ${s}${hit?" hit":""}" x1="${b.ax.toFixed(1)}" y1="${b.ay.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${cy.toFixed(1)}"/>
         ${hit?`<rect class="hit-pulse" x="${b.x.toFixed(1)}" y="${b.y.toFixed(1)}" width="${b.w.toFixed(1)}" height="${b.h}" rx="${b.h/2}" filter="url(#fGlow)"/>`:""}
-        <g class="tl ${s} ${hit?"hit":""} ${activeTerm===b.id?"active":""}" data-term="${b.id}" role="button" aria-label="${esc(t.t)}" transform="translate(${b.x.toFixed(1)},${b.y.toFixed(1)})"><g class="tlin">
+        <g class="tl ${s} ${hit?"hit":""} ${interactive&&activeTerm===b.id?"active":""}" ${interactive?`data-term="${b.id}" role="button" aria-label="${esc(t.t)}"`:""} transform="translate(${b.x.toFixed(1)},${b.y.toFixed(1)})"><g class="tlin">
           <rect width="${b.w.toFixed(1)}" height="${b.h}" rx="${b.h/2}"/>
-          <circle class="chk" data-chk="${b.id}" cx="24" cy="${b.h/2}" r="10"><title>Als verstanden abhaken</title></circle>
+          <circle class="chk" ${interactive?`data-chk="${b.id}"`:""} cx="24" cy="${b.h/2}" r="10">${interactive?"<title>Als verstanden abhaken</title>":""}</circle>
           <text x="44" y="${b.h/2+9}">${esc(t.t)}</text></g></g>`;
   }).join("");
   return `
@@ -4322,8 +4275,8 @@ function treeBodySVG(T,interactive,withLabels=true){
     ${interactive?`<g class="fallen">${seasonBits().fallen}</g>`:""}
     ${withLabels?treeSignSVG(T)+campSVG(interactive, S.profile&&S.profile.avatar):""}
     <g transform="translate(${TW/2} ${GROUND})"><g class="sway${interactive?"":" sway-b"}"><g transform="translate(${-TW/2} ${-GROUND})"${interactive?' id="treeMain"':""}>
-    ${crown}${limbs}${trunk}${twigs}${buds}
-    ${signs}${labels}${beams}</g></g></g>`;
+    ${crown}${limbs}${trunk}${twigs}
+    ${labels}${beams}</g></g></g>`;
 }
 /* ---------- Darstellung als SVG ---------- */
 let vb=null, vbFitted=false;
@@ -4333,8 +4286,8 @@ function treeHTML(){
   const isDb=true, sj=activeTreeId();
   const footer=`${SUBJ_NAME[sj]} · ${undN(sj)} von ${termN(sj)} verstanden`;
   const I=T.img, SC=sceneSVG(I);
-  return `<div class="treebox" data-season="${S.settings.season||"sommer"}" data-zoom="${ZL.zoom}" data-signs="${ZL.signs}">
-    <svg id="treeSvg" style="--cs:${ZL.cs};--bs:${ZL.bs}" data-tree="${activeTreeId()}" tabindex="0" viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}" preserveAspectRatio="xMidYMid meet" aria-label="Begriffs-Baum ${SUBJ_NAME[sj]} mit ${termN(sj)} Begriffen">
+  return `<div class="treebox" data-season="${S.settings.season||"sommer"}">
+    <svg id="treeSvg" data-tree="${activeTreeId()}" tabindex="0" viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}" preserveAspectRatio="xMidYMid meet" aria-label="Begriffs-Baum ${SUBJ_NAME[sj]} mit ${termN(sj)} Begriffen">
       <defs>
         <linearGradient id="gWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--wood)"/><stop offset=".42" style="stop-color:var(--wood-hi)"/><stop offset="1" style="stop-color:var(--wood)"/></linearGradient>
         <linearGradient id="gGray" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--wood-gray)"/><stop offset=".42" style="stop-color:var(--wood-gray-hi)"/><stop offset="1" style="stop-color:var(--wood-gray)"/></linearGradient>
@@ -4342,7 +4295,6 @@ function treeHTML(){
         <linearGradient id="gGrayV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--wood-gray-hi)"/><stop offset="1" style="stop-color:var(--wood-gray)"/></linearGradient>
         ${SC.defs}
         <radialGradient id="gShadow"><stop offset="0" style="stop-color:var(--shadow-ground);stop-opacity:.55"/><stop offset=".6" style="stop-color:var(--shadow-ground);stop-opacity:.25"/><stop offset="1" style="stop-color:var(--shadow-ground);stop-opacity:0"/></radialGradient>
-        <radialGradient id="gBud"><stop offset="0" stop-color="#ffe680" stop-opacity=".95"/><stop offset=".42" stop-color="#ffd24a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient>
         <radialGradient id="gFire"><stop offset="0" stop-color="#ffb347" stop-opacity=".6"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
         <linearGradient id="gBeam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--hit);stop-opacity:.95"/><stop offset=".7" style="stop-color:var(--hit);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--hit);stop-opacity:0"/></linearGradient>
         <filter id="fTreeGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="38" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -4360,7 +4312,7 @@ function treeHTML(){
       <button id="zFull" aria-label="${S.settings.treeFull!==false?"Vollbild verlassen":"Im Vollbild anzeigen"}" title="${S.settings.treeFull!==false?"Vollbild verlassen":"Vollbild"}">${S.settings.treeFull!==false?"⊡":"⛶"}</button>
       <span class="zl" id="zLvl"></span>
     </div>
-    <p class="treehint"><span class="wide">Ziehen zum Verschieben · Mausrad, zwei Finger oder +/− zum Zoomen · anderen Baum anklicken, um hinzugehen<span class="zhint"> · Heranzoomen zeigt die Begriffe</span></span><span class="narrow">Ziehen · zwei Finger zoomen</span></p>
+    <p class="treehint"><span class="wide">Ziehen zum Verschieben · Mausrad, zwei Finger oder +/− zum Zoomen · anderen Baum anklicken, um hinzugehen</span><span class="narrow">Ziehen · zwei Finger zoomen</span></p>
   </div>`;
 }
 function clampVB(){
@@ -4368,17 +4320,7 @@ function clampVB(){
   if(vb.w>=I.w) vb.x=I.x+(I.w-vb.w)/2; else vb.x=Math.min(Math.max(vb.x,I.x),I.x+I.w-vb.w);
   if(vb.h>=I.h) vb.y=I.y+(I.h-vb.h)/2; else vb.y=Math.min(Math.max(vb.y,I.y),I.y+I.h-vb.h);
 }
-function setVB(){ const s=document.getElementById("treeSvg"); if(!s) return; clampVB(); s.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`); const z=document.getElementById("zLvl"); if(z) z.textContent=Math.round(TREE.img.w/vb.w*100)+" %"; zoomLevel(s); }
-/* Zoomstufe: von weitem Äste, Schilder und Knospen, nah die Begriffs-Namen (ab 8 px Schrift).
-   Schilder und Knospen wachsen von weitem mit, damit sie lesbar bleiben; reicht der Platz nicht, zeigen die Schilder nur ihre Nummer. */
-const ZL={zoom:"far",signs:"full",cs:"1",bs:"1"};
-function zoomLevel(s){
-  const box=s.closest(".treebox"); if(!box||!TREE) return;
-  const k=Math.min(s.clientWidth/vb.w, s.clientHeight/vb.h); if(!(k>0)) return;
-  const need=12/(31*k), num=need>TREE.csMax, cs=Math.max(1,Math.min(need,num?TREE.csNum:TREE.csMax)), bs=Math.max(1,Math.min(4,6/(14*k)));
-  ZL.zoom=box.dataset.zoom=25*k<8?"far":"near"; ZL.signs=box.dataset.signs=num?"num":"full"; ZL.cs=cs.toFixed(3); ZL.bs=bs.toFixed(3);
-  s.style.setProperty("--cs",ZL.cs); s.style.setProperty("--bs",ZL.bs);
-}
+function setVB(){ const s=document.getElementById("treeSvg"); if(!s) return; clampVB(); s.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`); const z=document.getElementById("zLvl"); if(z) z.textContent=Math.round(TREE.img.w/vb.w*100)+" %"; }
 function zoomAt(f,cx,cy){
   const minW=380, maxW=TREE.img.w;
   const nw=Math.min(maxW,Math.max(minW,vb.w/f)), k=nw/vb.w;
