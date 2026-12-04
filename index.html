@@ -890,6 +890,33 @@ pre.sql{background:#f4efe3;color:#2a2118;border-left:3px solid #b9ab94;padding:1
 .fz{cursor:pointer;border-radius:4px;text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:4px;transition:background-color .15s}
 .fz:hover,.fz:focus-visible{background:color-mix(in srgb,currentColor 10%,transparent);text-decoration-style:solid;outline:none}
 .fz:focus-visible{box-shadow:0 0 0 2px var(--accent)}
+pre .fz{text-decoration-thickness:1px}
+.fs-code{margin:8px 0 10px}
+.steps{list-style:none;margin:12px 0 6px;padding:0}
+.steps>li{position:relative;padding:0 0 14px 42px;margin:0;counter-increment:st}
+.steps{counter-reset:st}
+.steps>li::before{content:counter(st);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:14px;line-height:28px;text-align:center}
+.steps>li:not(:last-child)::after{content:"";position:absolute;left:13px;top:32px;bottom:4px;width:2px;background:var(--line-strong);opacity:.6}
+.steps .st-t{font-weight:700;margin:3px 0 6px;line-height:1.4}
+.steps .st-b>:first-child{margin-top:0}
+.steps .st-b>:last-child{margin-bottom:0}
+.steps .st-b p{margin:4px 0 8px;line-height:1.65}
+.steps .st-b ul{margin:4px 0 8px;padding-left:20px;line-height:1.6}
+.lines{margin:4px 0 8px;line-height:1.7}
+.lines .ln{display:block}
+.vars{margin-top:18px;border-top:1px dashed var(--line-strong);padding-top:6px}
+.vars>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px;list-style-position:inside}
+.var{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;background:var(--surface-2)}
+.var-q{margin:0 0 10px;line-height:1.65}
+.var-q>b:first-child{display:block;font-size:13px;color:var(--muted);margin-bottom:2px}
+.var textarea{width:100%;min-height:72px;field-sizing:content}
+.var .row{margin-top:8px}
+.var-sol{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.hp-f{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0;font-size:13px}
+.hp-f>span{color:var(--muted);font-weight:600;margin-right:2px}
+.fz.fz-chip{display:inline-flex;align-items:center;min-height:36px;padding:2px 12px;border:1px solid var(--line-strong);border-radius:999px;color:inherit;text-decoration:none;background:color-mix(in srgb,var(--surface) 75%,transparent)}
+.fz.fz-chip:hover,.fz.fz-chip:focus-visible{background:var(--surface-2)}
+@media (max-width:560px){.steps>li{padding-left:36px}.steps>li::before{width:24px;height:24px;line-height:24px;font-size:13px}.steps>li:not(:last-child)::after{left:11px;top:28px}}
 .fs-layer{position:fixed;inset:0;z-index:60;background:var(--bg-grad,var(--bg));background-color:var(--bg);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 html:has(.fs-layer:not([hidden])){overflow:hidden}
 .fs-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top,0px)) 16px 10px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -1392,7 +1419,8 @@ const VERSIONS = [
   {nr:46, date:"2026-12-04", text:"Neuer Begriffs-Baum: geschwungene Äste mit Licht- und Schattenseite, eine weiche Krone in drei Tönen und Begriffe als Knospen an den Zweigspitzen. Grundlagen sitzen nah am Stamm, schwierige Begriffe außen. Verstandene Knospen leuchten golden, so siehst du deinen Fortschritt auch von weitem. Jede Kategorie hat ein Holzschild am Ast. Von weitem siehst du Äste, Schilder und Knospen, beim Heranzoomen erscheinen die Begriffs-Namen ohne Überlappung. Suchtreffer bleiben in jeder Zoomstufe lesbar. Die Figur am Lagerfeuer trägt jetzt auch die neuen Oberteile, Schal und Kopfhörer."},
   {nr:47, date:"2026-12-04", text:"Der Begriffs-Baum hat wieder seine bewährte Laubkrone und die Begriffs-Schilder wie zuvor, immer sichtbar. Stamm und Äste behalten die neue Form: geschwungen, mit Licht- und Schattenseite und kleinen Nebenzweigen."},
   {nr:48, date:"2026-12-04", text:"Lebendigere Landschaft: Die Szene füllt jetzt die ganze Fläche, auch auf dem Handy. Ferne Berge und Hügel liegen im Dunst und wirken dadurch tiefer. Der Wind weht in unregelmäßigen Böen, der Nachbarbaum folgt etwas später. Tagsüber ziehen ab und zu Vogelschwärme vorbei, nachts schweben Glühwürmchen um den Baum. Morgens und abends ist das Licht wärmer. Die Figur wechselt zufällig ihre Tätigkeit: Sie schaut in die Ferne, winkt, sieht sich um oder wippt; nachts wärmt sie sich am Feuer, döst ein oder schaut in die Flammen. Bei „Animationen reduzieren“ bleibt alles still."},
-  {nr:49, date:"2026-12-04", text:"Neue Formelsammlung für Statistik: Jede Formel ist mit allen Bestandteilen erklärt, dazu wann du sie brauchst und ein Beispiel. Tippst du in einer Lösung auf eine Formel, öffnet sich die passende Erklärung; der Zurück-Pfeil bringt dich genau dorthin zurück, wo du warst. Außerdem wurden alle Aufgaben geprüft: Fehlende Angaben ergänzt (z. B. die Messwerte bei den Zwillingen), unklare Fragen präzisiert, wenig sinnvolle Fragen (etwa „Wie viele Zeilen hat personal?“) durch Fragen zu JOINs und Tabellenverbindungen ersetzt, Erklärungen zu allen Heft-Fragen ergänzt und neue Übungsaufgaben aufgenommen (Poisson, hypergeometrisch, Krabbenbrot, t- und χ²-Verteilung, Bierausschank)."}
+  {nr:49, date:"2026-12-04", text:"Neue Formelsammlung für Statistik: Jede Formel ist mit allen Bestandteilen erklärt, dazu wann du sie brauchst und ein Beispiel. Tippst du in einer Lösung auf eine Formel, öffnet sich die passende Erklärung; der Zurück-Pfeil bringt dich genau dorthin zurück, wo du warst. Außerdem wurden alle Aufgaben geprüft: Fehlende Angaben ergänzt (z. B. die Messwerte bei den Zwillingen), unklare Fragen präzisiert, wenig sinnvolle Fragen (etwa „Wie viele Zeilen hat personal?“) durch Fragen zu JOINs und Tabellenverbindungen ersetzt, Erklärungen zu allen Heft-Fragen ergänzt und neue Übungsaufgaben aufgenommen (Poisson, hypergeometrisch, Krabbenbrot, t- und χ²-Verteilung, Bierausschank)."},
+  {nr:50, date:"2026-12-04", text:"Datenbanken hat jetzt auch eine Formelsammlung: alle SQL-Bausteine und Regeln vom SELECT-Gerüst über JOINs und GROUP BY bis zu den Normalformen, jeweils mit Bestandteilen, Stolperfallen und Beispiel. Tippst du in einer SQL-Lösung auf eine Zeile, öffnet sich die passende Erklärung. In beiden Lernpfad-Heften stehen unter jeder Überschrift Verweise auf die Formeln der Seite, mit Zurück-Pfeil. Lösungen werden jetzt Schritt für Schritt erklärt, und unter den Aufgaben gibt es „Weitere Übungen“ zum Selbstrechnen. Den Anfang macht das Modul Wahrscheinlichkeit, die übrigen folgen."}
 ];
 
 /* =====================================================================
@@ -2468,6 +2496,7 @@ function parseHash(){
   if(h.startsWith("freund-")){ const c=h.slice(7).toUpperCase(); if(c!==S.friendCode && !S.friends.includes(c)) pendingFriend=c; return {page:"start"}; }
   if(h==="heft"||/^heft-\d+$/.test(h)) return {page:"heft", n:h==="heft"?null:+h.slice(5)};
   if(h.startsWith("heftshare-")) return {page:"heft", share:h.slice(10).toUpperCase()};
+  if(h.startsWith("formeln-")) return {page:"formeln", subj:h.slice(8), f:null};
   if(h==="formeln"||h.startsWith("formel-")) return {page:"formeln", f:h.startsWith("formel-")?h.slice(7):null};
   return {page: ["begriffe","tests","erfolge","recht"].includes(h)?h:"start"};
 }
@@ -2919,7 +2948,7 @@ function renderNav(){
         <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M12 15v7M12 18l-3-2M12 17l3-2"/></svg>
         <span><b>${t.name}</b><small>${esc(t.info())}</small></span></button>`;
     if(open){
-      html+=`<div class="subj-body"><nav class="toplinks"><a href="#begriffe" ${r.page==="begriffe"?'aria-current="page"':""}>${icons.tree}Begriffs-Baum<span class="pct" style="margin-left:auto">${undN(t.id)}/${termN(t.id)}</span></a><a href="#heft" ${r.page==="heft"?'aria-current="page"':""}>${icons.book}Lernpfad<span class="pct" style="margin-left:auto">${heftDoneN(t.id)}/${heftItems(t.id).length}</span></a>${t.id==="stat"?`<a href="#formeln" ${r.page==="formeln"?'aria-current="page"':""}>${icons.sigma}Formelsammlung</a>`:""}${t.id==="db"?`<a href="#tests" ${r.page==="tests"?'aria-current="page"':""}>${icons.test}Tests${S.tests.daily[today()]?"":'<span class="badge-dot" title="Tagestest heute noch offen"></span>'}</a>`:""}</nav>`;
+      html+=`<div class="subj-body"><nav class="toplinks"><a href="#begriffe" ${r.page==="begriffe"?'aria-current="page"':""}>${icons.tree}Begriffs-Baum<span class="pct" style="margin-left:auto">${undN(t.id)}/${termN(t.id)}</span></a><a href="#heft" ${r.page==="heft"?'aria-current="page"':""}>${icons.book}Lernpfad<span class="pct" style="margin-left:auto">${heftDoneN(t.id)}/${heftItems(t.id).length}</span></a><a href="#formeln-${t.id}" ${r.page==="formeln"&&t.id===activeTreeId()?'aria-current="page"':""}>${icons.sigma}Formelsammlung</a>${t.id==="db"?`<a href="#tests" ${r.page==="tests"?'aria-current="page"':""}>${icons.test}Tests${S.tests.daily[today()]?"":'<span class="badge-dot" title="Tagestest heute noch offen"></span>'}</a>`:""}</nav>`;
       {
         for(const g of groupsIn(t.id)){
           const gp=groupPct(g.id);
@@ -3672,13 +3701,13 @@ function panelTasks(m,p){
     <div class="row" style="margin-top:8px"><button class="btn primary" data-show>Lösung zeigen</button>
       ${S.progress[`${m.id}:t${t.id}`]?'<span class="done-mark">erledigt</span>':''}</div>
     <div class="solution" hidden>
-      <h3>Musterlösung</h3>${txt?`<div class="sol-text">${t.sol}</div>`:`<pre>${esc(t.sol)}</pre>`}
+      <h3>Musterlösung</h3>${txt?`<div class="sol-text">${t.sol}</div>`:`<pre>${esc(t.sol)}</pre>${t.steps?`<div class="sol-text">${t.steps}</div>`:""}`}
       <p><b>Erwartetes Ergebnis:</b> ${esc(t.result)}</p>
       ${t.rows?`<div class="tbl"><table><tr>${t.cols.map(c=>`<th>${c}</th>`).join("")}</tr>${t.rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</table></div>`:""}
       ${t.pit?`<div class="hint"><b>Typischer Fehler:</b> ${esc(t.pit)}</div>`:""}
       <span class="chip src" style="margin-top:10px">${esc(m.id==="sql-dql"&&!txt?"erwartungshorizont … aufgabe3.pdf":t.src)}</span>
       <div class="row" style="margin-top:12px"><button class="btn good" data-ok>Hatte ich richtig</button><button class="btn" data-again>Nochmal üben</button></div>
-    </div></section>`; }).join("");
+    </div>${varsHTML(t)}</section>`; }).join("");
   p.querySelectorAll("[data-t]").forEach(sec=>{
     const key=`${m.id}:t${sec.dataset.t}`;
     sec.querySelector("[data-show]").onclick=()=>sec.querySelector(".solution").hidden=false;
@@ -5742,11 +5771,11 @@ function taskHTML(H,n,t,k){
       ${pick!=null?`<p class="ht-fb ${pick===t.ok?"ok":"bad"}">${pick===t.ok?"Richtig.":"Noch nicht. Versuch es noch einmal."}${pick===t.ok&&t.ex?" "+esc(t.ex):""}</p>`:""}`; }
   else if(t.type==="sql"){ body=`<textarea class="field ht-sql" data-draft="${k}" rows="4" spellcheck="false" autocapitalize="off" placeholder="SELECT …">${esc(st.drafts[key]||"")}</textarea>
       <div class="row"><button class="btn small" data-reveal="${k}">Mit Musterlösung vergleichen</button></div>
-      <div class="ht-sol" data-sol="${k}" hidden>${Q_(t.sol)}<p class="note"><b>Ergebnis:</b> ${esc(t.result||"")}</p><p class="ht-match note"></p>
+      <div class="ht-sol" data-sol="${k}" hidden>${Q_(t.sol)}${t.steps?`<div class="ht-sol-body">${t.steps}</div>`:""}<p class="note"><b>Ergebnis:</b> ${esc(t.result||"")}</p><p class="ht-match note"></p>
         <div class="row"><button class="btn small good" data-done="${k}">Richtig gelöst</button><button class="btn small" data-undone="${k}">Noch üben</button></div></div>`; }
   else { body=`<div class="row"><button class="btn small" data-reveal="${k}">Lösung aufdecken</button></div>
-      <div class="ht-sol" data-sol="${k}" hidden><p>${t.sol}</p><div class="row"><button class="btn small good" data-done="${k}">Verstanden</button><button class="btn small" data-undone="${k}">Noch üben</button></div></div>`; }
-  return `<div class="ht ${done?"done":""}"><p class="ht-q"><span class="ht-n">${k+1}</span>${esc(t.q)}${done?'<span class="ht-ok">erledigt</span>':""}</p>${body}</div>`;
+      <div class="ht-sol" data-sol="${k}" hidden><div class="ht-sol-body">${t.sol}</div><div class="row"><button class="btn small good" data-done="${k}">Verstanden</button><button class="btn small" data-undone="${k}">Noch üben</button></div></div>`; }
+  return `<div class="ht ${done?"done":""}"><p class="ht-q"><span class="ht-n">${k+1}</span>${esc(t.q)}${done?'<span class="ht-ok">erledigt</span>':""}</p>${body}${t.type!=="mc"?varsHTML(t):""}</div>`;
 }
 const normSQL=s=>String(s).toLowerCase().replace(/firma\./g,"").replace(/["`]/g,"'").replace(/;\s*$/,"").replace(/\s+/g," ").replace(/\s*([(),=<>])\s*/g,"$1").trim();
 function bindTasks(root,H,n){
@@ -5766,7 +5795,7 @@ function leftHTML(H,n,st,readOnly){
   const p=H.pages[n-1], prev=H.pages[n-2], cont=prev&&prev.topic===p.topic, bm=st.bm.includes(n);
   return `${bm?'<span class="hp-ribbon" aria-hidden="true"></span>':""}
     <header class="hp-head"><span class="hp-sec">${esc(p.sec)}</span><h2>${esc(p.topic)}${cont?' <small>Fortsetzung</small>':""}</h2>
-      <div class="hp-subs">${p.subs.map(s=>`<span>${esc(s)}</span>`).join("")}</div></header>
+      <div class="hp-subs">${p.subs.map(s=>`<span>${esc(s)}</span>`).join("")}</div>${fsLinks(H.id,n)}</header>
     <div class="hp-body">${p.html}</div>
     ${p.tasks.length?`<section class="hp-tasks"><h3>Aufgaben</h3>${readOnly?p.tasks.map((t,k)=>`<div class="ht"><p class="ht-q"><span class="ht-n">${k+1}</span>${esc(t.q)}</p></div>`).join(""):p.tasks.map((t,k)=>taskHTML(H,n,t,k)).join("")}</section>`:""}
     <footer class="hp-num">${n}</footer>`;
@@ -6052,6 +6081,145 @@ function flipTo(n,opt={}){
    ===================================================================== */
 function refreshAll(){ checkAchievements(); renderNav(); renderTracker(); }
 let lastPage=null;
+/* ===== Überarbeitung: schrittweise Lösungen und Übungsvarianten =====
+   STEPS(["Titel","HTML"],…) nummerierte Schritte · LN(...) eine Zeile pro Gedanke · SQB(sql) SQL-Block
+   UPD(modulId,{taskId:{sol|steps|result|vars}}) und HUPD(heftId,{"Seite.Aufgabe":{…}}) überschreiben Aufgaben;
+   vars:[{q:"HTML", sol:"HTML", sql?:"SELECT …", result?:"…"}] erscheinen als „Weitere Übungen“. */
+const FX=(id,h)=>`<span data-fid="${id}">${h}</span>`;
+const STEPS=(...s)=>`<ol class="steps">${s.map(([t,h])=>`<li><p class="st-t">${t}</p><div class="st-b">${h}</div></li>`).join("")}</ol>`;
+const LN=(...l)=>`<p class="lines">${l.map(x=>`<span class="ln">${x}</span>`).join("")}</p>`;
+const SQB=s=>`<pre class="sql">${esc(s)}</pre>`;
+const UPD_ERR=[];
+function UPD(mid,map){ const m=MODULES.find(x=>x.id===mid); if(!m){ UPD_ERR.push("Modul fehlt: "+mid); return; }
+  for(const [id,o] of Object.entries(map)){ const t=m.tasks.find(x=>x.id===id); if(!t){ UPD_ERR.push("Aufgabe fehlt: "+mid+" "+id); continue; } Object.assign(t,o); } }
+function HUPD(hid,map){ const H=HEFTE.find(x=>x.id===hid); if(!H){ UPD_ERR.push("Heft fehlt: "+hid); return; }
+  for(const [k,o] of Object.entries(map)){ const [p,i]=k.split(".").map(Number); const t=H.pages[p-1]&&H.pages[p-1].tasks[i-1]; if(!t){ UPD_ERR.push("Heftaufgabe fehlt: "+hid+" "+k); continue; } Object.assign(t,o); } }
+function varsHTML(t){
+  if(!t||!t.vars||!t.vars.length) return "";
+  return `<details class="vars"><summary>Weitere Übungen (${t.vars.length})</summary>${t.vars.map((v,i)=>`<div class="var">
+    <p class="var-q"><b>Übung ${i+1}</b>${v.q}</p>
+    <textarea class="field var-ta" rows="3" aria-label="Deine Lösung zu Übung ${i+1}" spellcheck="${v.sql?"false":"true"}" placeholder="${v.sql?"SELECT …":"Deine Lösung …"}"></textarea>
+    <div class="row"><button class="btn small" type="button" data-vshow aria-expanded="false">Lösung zeigen</button></div>
+    <div class="var-sol" hidden>${v.sql?SQB(v.sql):""}${v.sol||""}${v.result?`<p class="note"><b>Ergebnis:</b> ${v.result}</p>`:""}</div></div>`).join("")}</details>`;
+}
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-vshow]"); if(!b) return;
+  const sol=b.closest(".var").querySelector(".var-sol"); sol.hidden=!sol.hidden; b.setAttribute("aria-expanded",String(!sol.hidden)); b.textContent=sol.hidden?"Lösung zeigen":"Lösung ausblenden"; });
+/* ===== INHALTE DER ÜBERARBEITUNG (je Modul ein Block) ===== */
+/*BLOCK st-wr*/
+UPD("st-wr",{
+"1":{sol:STEPS(
+ ["Gegebene Zahlen in die Tafel schreiben",LN("Gesamt: 1.300 Studierende, davon 900 männlich.","Männlich und raucht: 300.","Weiblich und raucht nicht: 250.")],
+ ["Fehlende Felder über die Summen ergänzen",LN("Weiblich gesamt: 1.300 − 900 = 400.","Männlich, raucht nicht: 900 − 300 = 600.","Weiblich, raucht: 400 − 250 = 150.","Raucher gesamt: 300 + 150 = 450, Nichtraucher: 600 + 250 = 850.")+TB(["","raucht","raucht nicht","Σ"],[["männlich","300","600","900"],["weiblich","150","250","400"],["Σ","450","850","1.300"]])],
+ ["(2) Bedingte Wahrscheinlichkeit ablesen",LN("Gesucht ist P(nicht rauchen | weiblich).","Die Bedingung „weiblich“ verkleinert die Grundmenge auf die Zeile der Frauen.")+SF("P(B̄ | Ā) = P(B̄ ∩ Ā) / P(Ā) = 250 / 400 = 0,625")],
+ ["(3) Unabhängigkeit prüfen",LN("Unabhängig heißt: P(A ∩ B) = P(A) · P(B).","Beide Seiten ausrechnen und vergleichen.")+SF("P(A ∩ B) = 300 / 1.300 = 0,2308<br>P(A) · P(B) = 900/1.300 · 450/1.300 = 0,6923 · 0,3462 = 0,2396")+LN("0,2308 ≠ 0,2396, also sind die Merkmale abhängig.")],
+ ["Antwortsatz",SAS("Eine zufällig angetroffene Studentin ist mit 62,5 % Nichtraucherin.<br>Geschlecht und Rauchverhalten sind voneinander abhängig.")]),
+ vars:[
+ {q:"Ein Betrieb hat 1.000 Beschäftigte, davon 600 Männer. 180 Männer tragen eine Brille, 140 Frauen tragen keine. (1) Erstelle die Vierfeldertafel. (2) Wie wahrscheinlich trägt eine Frau eine Brille? (3) Sind Geschlecht und Brille unabhängig?",
+  sol:STEPS(["Tafel ergänzen",LN("Frauen: 1.000 − 600 = 400, davon mit Brille 400 − 140 = 260.","Männer ohne Brille: 600 − 180 = 420.","Brille gesamt: 180 + 260 = 440, ohne: 560.")+TB(["","Brille","keine","Σ"],[["Mann","180","420","600"],["Frau","260","140","400"],["Σ","440","560","1.000"]])],
+   ["(2) Bedingte Wahrscheinlichkeit",SF("P(Brille | Frau) = 260 / 400 = 0,65")],
+   ["(3) Unabhängigkeit prüfen",SF("P(Mann ∩ Brille) = 180 / 1.000 = 0,18<br>P(Mann) · P(Brille) = 0,6 · 0,44 = 0,264")+LN("0,18 ≠ 0,264 → abhängig.")],
+   ["Antwortsatz",SAS("Eine Frau trägt mit 65 % Wahrscheinlichkeit eine Brille; Geschlecht und Brille sind abhängig.")]),result:"0,65 · abhängig"},
+ {q:"Von 500 Kunden haben 200 eine Kundenkarte. 120 Kartenbesitzer kaufen Bio-Produkte, insgesamt kaufen 300 Kunden Bio. (1) Wie wahrscheinlich kauft ein Kunde ohne Karte Bio? (2) Sind Karte und Bio-Kauf unabhängig?",
+  sol:STEPS(["Tafel ergänzen",LN("Ohne Karte: 500 − 200 = 300.","Bio ohne Karte: 300 − 120 = 180.")+TB(["","Bio","kein Bio","Σ"],[["Karte","120","80","200"],["keine Karte","180","120","300"],["Σ","300","200","500"]])],
+   ["(1) Bedingte Wahrscheinlichkeit",SF("P(Bio | keine Karte) = 180 / 300 = 0,6")],
+   ["(2) Unabhängigkeit prüfen",SF("P(Karte ∩ Bio) = 120 / 500 = 0,24<br>P(Karte) · P(Bio) = 0,4 · 0,6 = 0,24")+LN("Beide Werte sind gleich → unabhängig.")],
+   ["Antwortsatz",SAS("Ein Kunde ohne Karte kauft mit 60 % Bio; Kundenkarte und Bio-Kauf sind unabhängig.")]),result:"0,6 · unabhängig"},
+ {q:"800 Personen bewerben sich, 320 bestehen den Einstellungstest. 500 haben einen Vorkurs besucht, von ihnen bestehen 260. (1) Wie wahrscheinlich besteht jemand ohne Vorkurs? (2) Sind Vorkurs und Bestehen unabhängig?",
+  sol:STEPS(["Tafel ergänzen",LN("Ohne Vorkurs: 800 − 500 = 300.","Bestanden ohne Vorkurs: 320 − 260 = 60.")+TB(["","bestanden","nicht","Σ"],[["Vorkurs","260","240","500"],["kein Vorkurs","60","240","300"],["Σ","320","480","800"]])],
+   ["(1) Bedingte Wahrscheinlichkeit",SF("P(bestanden | kein Vorkurs) = 60 / 300 = 0,2")],
+   ["(2) Unabhängigkeit prüfen",SF("P(Vorkurs ∩ bestanden) = 260 / 800 = 0,325<br>P(Vorkurs) · P(bestanden) = 0,625 · 0,4 = 0,25")+LN("0,325 ≠ 0,25 → abhängig.")],
+   ["Antwortsatz",SAS("Ohne Vorkurs besteht nur jede fünfte Person (20 %); Vorkurs und Bestehen sind abhängig.")]),result:"0,2 · abhängig"}]},
+"2":{sol:STEPS(
+ ["Ereignisse benennen und Angaben übersetzen",LN("J = höchstens 25 Jahre, Ä = älter als 25, + = positive Meinung.","„30 % waren 25 und jünger“ → P(J) = 0,3, also P(Ä) = 0,7.","„Von diesen 50 % positiv“ → P(+ | J) = 0,5.","„Von den übrigen 80 %“ → P(+ | Ä) = 0,8.")],
+ ["Gesamtanteil der Positiven mit dem Satz der totalen Wahrscheinlichkeit",SF("P(+) = P(+ | J) · P(J) + P(+ | Ä) · P(Ä) = 0,5 · 0,3 + 0,8 · 0,7 = 0,15 + 0,56 = 0,71")],
+ ["(1) Umkehren mit Bayes",LN("Gesucht: Anteil der Älteren unter den Positiven, also P(Ä | +).")+SF("P(Ä | +) = P(+ | Ä) · P(Ä) / P(+) = 0,56 / 0,71 = 0,789")],
+ ["(2) Gegenwahrscheinlichkeit",SF("P(− | Ä) = 1 − P(+ | Ä) = 1 − 0,8 = 0,2")],
+ ["(3) Unabhängigkeit prüfen",LN("Unabhängig wäre: P(+ | J) = P(+).")+SF("P(+ | J) = 0,5 ≠ P(+) = 0,71 → abhängig")],
+ ["Antwortsatz",SAS("78,9 % der positiv Urteilenden waren älter als 25.<br>20 % der Älteren urteilten nicht positiv.<br>Alter und Einstellung sind abhängig.")]),
+ vars:[
+ {q:"60 % der Kunden kaufen online, 40 % in der Filiale. Online sind 70 % zufrieden, in der Filiale 90 %. (1) Wie groß ist der Anteil zufriedener Kunden? (2) Wie viele der Zufriedenen kauften in der Filiale? (3) Ist Zufriedenheit unabhängig vom Kaufweg?",
+  sol:STEPS(["Angaben übersetzen",LN("P(O) = 0,6, P(F) = 0,4, P(Z | O) = 0,7, P(Z | F) = 0,9.")],
+   ["(1) Totale Wahrscheinlichkeit",SF("P(Z) = 0,7 · 0,6 + 0,9 · 0,4 = 0,42 + 0,36 = 0,78")],
+   ["(2) Bayes",SF("P(F | Z) = 0,36 / 0,78 = 0,462")],
+   ["(3) Unabhängigkeit",SF("P(Z | F) = 0,9 ≠ P(Z) = 0,78 → abhängig")],
+   ["Antwortsatz",SAS("78 % der Kunden sind zufrieden; 46,2 % der Zufriedenen kauften in der Filiale; Zufriedenheit hängt vom Kaufweg ab.")]),result:"0,78 · 0,462 · abhängig"},
+ {q:"2 % einer Bevölkerung haben eine Krankheit. Ein Test erkennt Kranke mit 95 %, bei Gesunden zeigt er in 4 % der Fälle fälschlich „positiv“. (1) Wie wahrscheinlich ist ein positives Ergebnis? (2) Wie wahrscheinlich ist jemand mit positivem Test wirklich krank?",
+  sol:STEPS(["Angaben übersetzen",LN("P(K) = 0,02, P(G) = 0,98.","P(+ | K) = 0,95, P(+ | G) = 0,04.")],
+   ["(1) Totale Wahrscheinlichkeit",SF("P(+) = 0,95 · 0,02 + 0,04 · 0,98 = 0,019 + 0,0392 = 0,0582")],
+   ["(2) Bayes",SF("P(K | +) = 0,019 / 0,0582 = 0,326")],
+   ["Antwortsatz",SAS("5,82 % aller Tests sind positiv, aber nur 32,6 % der positiv Getesteten sind wirklich krank, weil die Krankheit selten ist.")]),result:"0,0582 · 0,326"},
+ {q:"Maschine A stellt 70 % der Teile her, davon sind 3 % Ausschuss. Maschine B stellt 30 % her, davon 5 % Ausschuss. (1) Wie groß ist der Ausschussanteil insgesamt? (2) Ein Teil ist Ausschuss. Wie wahrscheinlich stammt es von B?",
+  sol:STEPS(["Angaben übersetzen",LN("P(A) = 0,7, P(B) = 0,3, P(S | A) = 0,03, P(S | B) = 0,05.")],
+   ["(1) Totale Wahrscheinlichkeit",SF("P(S) = 0,03 · 0,7 + 0,05 · 0,3 = 0,021 + 0,015 = 0,036")],
+   ["(2) Bayes",SF("P(B | S) = 0,015 / 0,036 = 0,417")],
+   ["Antwortsatz",SAS("3,6 % aller Teile sind Ausschuss; ein Ausschussteil stammt mit 41,7 % von Maschine B.")]),result:"0,036 · 0,417"}]},
+"3":{sol:STEPS(
+ ["Trefferwahrscheinlichkeit bestimmen",SF("π = 9,92 / 24,8 = 0,4")],
+ ["Verteilung wählen",LN("Jeder Mitarbeiter kommt mit dem PKW (Treffer) oder nicht.","Die Grundgesamtheit ist riesig, also ändert eine Auswahl π praktisch nicht.","→ Binomialverteilung X ~ B(n; 0,4), X = Anzahl PKW-Fahrer.")],
+ ["(1) Keiner von 5",SF("P(X = 0) = (5 über 0) · 0,4⁰ · 0,6⁵ = 0,6⁵ = 0,0778")],
+ ["(2) Alle 8",SF("P(X = 8) = (8 über 8) · 0,4⁸ · 0,6⁰ = 0,4⁸ = 0,00066")],
+ ["(3) Mehr als 2 von 10 über das Gegenereignis",LN("„Mehr als 2“ hat viele Fälle (3 bis 10).","Schneller: 1 minus „höchstens 2“.")+SF("P(X > 2) = 1 − [P(X = 0) + P(X = 1) + P(X = 2)]<br>= 1 − [0,6¹⁰ + 10 · 0,4 · 0,6⁹ + 45 · 0,4² · 0,6⁸]<br>= 1 − [0,0060 + 0,0403 + 0,1209] = 1 − 0,1673 = 0,8327")],
+ ["Antwortsatz",SAS("Keiner von 5 kommt mit 7,8 % Wahrscheinlichkeit mit dem PKW.<br>Alle 8 kommen mit 0,07 %.<br>Mehr als 2 von 10 kommen mit 83,3 %.")]),
+ vars:[
+ {q:"20 % der Beschäftigten fahren mit der Bahn zur Arbeit. Es werden 6 Beschäftigte zufällig ausgewählt. Wie wahrscheinlich fahren (1) keiner, (2) genau 2, (3) mindestens 2 mit der Bahn?",
+  sol:STEPS(["Verteilung",LN("X = Anzahl Bahnfahrer, X ~ B(6; 0,2).")],
+   ["(1) und (2)",SF("P(X = 0) = 0,8⁶ = 0,2621<br>P(X = 2) = (6 über 2) · 0,2² · 0,8⁴ = 15 · 0,04 · 0,4096 = 0,2458")],
+   ["(3) Gegenereignis",SF("P(X = 1) = 6 · 0,2 · 0,8⁵ = 0,3932<br>P(X ≥ 2) = 1 − 0,2621 − 0,3932 = 0,3446")],
+   ["Antwortsatz",SAS("Keiner fährt mit 26,2 %, genau zwei mit 24,6 % und mindestens zwei mit 34,5 % Wahrscheinlichkeit Bahn.")]),result:"0,2621 · 0,2458 · 0,3446"},
+ {q:"Eine Maschine produziert 10 % Ausschuss. Wie wahrscheinlich sind unter 10 Teilen höchstens 1 Ausschussteil?",
+  sol:STEPS(["Verteilung",LN("X = Anzahl Ausschussteile, X ~ B(10; 0,1).")],
+   ["Summe der Einzelwahrscheinlichkeiten",SF("P(X ≤ 1) = 0,9¹⁰ + 10 · 0,1 · 0,9⁹ = 0,3487 + 0,3874 = 0,7361")],
+   ["Antwortsatz",SAS("Mit 73,6 % Wahrscheinlichkeit ist höchstens ein Teil Ausschuss.")]),result:"0,7361"},
+ {q:"Bei 5 Multiple-Choice-Fragen mit je 4 Antworten (eine richtig) wird nur geraten. Wie wahrscheinlich sind mindestens 3 Antworten richtig?",
+  sol:STEPS(["Verteilung",LN("X = Anzahl richtiger Antworten, X ~ B(5; 0,25).")],
+   ["Fälle 3, 4 und 5 addieren",SF("P(X = 3) = 10 · 0,25³ · 0,75² = 0,0879<br>P(X = 4) = 5 · 0,25⁴ · 0,75 = 0,0146<br>P(X = 5) = 0,25⁵ = 0,0010<br>"+FX("binomial","P(X ≥ 3) = 0,0879 + 0,0146 + 0,0010 = 0,1035"))],
+   ["Antwortsatz",SAS("Wer nur rät, hat mit etwa 10,4 % mindestens 3 von 5 richtig.")]),result:"0,1035"}]},
+"4":{sol:STEPS(
+ ["Angaben übersetzen",LN("Z = liest die Zeitung, m = männlich, w = weiblich.","P(w) = 0,4, also P(m) = 0,6.","P(Z | m) = 0,4, P(Z | w) = 0,3.")],
+ ["(1) Totale Wahrscheinlichkeit",SF("P(Z) = P(Z | m) · P(m) + P(Z | w) · P(w) = 0,4 · 0,6 + 0,3 · 0,4 = 0,24 + 0,12 = 0,36")],
+ ["(2) Bayes",LN("Gesucht: männlich unter den Lesern, also P(m | Z).")+SF("P(m | Z) = P(Z | m) · P(m) / P(Z) = 0,24 / 0,36 = 0,667")],
+ ["(3) Schnittmenge mit dem Multiplikationssatz",SF("P(Z ∩ w) = P(Z | w) · P(w) = 0,3 · 0,4 = 0,12")],
+ ["Antwortsatz",SAS("36 % der Bevölkerung lesen die Zeitung.<br>Unter den Lesern sind zwei Drittel Männer.<br>12 % der Bevölkerung sind Leserinnen.")]),
+ vars:[
+ {q:"55 % der Pendler sind Frauen. 20 % der Frauen und 30 % der Männer fahren Rad. (1) Wie groß ist der Anteil der Radfahrer? (2) Wie wahrscheinlich ist ein Radfahrer eine Frau? (3) Wie groß ist der Anteil radfahrender Männer an allen Pendlern?",
+  sol:STEPS(["Angaben übersetzen",LN("P(F) = 0,55, P(M) = 0,45, P(R | F) = 0,2, P(R | M) = 0,3.")],
+   ["(1) Totale Wahrscheinlichkeit",SF("P(R) = 0,2 · 0,55 + 0,3 · 0,45 = 0,11 + 0,135 = 0,245")],
+   ["(2) Bayes",SF("P(F | R) = 0,11 / 0,245 = 0,449")],
+   ["(3) Multiplikationssatz",SF("P(R ∩ M) = 0,3 · 0,45 = 0,135")],
+   ["Antwortsatz",SAS("24,5 % der Pendler fahren Rad, davon sind 44,9 % Frauen; 13,5 % aller Pendler sind radfahrende Männer.")]),result:"0,245 · 0,449 · 0,135"},
+ {q:"Drei Lieferanten liefern 50 %, 30 % und 20 % der Teile. Ihre Fehlerquoten sind 1 %, 2 % und 4 %. (1) Wie groß ist die Fehlerquote insgesamt? (2) Ein fehlerhaftes Teil wird gefunden. Wie wahrscheinlich stammt es vom dritten Lieferanten?",
+  sol:STEPS(["Totale Wahrscheinlichkeit mit drei Ästen",SF("P(F) = 0,01 · 0,5 + 0,02 · 0,3 + 0,04 · 0,2 = 0,005 + 0,006 + 0,008 = 0,019")],
+   ["Bayes",SF("P(L₃ | F) = 0,008 / 0,019 = 0,421")],
+   ["Antwortsatz",SAS("1,9 % aller Teile sind fehlerhaft; ein fehlerhaftes Teil stammt mit 42,1 % vom dritten Lieferanten, obwohl er nur 20 % liefert.")]),result:"0,019 · 0,421"},
+ {q:"70 % der Studierenden lernen regelmäßig. Von ihnen bestehen 90 % die Klausur, von den anderen 40 %. (1) Wie viele bestehen insgesamt? (2) Wie wahrscheinlich hat jemand, der bestanden hat, regelmäßig gelernt? (3) Wie groß ist der Anteil, der nicht gelernt und nicht bestanden hat?",
+  sol:STEPS(["Totale Wahrscheinlichkeit",SF("P(B) = 0,9 · 0,7 + 0,4 · 0,3 = 0,63 + 0,12 = 0,75")],
+   ["Bayes",SF("P(L | B) = 0,63 / 0,75 = 0,84")],
+   ["Multiplikationssatz mit Gegenereignis",SF("P(L̄ ∩ B̄) = P(B̄ | L̄) · P(L̄) = 0,6 · 0,3 = 0,18")],
+   ["Antwortsatz",SAS("75 % bestehen; 84 % der Bestandenen haben regelmäßig gelernt; 18 % haben weder gelernt noch bestanden.")]),result:"0,75 · 0,84 · 0,18"}]},
+"5":{sol:STEPS(
+ ["Ersten Zug beschreiben",LN("Im Behälter: 1 weißer, 2 rote Bälle.")+SF("P(w₁) = 1/3, P(r₁) = 2/3")],
+ ["Inhalt vor dem zweiten Zug je nach erstem Ergebnis",LN("Nach weiß: Ball zurück und ein weißer dazu → 2 weiße, 2 rote, also P(r₂ | w₁) = 2/4.","Nach rot: Ball zurück und zwei rote dazu → 1 weißer, 4 rote, also P(r₂ | r₁) = 4/5.")],
+ ["Satz der totalen Wahrscheinlichkeit",SF("P(r₂) = P(r₂ | w₁) · P(w₁) + P(r₂ | r₁) · P(r₁) = 2/4 · 1/3 + 4/5 · 2/3 = 1/6 + 8/15 = 0,7")],
+ ["Antwortsatz",SAS("Beim zweiten Ziehen erscheint mit 70 % Wahrscheinlichkeit ein roter Ball.")]),
+ vars:[
+ {q:"In einer Urne liegen 2 weiße und 3 rote Kugeln. Der gezogene Ball wird zurückgelegt und zusätzlich eine Kugel derselben Farbe hineingelegt. Wie wahrscheinlich ist der zweite Zug rot?",
+  sol:STEPS(["Erster Zug",SF("P(w₁) = 2/5, P(r₁) = 3/5")],
+   ["Zweiter Zug je nach erstem",LN("Nach weiß: 3 weiße, 3 rote → P(r₂ | w₁) = 3/6.","Nach rot: 2 weiße, 4 rote → P(r₂ | r₁) = 4/6.")],
+   ["Totale Wahrscheinlichkeit",SF("P(r₂) = 3/6 · 2/5 + 4/6 · 3/5 = 0,2 + 0,4 = 0,6")],
+   ["Antwortsatz",SAS("Der zweite Zug ist mit 60 % rot, genauso wie der erste.")]),result:"0,6"},
+ {q:"Eine Urne enthält 1 weiße und 1 rote Kugel. Nach „weiß“ werden zwei weiße zusätzlich hineingelegt, nach „rot“ wird nur zurückgelegt. Wie wahrscheinlich ist der zweite Zug weiß?",
+  sol:STEPS(["Erster Zug",SF("P(w₁) = 1/2, P(r₁) = 1/2")],
+   ["Zweiter Zug je nach erstem",LN("Nach weiß: 3 weiße, 1 rote → P(w₂ | w₁) = 3/4.","Nach rot: unverändert → P(w₂ | r₁) = 1/2.")],
+   ["Totale Wahrscheinlichkeit",SF("P(w₂) = 3/4 · 1/2 + 1/2 · 1/2 = 0,375 + 0,25 = 0,625")],
+   ["Antwortsatz",SAS("Der zweite Zug ist mit 62,5 % weiß.")]),result:"0,625"},
+ {q:"Zurück zur Originalaufgabe (1 weißer, 2 rote Bälle): Im zweiten Zug kam rot. Wie wahrscheinlich war der erste Zug weiß?",
+  sol:STEPS(["Bekannt aus der Aufgabe",SF("P(r₂) = 0,7, P(r₂ | w₁) · P(w₁) = 2/4 · 1/3 = 1/6")],
+   ["Bayes",SF("P(w₁ | r₂) = (1/6) / 0,7 = 0,238")],
+   ["Antwortsatz",SAS("War der zweite Ball rot, so war der erste mit 23,8 % weiß.")]),result:"0,238"}]}
+});
+/*END st-wr*/
+/* ===== ENDE INHALTE DER ÜBERARBEITUNG ===== */
+
 /* ===== FORMELSAMMLUNG (Induktive Statistik) ===== */
 const FS_SECS=[
  ["wr","Wahrscheinlichkeit"],["zv","Zufallsvariablen"],["vert","Verteilungen"],["appr","Näherungen"],
@@ -6341,14 +6509,321 @@ const FS_RULES=[
 function fsMatch(line){ for(const [re,id] of FS_RULES) if(re.test(line)) return id; return null; }
 
 /* ===== Formelsammlung: Seite, Ebene über der Seite, anklickbare Formeln ===== */
-const FS_BY=Object.fromEntries(FORMELN.map(f=>[f.id,f]));
+/* ===== FORMELSAMMLUNG (Datenbanken): SQL-Bausteine und Regeln ===== */
+const FS_SECS_DB=[
+ ["abfrage","Abfragen: SELECT bis ORDER BY"],["bed","Bedingungen"],["join","Tabellen verknüpfen"],["agg","Zählen und Gruppieren"],
+ ["sub","Unterabfragen und Mengen"],["ddl","Tabellen anlegen und ändern"],["dml","Daten ändern"],["er","Vom ER-Modell zu Tabellen"],["norm","Abhängigkeiten und Normalformen"]
+];
+const FORMELN_DB=[
+/* --- Abfragen --- */
+{id:"db-select",sec:"abfrage",name:"Grundgerüst einer Abfrage",code:true,
+ f:"SELECT [DISTINCT] spalten\nFROM tabelle\n[WHERE bedingung]\n[GROUP BY spalten]\n[HAVING gruppenbedingung]\n[ORDER BY spalte [ASC|DESC]];",
+ parts:[["SELECT","Welche Spalten (oder Berechnungen) im Ergebnis stehen. Das ist die Projektion."],["FROM","Aus welcher Tabelle (oder welchen verknüpften Tabellen) gelesen wird"],["WHERE","Welche Zeilen behalten werden. Das ist die Selektion."],["GROUP BY","Fasst Zeilen mit gleichem Wert zu Gruppen zusammen"],["HAVING","Welche Gruppen behalten werden"],["ORDER BY","Sortierung des Ergebnisses"],["[ … ]","Teil darf fehlen"]],
+ wann:"Für jede Abfrage. Pflicht sind nur SELECT und FROM, die anderen Teile kommen in genau dieser Reihenfolge dazu.",
+ achtung:"Ausgeführt wird in anderer Reihenfolge: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY. Deshalb kennt WHERE die Aliasnamen aus SELECT noch nicht, ORDER BY schon.",
+ bsp:"SELECT name, vorname FROM personal WHERE abt_nr = 'd13' ORDER BY name;",mod:["sql-dql","aufgaben"]},
+{id:"db-rechnen",sec:"abfrage",name:"Rechnen und umbenennen mit AS",code:true,
+ f:"SELECT spalte * 1.1 AS neuer_name\nFROM tabelle AS t;",
+ parts:[["+ − * /","Rechnen mit Zahlenspalten direkt im SELECT"],["AS name","Gibt einer Ergebnisspalte einen lesbaren Namen (Alias)"],["tabelle AS t","Kurzname für eine Tabelle, praktisch bei JOINs: t.spalte"]],
+ wann:"Wenn das Ergebnis eine berechnete Spalte enthalten soll oder Spaltennamen sprechend sein sollen.",
+ achtung:"Ein Alias aus SELECT darf im WHERE nicht benutzt werden (WHERE läuft vorher). Dort die Rechnung wiederholen.",
+ bsp:"SELECT name, neuwert - zeitwert AS wertverlust FROM maschine;",mod:["sql-dql","aufgaben"]},
+{id:"db-distinct",sec:"abfrage",name:"Doppelte Zeilen entfernen: DISTINCT",code:true,
+ f:"SELECT DISTINCT spalten\nFROM tabelle;",
+ parts:[["DISTINCT","Gleiche Ergebniszeilen erscheinen nur einmal"],["spalten","Gleich heißt: in allen ausgewählten Spalten gleich"]],
+ wann:"Wenn jede Ausprägung nur einmal genannt werden soll, z. B. „alle Krankenkassen ohne Doppelung“, oder wenn ein JOIN Zeilen vervielfacht.",
+ achtung:"DISTINCT wirkt auf die ganze Zeile, nicht auf eine einzelne Spalte.",
+ bsp:"SELECT DISTINCT krankenkasse FROM personal;",mod:["sql-dql","aufgaben"]},
+{id:"db-order",sec:"abfrage",name:"Sortieren: ORDER BY",code:true,
+ f:"ORDER BY spalte1 [ASC|DESC], spalte2 [ASC|DESC]",
+ parts:[["ASC","Aufsteigend (Standard, darf fehlen)"],["DESC","Absteigend"],["spalte2","Wird nur bei gleichem Wert in spalte1 zur Sortierung herangezogen"]],
+ wann:"Immer, wenn die Aufgabe eine Reihenfolge verlangt („sortiert nach …“, „der Größe nach“).",
+ achtung:"ORDER BY steht immer ganz am Ende. Ohne ORDER BY ist die Reihenfolge nicht festgelegt.",
+ bsp:"SELECT name, geh_stufe FROM personal ORDER BY geh_stufe DESC, name;",mod:["sql-dql","aufgaben"]},
+{id:"db-datum",sec:"abfrage",name:"Datumswerte: YEAR() und CURDATE()",code:true,
+ f:"YEAR(datum)\nCURDATE()\nYEAR(CURDATE()) - YEAR(datum)",
+ parts:[["YEAR(datum)","Holt die Jahreszahl aus einem Datum"],["CURDATE()","Das heutige Datum"],["'JJJJ-MM-TT'","Schreibweise eines Datums im Vergleich, in Anführungszeichen"]],
+ wann:"Für Fragen nach Jahren, Alter oder Zeiträumen, z. B. „vor 2000 angeschafft“.",
+ achtung:"Datumswerte stehen in Anführungszeichen: ansch_datum < '2000-01-01'.",
+ bsp:"SELECT name FROM maschine WHERE YEAR(ansch_datum) < 2000;",mod:["sql-dql","aufgaben"]},
+/* --- Bedingungen --- */
+{id:"db-where",sec:"bed",name:"Zeilen filtern: WHERE mit AND, OR, NOT",code:true,
+ f:"WHERE bedingung1 AND (bedingung2 OR bedingung3)",
+ parts:[["= <> < > <= >=","Vergleichsoperatoren; <> heißt „ungleich“"],["AND","Beide Bedingungen müssen gelten"],["OR","Mindestens eine Bedingung muss gelten"],["NOT","Kehrt eine Bedingung um"],["'text'","Texte stehen in einfachen Anführungszeichen, Zahlen nicht"]],
+ wann:"Wenn nur bestimmte Zeilen ins Ergebnis sollen.",
+ achtung:"AND bindet stärker als OR. Bei gemischten Bedingungen immer Klammern setzen. Ohne Anführungszeichen hält SQL einen Text für einen Spaltennamen.",
+ bsp:"WHERE abt_nr = 'd13' AND (krankenkasse = 'aok' OR krankenkasse = 'tkk')",mod:["sql-dql","aufgaben"]},
+{id:"db-like",sec:"bed",name:"Muster suchen: LIKE",code:true,
+ f:"spalte LIKE 'muster'",
+ parts:[["%","Beliebig viele Zeichen (auch keins)"],["_","Genau ein beliebiges Zeichen"],["'muster'","Das Muster steht in Anführungszeichen"]],
+ wann:"Wenn ein Text nur teilweise bekannt ist: „beginnt mit“, „enthält“, „zweiter Buchstabe ist …“.",
+ achtung:"Ohne % oder _ verhält sich LIKE wie =. '_e%' heißt: ein Zeichen, dann e, dann beliebig viel.",
+ bsp:"WHERE NNAME LIKE '_e%'   → Meier, Lehmann, Wendler …",mod:["sql-dql","aufgaben"]},
+{id:"db-between-in",sec:"bed",name:"Bereiche und Listen: BETWEEN und IN",code:true,
+ f:"spalte BETWEEN a AND b\nspalte IN (wert1, wert2, …)",
+ parts:[["BETWEEN a AND b","Gleichwertig zu spalte >= a AND spalte <= b (Grenzen gehören dazu)"],["IN (…)","Gleichwertig zu spalte = wert1 OR spalte = wert2 OR …"]],
+ wann:"Statt langer AND- oder OR-Ketten, z. B. Gehaltsstufen it3 bis it5 oder mehrere Abteilungen.",
+ achtung:"Bei BETWEEN muss der kleinere Wert zuerst stehen.",
+ bsp:"WHERE abt_nr IN ('d11', 'd13') AND pnr BETWEEN 120 AND 130",mod:["sql-dql","aufgaben"]},
+{id:"db-null",sec:"bed",name:"Fehlende Werte: IS NULL",code:true,
+ f:"spalte IS NULL\nspalte IS NOT NULL",
+ parts:[["NULL","Kein Wert vorhanden (unbekannt), nicht 0 und nicht leerer Text"],["IS NULL","Prüft, ob der Wert fehlt"]],
+ wann:"Wenn nach fehlenden Angaben gefragt ist oder sie ausgeschlossen werden sollen.",
+ achtung:"spalte = NULL ist nie wahr. Immer IS NULL schreiben.",
+ bsp:"SELECT * FROM maschine WHERE pnr IS NULL;",mod:["sql-dql","aufgaben"]},
+/* --- JOIN --- */
+{id:"db-join",sec:"join",name:"Tabellen verknüpfen: (INNER) JOIN",code:true,
+ f:"FROM tabelle1 AS a\nJOIN tabelle2 AS b ON a.schluessel = b.schluessel",
+ parts:[["JOIN","Kombiniert Zeilen beider Tabellen, die zusammenpassen"],["ON …","Die Verknüpfungsbedingung: meist Fremdschlüssel = Primärschlüssel"],["a, b","Tabellen-Aliase; Spalten dann als a.spalte ansprechen"]],
+ wann:"Sobald die gesuchten Angaben in mehr als einer Tabelle stehen.",
+ achtung:"Nur Zeilen mit Partner erscheinen. Bei 1:n erscheint die 1-Seite mehrfach (z. B. Wagner mit drei Prämien dreimal).",
+ bsp:"SELECT p.name, g.betrag FROM personal AS p JOIN gehalt AS g ON p.geh_stufe = g.geh_stufe;",mod:["sql-fortgeschritten","aufgaben"]},
+{id:"db-join-mehr",sec:"join",name:"Mehrere JOINs und Self-Join",code:true,
+ f:"FROM t1 JOIN t2 ON t1.x = t2.x\n        JOIN t3 ON t2.y = t3.y\n\nFROM t AS a JOIN t AS b ON a.x = b.x",
+ parts:[["Kette","Für jede weitere Tabelle ein weiteres JOIN … ON"],["Self-Join","Dieselbe Tabelle zweimal mit verschiedenen Aliasen, um Zeilen untereinander zu vergleichen"]],
+ wann:"Wenn der Weg zur gesuchten Angabe über eine Zwischentabelle führt (maschine → personal → abteilung) oder Zeilen einer Tabelle verglichen werden.",
+ achtung:"Bei n Tabellen braucht man n − 1 ON-Bedingungen. Beim Self-Join Paare doppelt vermeiden, z. B. mit a.pnr < b.pnr.",
+ bsp:"FROM maschine m JOIN personal p ON m.pnr = p.pnr JOIN abteilung a ON p.abt_nr = a.abt_nr",mod:["sql-fortgeschritten","aufgaben"]},
+{id:"db-left-join",sec:"join",name:"Auch Zeilen ohne Partner: LEFT / RIGHT / FULL OUTER JOIN",code:true,
+ f:"FROM links LEFT JOIN rechts ON links.x = rechts.x",
+ parts:[["LEFT JOIN","Alle Zeilen der linken Tabelle; fehlt ein Partner, stehen rechts NULL-Werte"],["RIGHT JOIN","Dasselbe für die rechte Tabelle"],["FULL OUTER JOIN","Alle Zeilen beider Seiten (in MySQL über LEFT JOIN UNION RIGHT JOIN nachgebaut)"]],
+ wann:"Bei „auch die ohne …“, „jede Person, auch wenn sie keine Maschine hat“, „mit 0“.",
+ achtung:"Beim Zählen COUNT(rechts.spalte) nehmen, nicht COUNT(*). Sonst zählt die NULL-Zeile als 1.",
+ bsp:"SELECT p.name, COUNT(m.mnr) FROM personal p LEFT JOIN maschine m ON p.pnr = m.pnr GROUP BY p.pnr, p.name;",mod:["sql-fortgeschritten","aufgaben"]},
+/* --- Aggregate --- */
+{id:"db-aggregat",sec:"agg",name:"Aggregatfunktionen",code:true,
+ f:"COUNT(*)  COUNT(spalte)  SUM(spalte)\nAVG(spalte)  MIN(spalte)  MAX(spalte)",
+ parts:[["COUNT(*)","Anzahl Zeilen"],["COUNT(spalte)","Anzahl Werte, die nicht NULL sind"],["SUM, AVG","Summe und Durchschnitt einer Zahlenspalte"],["MIN, MAX","Kleinster und größter Wert"]],
+ wann:"Für „wie viele“, „insgesamt“, „im Durchschnitt“, „höchste“, „niedrigste“.",
+ achtung:"Alle Funktionen außer COUNT(*) übergehen NULL-Werte. Ohne GROUP BY gibt es genau eine Ergebniszeile.",
+ bsp:"SELECT COUNT(*) AS anzahl, AVG(neuwert) FROM maschine;",mod:["sql-fortgeschritten","aufgaben"]},
+{id:"db-group-by",sec:"agg",name:"Gruppieren: GROUP BY",code:true,
+ f:"SELECT gruppenspalte, COUNT(*)\nFROM tabelle\nGROUP BY gruppenspalte;",
+ parts:[["GROUP BY","Bildet eine Gruppe je Wert der Gruppenspalte"],["Aggregat","Wird für jede Gruppe einzeln berechnet"]],
+ wann:"Bei „pro …“, „je …“, „für jede Abteilung“.",
+ achtung:"Jede Spalte im SELECT, die nicht in einer Aggregatfunktion steht, muss auch im GROUP BY stehen.",
+ bsp:"SELECT abt_nr, COUNT(*) FROM personal GROUP BY abt_nr;",mod:["sql-fortgeschritten","aufgaben"]},
+{id:"db-having",sec:"agg",name:"Gruppen filtern: HAVING",code:true,
+ f:"GROUP BY gruppenspalte\nHAVING bedingung_mit_aggregat",
+ parts:[["HAVING","Filtert fertige Gruppen, darf Aggregatfunktionen enthalten"],["WHERE","Filtert einzelne Zeilen vor dem Gruppieren"]],
+ wann:"Wenn die Bedingung von einer Anzahl, Summe oder einem Durchschnitt abhängt: „Abteilungen mit mehr als 3 Mitarbeitern“.",
+ achtung:"Aggregatfunktionen dürfen nie im WHERE stehen. Zeilenbedingungen gehören ins WHERE, Gruppenbedingungen ins HAVING.",
+ bsp:"SELECT abt_nr, COUNT(*) FROM personal GROUP BY abt_nr HAVING COUNT(*) > 3;",mod:["sql-fortgeschritten","aufgaben"]},
+/* --- Unterabfragen und Mengen --- */
+{id:"db-in-sub",sec:"sub",name:"Unterabfrage mit IN",code:true,
+ f:"WHERE spalte IN (SELECT spalte FROM … WHERE …)",
+ parts:[["innere Abfrage","Liefert eine Liste von Werten (eine Spalte)"],["IN","Behält die Zeilen, deren Wert in dieser Liste steht"],["NOT IN","Behält die Zeilen, deren Wert nicht in der Liste steht"]],
+ wann:"Wenn die Bedingung von einer anderen Tabelle abhängt, man deren Spalten aber nicht ausgeben will.",
+ achtung:"Die innere Abfrage darf nur eine Spalte liefern. NOT IN liefert nichts, sobald die Liste ein NULL enthält.",
+ bsp:"SELECT name FROM personal WHERE pnr IN (SELECT pnr FROM maschine WHERE ansch_datum < '2000-01-01');",mod:["sql-fortgeschritten","aufgaben"]},
+{id:"db-exists",sec:"sub",name:"Unterabfrage mit EXISTS (korreliert)",code:true,
+ f:"WHERE [NOT] EXISTS (SELECT * FROM b WHERE b.x = a.x)",
+ parts:[["EXISTS","Wahr, wenn die innere Abfrage mindestens eine Zeile liefert"],["b.x = a.x","Bezug auf die äußere Abfrage: Die Unterabfrage ist korreliert und läuft für jede äußere Zeile neu"]],
+ wann:"Für „hat mindestens ein …“ bzw. mit NOT EXISTS „hat kein …“.",
+ achtung:"Ohne den Bezug auf die äußere Tabelle ist EXISTS für alle Zeilen gleich (wahr oder falsch).",
+ bsp:"SELECT * FROM personal p WHERE EXISTS (SELECT * FROM kind k WHERE k.pnr = p.pnr);",mod:["sql-fortgeschritten","aufgaben"]},
+{id:"db-any-all",sec:"sub",name:"Vergleich mit Unterabfrage: ANY, ALL und Einzelwert",code:true,
+ f:"WHERE x > (SELECT AVG(…) FROM …)\nWHERE x > ALL (SELECT …)\nWHERE x = ANY (SELECT …)",
+ parts:[["( SELECT … )","Liefert genau einen Wert: dann reicht ein normaler Vergleich"],["ALL","Bedingung gilt für jeden Wert der Liste"],["ANY","Bedingung gilt für mindestens einen Wert"],["= ANY ≙ IN","und <> ALL ≙ NOT IN"]],
+ wann:"Für „mehr als der Durchschnitt“, „größer als alle …“, „größer als irgendein …“.",
+ achtung:"Ein normaler Vergleich (=, >) braucht eine Unterabfrage mit genau einem Ergebniswert.",
+ bsp:"SELECT name FROM maschine WHERE neuwert > (SELECT AVG(neuwert) FROM maschine);",mod:["sql-fortgeschritten","aufgaben"]},
+{id:"db-union",sec:"sub",name:"Mengenoperationen: UNION, EXCEPT, INTERSECT",code:true,
+ f:"SELECT … FROM …\nUNION [ALL] | EXCEPT | INTERSECT\nSELECT … FROM …;",
+ parts:[["UNION","Alle Zeilen aus beiden Ergebnissen, Duplikate entfernt"],["UNION ALL","Wie UNION, Duplikate bleiben"],["EXCEPT","Zeilen des ersten Ergebnisses, die im zweiten fehlen"],["INTERSECT","Zeilen, die in beiden Ergebnissen vorkommen"]],
+ wann:"Wenn zwei Abfragen zu einer Liste zusammengeführt oder verglichen werden sollen.",
+ achtung:"Beide Abfragen brauchen gleich viele Spalten mit passenden Datentypen.",
+ bsp:"SELECT pnr FROM praemie UNION SELECT pnr FROM kind;",mod:["sql-fortgeschritten","aufgaben"]},
+/* --- DDL --- */
+{id:"db-create-table",sec:"ddl",name:"Tabelle anlegen: CREATE TABLE",code:true,
+ f:"CREATE TABLE name (\n  spalte1 TYP NOT NULL,\n  spalte2 TYP UNIQUE,\n  spalte3 TYP,\n  PRIMARY KEY (spalte1),\n  FOREIGN KEY (spalte3) REFERENCES andere(spalte)\n    ON DELETE CASCADE | SET NULL\n);",
+ parts:[["TYP","Datentyp der Spalte, z. B. INT, VARCHAR(30), DECIMAL(8,2), DATE"],["NOT NULL","Wert muss immer angegeben werden"],["UNIQUE","Kein Wert darf doppelt vorkommen"],["PRIMARY KEY","Eindeutiger Schlüssel der Tabelle (automatisch NOT NULL)"],["FOREIGN KEY … REFERENCES","Verweis auf den Schlüssel einer anderen Tabelle"],["ON DELETE CASCADE","Beim Löschen der Zeile in der anderen Tabelle werden die abhängigen Zeilen mitgelöscht"],["ON DELETE SET NULL","Statt zu löschen wird der Fremdschlüssel auf NULL gesetzt"]],
+ wann:"Für jede neue Tabelle, z. B. Aufgabe 5a der Musterklausur.",
+ achtung:"Die Tabelle, auf die ein Fremdschlüssel zeigt, muss zuerst angelegt werden.",
+ bsp:"CREATE TABLE kind (pnr INT, k_vorname VARCHAR(20), FOREIGN KEY (pnr) REFERENCES personal(pnr));",mod:["sql-ddl","aufgaben"]},
+{id:"db-typen",sec:"ddl",name:"Datentypen",code:true,
+ f:"INT  DECIMAL(p,s)  VARCHAR(n)  CHAR(n)  DATE",
+ parts:[["INT","Ganze Zahl"],["DECIMAL(p,s)","Kommazahl mit p Stellen insgesamt, davon s nach dem Komma, ohne Rundungsfehler (Geld)"],["VARCHAR(n)","Text mit höchstens n Zeichen, so lang wie nötig"],["CHAR(n)","Text mit fester Länge n"],["DATE","Datum ohne Uhrzeit, Schreibweise 'JJJJ-MM-TT'"]],
+ wann:"Beim Anlegen jeder Spalte.",
+ achtung:"Geldbeträge mit Cent: DECIMAL(8,2), nicht INT. DATE enthält keine Uhrzeit.",
+ bsp:"betrag DECIMAL(8,2), ansch_datum DATE, name VARCHAR(30)",mod:["sql-ddl","aufgaben"]},
+{id:"db-alter",sec:"ddl",name:"Tabelle ändern oder löschen: ALTER / DROP TABLE",code:true,
+ f:"ALTER TABLE name ADD spalte TYP;\nALTER TABLE name DROP spalte;\nDROP TABLE name;",
+ parts:[["ADD","Neue Spalte anhängen"],["DROP spalte","Spalte entfernen"],["DROP TABLE","Löscht die ganze Tabelle samt Inhalt"]],
+ wann:"Wenn sich die Struktur einer bestehenden Tabelle ändern soll.",
+ achtung:"DROP TABLE ist endgültig. Inhalte löscht man dagegen mit DELETE, die Tabelle bleibt.",
+ bsp:"ALTER TABLE personal ADD plz INT;",mod:["sql-ddl","aufgaben"]},
+{id:"db-index",sec:"ddl",name:"Index",code:true,
+ f:"CREATE INDEX indexname ON tabelle(spalte);\nDROP INDEX indexname ON tabelle;",
+ parts:[["Index","Zusätzliche Suchstruktur, wie das Register eines Buches"],["spalte","Spalte, nach der oft gesucht, sortiert oder verknüpft wird"]],
+ wann:"Bei großen Tabellen und Spalten, die häufig in WHERE, JOIN oder ORDER BY vorkommen.",
+ achtung:"Ein Index kostet Speicher und verlangsamt INSERT, UPDATE und DELETE, weil er mitgepflegt wird.",
+ bsp:"CREATE INDEX personal_name ON personal(name);",mod:["sql-ddl","lernen"]},
+{id:"db-trigger",sec:"ddl",name:"Trigger",code:true,
+ f:"CREATE TRIGGER name\nBEFORE | AFTER  INSERT | UPDATE | DELETE ON tabelle\nFOR EACH ROW\n  anweisung;",
+ parts:[["Ereignis","INSERT, UPDATE oder DELETE auf einer Tabelle"],["Zeitpunkt","BEFORE (vorher) oder AFTER (nachher)"],["FOR EACH ROW","Läuft für jede betroffene Zeile einzeln"],["OLD. / NEW.","Werte der Zeile vor bzw. nach der Änderung"]],
+ wann:"Wenn bei einer Änderung automatisch etwas Weiteres passieren soll, z. B. abhängige Daten aufräumen oder protokollieren.",
+ achtung:"Ein Trigger läuft unsichtbar mit. Was er tut, sollte fachlich sinnvoll sein (Maschinen löschen, nur weil ein Mitarbeiter geht, ist es nicht).",
+ bsp:"CREATE TRIGGER praemie_aufraeumen AFTER DELETE ON personal FOR EACH ROW DELETE FROM praemie WHERE praemie.pnr = OLD.pnr;",mod:["sql-ddl","lernen"]},
+/* --- DML --- */
+{id:"db-insert",sec:"dml",name:"Zeilen einfügen: INSERT",code:true,
+ f:"INSERT INTO tabelle (spalte1, spalte2)\nVALUES (wert1, wert2);",
+ parts:[["(spalte1, …)","Welche Spalten befüllt werden"],["VALUES (…)","Die Werte in derselben Reihenfolge"]],
+ wann:"Wenn neue Datensätze in eine Tabelle sollen.",
+ achtung:"Texte und Datumswerte in Anführungszeichen. Fremdschlüssel müssen auf einen vorhandenen Datensatz zeigen.",
+ bsp:"INSERT INTO abteilung (abt_nr, name) VALUES ('d16', 'Einkauf');",mod:["sql-ddl","aufgaben"]},
+{id:"db-update",sec:"dml",name:"Werte ändern: UPDATE",code:true,
+ f:"UPDATE tabelle\nSET spalte = neuer_wert\nWHERE bedingung;",
+ parts:[["SET","Welche Spalte welchen neuen Wert bekommt (auch berechnet, z. B. betrag * 1.03)"],["WHERE","Welche Zeilen geändert werden"]],
+ wann:"Wenn bestehende Datensätze geändert werden sollen.",
+ achtung:"Ohne WHERE ändert UPDATE jede Zeile der Tabelle.",
+ bsp:"UPDATE personal SET krankenkasse = 'tkk' WHERE pnr = 123;",mod:["sql-ddl","aufgaben"]},
+{id:"db-delete",sec:"dml",name:"Zeilen löschen: DELETE",code:true,
+ f:"DELETE FROM tabelle\nWHERE bedingung;",
+ parts:[["DELETE FROM","Löscht Zeilen, die Tabelle selbst bleibt bestehen"],["WHERE","Welche Zeilen gelöscht werden"]],
+ wann:"Wenn Datensätze entfernt werden sollen.",
+ achtung:"Ohne WHERE werden alle Zeilen gelöscht. Verweisen andere Tabellen per Fremdschlüssel darauf, greift deren ON-DELETE-Regel.",
+ bsp:"DELETE FROM praemie WHERE pnr = 227;",mod:["sql-ddl","aufgaben"]},
+/* --- ER → Tabellen --- */
+{id:"db-schluessel",sec:"er",name:"Schlüsselbegriffe",
+ f:"Superschlüssel ⊇ Schlüsselkandidat → Primärschlüssel<br>Fremdschlüssel → Primärschlüssel einer anderen Tabelle",
+ parts:[["Superschlüssel","Attributmenge, die jede Zeile eindeutig bestimmt"],["Schlüsselkandidat","Minimaler Superschlüssel: Kein Attribut kann weggelassen werden"],["Primärschlüssel","Der ausgewählte Schlüsselkandidat (unterstrichen)"],["Fremdschlüssel","Spalte, die auf den Primärschlüssel einer anderen Tabelle verweist"]],
+ wann:"Beim Aufschreiben jeder Tabelle und beim Bestimmen von Schlüsseln.",
+ achtung:"Ein Schlüssel muss für alle denkbaren Daten eindeutig sein, nicht nur für die gerade vorhandenen.",
+ bsp:"personal(<u>pnr</u>, name, …, abt_nr → abteilung)",mod:["relational","lernen"]},
+{id:"db-1n",sec:"er",name:"1:n-Beziehung → Fremdschlüssel",
+ f:"A 1 — n B  ⇒  B(…, schluessel_A → A)",
+ parts:[["1-Seite","Die Entity, von der es pro Beziehung genau eine gibt"],["n-Seite","Bekommt den Schlüssel der 1-Seite als Fremdschlüssel"]],
+ wann:"Bei jeder 1:n-Beziehung im ER-Diagramm.",
+ achtung:"Keine eigene Tabelle nötig. Attribute der Beziehung wandern mit auf die n-Seite.",
+ bsp:"Abteilung 1 — n Personal ⇒ personal(…, abt_nr → abteilung)",mod:["relational","aufgaben"]},
+{id:"db-nm",sec:"er",name:"n:m-Beziehung → eigene Tabelle",
+ f:"A n — m B  ⇒  AB(<u>schluessel_A → A, schluessel_B → B</u>, beziehungsattribute)",
+ parts:[["AB","Neue Beziehungstabelle"],["Primärschlüssel","Beide Fremdschlüssel zusammen"],["Beziehungsattribute","Attribute an der Raute, z. B. Eintrittsdatum"]],
+ wann:"Bei jeder n:m-Beziehung.",
+ achtung:"Aus zwei Entities mit n:m entstehen drei Tabellen.",
+ bsp:"Student n — m Vorlesung ⇒ hoert(<u>MtNr, VlNr</u>)",mod:["relational","aufgaben"]},
+{id:"db-11",sec:"er",name:"1:1-Beziehung",
+ f:"A 1 — 1 B  ⇒  A(…, schluessel_B → B)  oder  B(…, schluessel_A → A)",
+ parts:[["Fremdschlüssel","Kommt in eine der beiden Tabellen, am besten auf die Seite, die immer einen Partner hat"]],
+ wann:"Bei 1:1-Beziehungen wie Verein — Präsident.",
+ achtung:"Der Fremdschlüssel sollte UNIQUE sein, sonst wird daraus eine 1:n-Beziehung.",
+ bsp:"Verein(…, PraesidentID → Person)",mod:["relational","aufgaben"]},
+{id:"db-weak",sec:"er",name:"Weak Entity",
+ f:"W(<u>schluessel_Owner → Owner, teilschluessel</u>, …)",
+ parts:[["Owner","Die Entity, ohne die die Weak Entity nicht existiert"],["Teilschlüssel","Unterscheidet die Weak Entities eines Owners, z. B. Abteilungsname im Verein"]],
+ wann:"Bei Entities mit doppeltem Rahmen im Chen-Diagramm.",
+ achtung:"Der Schlüssel allein (ohne Owner) reicht nicht, erst zusammen ist er eindeutig.",
+ bsp:"Abteilung(<u>VereinID, Name</u>, AnzahlMitglieder)",mod:["relational","aufgaben"]},
+{id:"db-isa",sec:"er",name:"Generalisierung (IS-A)",
+ f:"Unter(<u>schluessel_Ober → Ober</u>, eigene attribute)",
+ parts:[["Obertyp","Allgemeine Entity mit den gemeinsamen Attributen"],["Untertyp","Spezialfall; erbt den Schlüssel, der zugleich Primär- und Fremdschlüssel ist"]],
+ wann:"Wenn manche Attribute nur für einen Teil der Entities gelten (Rollenspiel, Dozent).",
+ achtung:"Gemeinsame Attribute nur im Obertyp speichern, nicht doppelt.",
+ bsp:"DOZENT(<u>PIN → MITARBEITER</u>, FACHSCHAFT_ID)",mod:["relational","aufgaben"]},
+/* --- Normalisierung --- */
+{id:"db-fd",sec:"norm",name:"Funktionale Abhängigkeit",
+ f:"X → Y",
+ parts:[["X","Bestimmende Attribute (linke Seite)"],["Y","Abhängige Attribute (rechte Seite)"],["X → Y","Gleiche X-Werte haben immer gleiche Y-Werte"]],
+ wann:"Grundlage für Schlüssel und Normalformen.",
+ achtung:"Ein einziges Gegenbeispiel in den Daten widerlegt eine Abhängigkeit (zwei Meier mit verschiedener pnr ⇒ name → pnr gilt nicht). Bestätigen kann man sie nur über die Bedeutung der Daten.",
+ bsp:"geh_stufe → betrag",mod:["normalisierung","lernen"]},
+{id:"db-huelle",sec:"norm",name:"Attributhülle X⁺",
+ f:"X⁺ = alle Attribute, die aus X folgen",
+ parts:[["Start","X⁺ := X"],["Wiederholen","Gibt es eine Abhängigkeit L → R mit L ⊆ X⁺, nimm R dazu"],["Ende","Wenn nichts mehr dazukommt"]],
+ wann:"Um zu prüfen, ob eine Attributmenge ein Schlüssel ist.",
+ achtung:"Eine Abhängigkeit darf erst angewendet werden, wenn ihre ganze linke Seite in der Hülle ist.",
+ bsp:"C → A, A → D: {C}⁺ = {C, A, D}",mod:["normalisierung","aufgaben"]},
+{id:"db-kandidat",sec:"norm",name:"Schlüsselkandidaten bestimmen",
+ f:"K ist Schlüsselkandidat ⇔ K⁺ = alle Attribute und K ist minimal",
+ parts:[["K⁺ = alle","K bestimmt die ganze Relation (Superschlüssel)"],["minimal","Lässt man ein Attribut weg, reicht es nicht mehr"],["Trick","Attribute, die nie rechts stehen, gehören in jeden Schlüssel"]],
+ wann:"Bei Aufgaben wie „Bestimmen Sie alle Schlüsselkandidaten“.",
+ achtung:"Begründen, warum es keine weiteren gibt.",
+ bsp:"R(A, B, C, D, E): B, C nie rechts, {B, C}⁺ = alle ⇒ einziger Kandidat {B, C}",mod:["normalisierung","aufgaben"]},
+{id:"db-normalformen",sec:"norm",name:"1., 2. und 3. Normalform",
+ f:"1NF: nur atomare Werte<br>2NF: 1NF + kein Nichtschlüsselattribut hängt von einem Teil eines Schlüssels ab<br>3NF: 2NF + kein Nichtschlüsselattribut hängt transitiv vom Schlüssel ab",
+ parts:[["atomar","Jede Zelle enthält genau einen Wert, keine Liste"],["Teil eines Schlüssels","Nur möglich bei zusammengesetzten Schlüsseln"],["transitiv","Schlüssel → Nichtschlüssel → Nichtschlüssel"]],
+ wann:"Bei „In welcher Normalform ist die Relation?“ jede Stufe einzeln prüfen und begründen.",
+ achtung:"Ein einspaltiger Schlüssel kann die 2NF nicht verletzen.",
+ bsp:"Student(MtNr, Name, StgNr, Studiengang): MtNr → StgNr → Studiengang ⇒ 2NF, aber nicht 3NF",mod:["normalisierung","aufgaben"]},
+{id:"db-zerlegung",sec:"norm",name:"Zerlegen in die 3NF",
+ f:"Für jede störende Abhängigkeit X → Y: neue Relation (X, Y), Y aus der alten entfernen",
+ parts:[["X","Wird Schlüssel der neuen Relation und bleibt als Fremdschlüssel in der alten"],["Y","Zieht in die neue Relation um"]],
+ wann:"Bei „Bringen Sie die Relation in die 3NF“.",
+ achtung:"Keine Abhängigkeit darf verloren gehen, und der ursprüngliche Schlüssel muss in einer Relation erhalten bleiben.",
+ bsp:"R1(B, C, E) · R2(C, A) · R3(E, A) · R4(A, D)",mod:["normalisierung","aufgaben"]},
+{id:"db-anomalien",sec:"norm",name:"Anomalien",
+ f:"Update · Insert · Delete",
+ parts:[["Update-Anomalie","Eine Angabe steht mehrfach und muss überall geändert werden"],["Insert-Anomalie","Etwas lässt sich nicht speichern, ohne fehlende andere Daten mitzuspeichern"],["Delete-Anomalie","Beim Löschen gehen ungewollt andere Informationen verloren"]],
+ wann:"Zur Begründung, warum eine Tabelle zerlegt werden sollte.",
+ achtung:"Ursache ist Redundanz, also nicht normalisierte Tabellen.",
+ bsp:"Letzter Student eines Studiengangs gelöscht ⇒ Studiengang weg (Delete-Anomalie)",mod:["normalisierung","lernen"]}
+];
+/* Regeln für SQL-Zeilen (in Lösungen) und Formel-Kästen der Datenbank-Seiten */
+const FS_RULES_DB=[
+ [/CREATE TRIGGER|FOR EACH ROW|\bOLD\.|\bNEW\./i,"db-trigger"],
+ [/CREATE INDEX|DROP INDEX/i,"db-index"],
+ [/ALTER TABLE|DROP TABLE/i,"db-alter"],
+ [/CREATE TABLE|PRIMARY KEY|FOREIGN KEY|REFERENCES|ON DELETE|NOT NULL|\bUNIQUE\b/i,"db-create-table"],
+ [/^\s*(INT|DECIMAL|VARCHAR|CHAR|DATE)\b|^\s*\w+\s+(INT|DECIMAL\(|VARCHAR\(|CHAR\(|DATE)\b/i,"db-typen"],
+ [/^\s*INSERT INTO|^\s*VALUES\b/i,"db-insert"],
+ [/^\s*UPDATE\b|^\s*SET\b/i,"db-update"],
+ [/^\s*DELETE FROM/i,"db-delete"],
+ [/\bUNION\b|\bEXCEPT\b|\bINTERSECT\b/i,"db-union"],
+ [/\bEXISTS\s*\(/i,"db-exists"],
+ [/\b(ANY|ALL)\s*\(/i,"db-any-all"],
+ [/\bIN\s*\(\s*SELECT/i,"db-in-sub"],
+ [/[<>=]\s*\(\s*SELECT/i,"db-any-all"],
+ [/\b(LEFT|RIGHT|FULL)(\s+OUTER)?\s+JOIN/i,"db-left-join"],
+ [/\bJOIN\b/i,"db-join"],
+ [/^\s*HAVING\b/i,"db-having"],
+ [/^\s*GROUP BY\b/i,"db-group-by"],
+ [/\b(COUNT|SUM|AVG|MIN|MAX)\s*\(/i,"db-aggregat"],
+ [/\bLIKE\b/i,"db-like"],
+ [/\bBETWEEN\b|\bIN\s*\(/i,"db-between-in"],
+ [/\bIS\s+(NOT\s+)?NULL\b/i,"db-null"],
+ [/YEAR\(|CURDATE\(/i,"db-datum"],
+ [/^\s*ORDER BY\b/i,"db-order"],
+ [/SELECT\s+DISTINCT/i,"db-distinct"],
+ [/\bAS\s+\w+|[\w)]\s*[*\/+]\s*[\w(]|\w\s+-\s+\w/i,"db-rechnen"],
+ [/^\s*WHERE\b|^\s*(AND|OR|NOT)\b/i,"db-where"],
+ [/^\s*(SELECT|FROM)\b/i,"db-select"],
+ [/⁺/,"db-huelle"],
+ [/[A-Za-z)}]\s*→\s*[A-Za-z({]/,"db-fd"]
+];
+function fsMatchDB(line){ for(const [re,id] of FS_RULES_DB) if(re.test(line)) return id; return null; }
+
+const FS_SETS={
+  stat:{secs:FS_SECS,list:FORMELN,lead:"Alle Formeln der Induktiven Statistik, jede mit ihren Bestandteilen, wann du sie brauchst und einem Beispiel aus den Aufgaben. Tippst du in einer Lösung auf eine Formel, landest du direkt hier.",ph:"Suchen, z. B. Bayes, t-Test, Varianz"},
+  db:{secs:FS_SECS_DB,list:FORMELN_DB,lead:"Alle SQL-Bausteine und Regeln aus Datenbanken, jeweils mit ihren Bestandteilen, wann du sie brauchst und einem Beispiel aus der Firmen-DB. Tippst du in einer Lösung auf eine SQL-Zeile, landest du direkt hier.",ph:"Suchen, z. B. JOIN, HAVING, 3NF"}};
+const FS_BY=Object.fromEntries([...FORMELN,...FORMELN_DB].map(f=>[f.id,f]));
+const fsSubj=id=>FORMELN_DB.some(f=>f.id===id)?"db":"stat";
+/* Regeln für die schrittweise Schreibweise (mit Leerzeichen); sie gelten vor den älteren Regeln */
+FS_RULES.unshift(
+ [/^P\([^)]+ \| [^)]+\) = \(?[\d,\/]+\)? \/ [\d,]+ = |· P\([^)]*\) \/ P\(/,"bayes"],
+ [/^P\([^)]+ \| [^)]+\) = [\d.,]+ \/ [\d.,]+ = /,"bedingt"],
+ [/^P\([^)]*∩[^)]*\) = P\([^)]*\|[^)]*\) · P\(/,"multiplikation"],
+ [/^P\([^)]*∩[^)]*\) = [\d.,]+ \/ [\d.,]+ = |^π = [\d.,]+ \/ [\d.,]+ = |^P\(\w[₁₂₃]?\) = \d+\/\d+, P\(/,"laplace"],
+ [/^P\([^)∩|]+\) · P\([^)∩|]+\) = /,"unabhaengig"],
+ [/^P\([^|()]+\) = [\d,\/]+ · [\d,\/]+ \+ [\d,\/]+ · [\d,\/]+/,"totale"],
+ [/^P\(− \||= 1 − P\([^)]*\) = 1 − |^P\(X [≥>] \d+\) = 1 − /,"komplement"]
+);
+const fsPageSubj=r=>r.subj&&FS_SETS[r.subj]?r.subj:(r.f&&FS_BY[r.f]?fsSubj(r.f):activeTreeId());
+/* Verweise unter der Überschrift einer Heftseite */
+const HEFT_F={
+  db:{4:["db-schluessel"],5:["db-1n","db-nm","db-11"],6:["db-isa","db-weak"],7:["db-1n","db-nm","db-weak"],8:["db-schluessel","db-isa"],9:["db-1n","db-nm"],10:["db-schluessel"],11:["db-nm"],12:["db-1n","db-11","db-isa","db-weak"],13:["db-1n","db-nm","db-isa"],14:["db-anomalien"],15:["db-fd"],16:["db-huelle","db-kandidat"],17:["db-normalformen"],18:["db-normalformen","db-zerlegung"],19:["db-select"],20:["db-select","db-where"],21:["db-where"],22:["db-where","db-between-in","db-datum"],23:["db-like","db-null"],24:["db-rechnen","db-order","db-datum"],25:["db-distinct","db-aggregat"],26:["db-group-by","db-having"],27:["db-join"],28:["db-join-mehr","db-distinct"],29:["db-left-join"],30:["db-union","db-left-join"],31:["db-in-sub","db-exists","db-any-all"],32:["db-create-table","db-typen","db-alter"],33:["db-create-table","db-alter"],34:["db-insert","db-update","db-delete"],35:["db-index"],36:["db-trigger"],37:["db-join"],38:["db-like","db-distinct","db-left-join","db-group-by"],39:["db-in-sub","db-aggregat","db-order","db-union"],40:["db-create-table","db-typen"]},
+  stat:{2:["komplement","addition","laplace"],3:["bedingt","multiplikation","unabhaengig"],4:["totale","bayes"],5:["erwartungswert","varianz","gleichverteilung"],6:["binomial","hypergeometrisch","poisson"],7:["standardisierung","phi-symmetrie","z-quantile"],8:["faustregeln","normal-approx","stetigkeitskorrektur"],10:["se-mittel","endlichkeit","z-mittel","t-verteilung"],11:["se-anteil","stichprobenvarianz","chi2-varianz","chi2-verteilung"],12:["ml"],13:["ki-mu-z","ki-mu-t"],14:["ki-anteil","ki-varianz","stichprobenumfang"],15:["hypothesen"],16:["test-mu-z","test-mu-t","kritischer-wert"],17:["test-anteil","test-varianz"],18:["fehler2","n-alpha-beta"],19:["chi2-statistik","chi2-fg","p-wert"],20:["chi2-erwartet","chi2-statistik","chi2-fg"],21:["hypothesen","p-wert"]}};
+function fsLinks(hid,n){
+  const ids=((HEFT_F[hid]||{})[n]||[]).filter(id=>FS_BY[id]); if(!ids.length) return "";
+  return `<p class="hp-f"><span>Formelsammlung:</span>${ids.map(id=>`<a class="fz fz-chip" href="#formel-${id}" data-f="${id}">${esc(fsTxt(FS_BY[id].name).split(": ").pop())}</a>`).join("")}</p>`;
+}
 const fsTxt=h=>String(h).replace(/<br\s*\/?>/g," ").replace(/<[^>]+>/g,"");
 const fsNorm=s=>fsTxt(s).toLowerCase().replace(/\s+/g," ");
 function fsCard(f){
   const m=MODULES.find(x=>x.id===f.mod[0]);
   return `<article class="fs-card" id="fz-${f.id}" tabindex="-1" data-q="${esc(fsNorm([f.name,f.f,f.wann,...f.parts.flat()].join(" ")))}">
     <h3>${f.name}</h3>
-    <div class="formel fs-f">${f.f}</div>
+    ${f.code?`<pre class="fs-code">${esc(f.f)}</pre>`:`<div class="formel fs-f">${f.f}</div>`}
     <h4>Bestandteile</h4>
     <dl class="fs-parts">${f.parts.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
     <p><b>Wann?</b> ${f.wann}</p>
@@ -6357,15 +6832,16 @@ function fsCard(f){
     ${m?`<a class="fs-mod" href="#${m.id}-${f.mod[1]}">${f.mod[1]==="aufgaben"?"Passende Aufgaben":"Mehr dazu"}: ${esc(m.title)}</a>`:""}
   </article>`;
 }
-function fsHTML(){
+function fsHTML(subj){
+  const set=FS_SETS[subj]||FS_SETS.stat;
   return `<div class="fs">
     <header class="fs-head">
-      <h1>Formelsammlung</h1>
-      <p class="fs-lead">Alle Formeln der Induktiven Statistik, jede mit ihren Bestandteilen, wann du sie brauchst und einem Beispiel aus den Aufgaben. Tippst du in einer Lösung auf eine Formel, landest du direkt hier.</p>
-      <label class="fs-search"><span class="sr-only">Formel suchen</span><input type="search" class="fs-q" placeholder="Suchen, z. B. Bayes, t-Test, Varianz" autocomplete="off"></label>
-      <nav class="fs-toc" aria-label="Kapitel">${FS_SECS.map(([id,n])=>`<button type="button" data-sec="${id}">${n}</button>`).join("")}</nav>
+      <h1>Formelsammlung ${esc(SUBJ_NAME[subj]||"")}</h1>
+      <p class="fs-lead">${set.lead}</p>
+      <label class="fs-search"><span class="sr-only">Formel suchen</span><input type="search" class="fs-q" placeholder="${set.ph}" autocomplete="off"></label>
+      <nav class="fs-toc" aria-label="Kapitel">${set.secs.map(([id,n])=>`<button type="button" data-sec="${id}">${n}</button>`).join("")}</nav>
     </header>
-    ${FS_SECS.map(([id,n])=>`<section class="fs-sec" id="fs-sec-${id}"><h2>${n}</h2>${FORMELN.filter(f=>f.sec===id).map(fsCard).join("")}</section>`).join("")}
+    ${set.secs.map(([id,n])=>`<section class="fs-sec" id="fs-sec-${id}"><h2>${n}</h2>${set.list.filter(f=>f.sec===id).map(fsCard).join("")}</section>`).join("")}
     <p class="fs-empty" hidden>Keine Formel gefunden. Versuch es mit einem anderen Wort.</p>
   </div>`;
 }
@@ -6399,7 +6875,7 @@ function fsOpen(id){
   if(!layer){ layer=document.createElement("div"); layer.id="fsLayer"; layer.className="fs-layer"; layer.setAttribute("role","dialog"); layer.setAttribute("aria-modal","true"); layer.setAttribute("aria-label","Formelsammlung"); layer.hidden=true; document.body.appendChild(layer); }
   const from=(document.title||"").split("›").pop().trim();
   fsReturnFocus=document.activeElement;
-  layer.innerHTML=`<div class="fs-bar"><button class="fs-back" type="button" aria-label="Zurück zu ${esc(from||"der Seite")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Zurück</span></button><span class="fs-from">${esc(from)}</span></div>`+fsHTML();
+  layer.innerHTML=`<div class="fs-bar"><button class="fs-back" type="button" aria-label="Zurück zu ${esc(from||"der Seite")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Zurück</span></button><span class="fs-from">${esc(from)}</span></div>`+fsHTML(fsSubj(id));
   layer.hidden=false; layer.scrollTop=0;
   layer.querySelector(".fs-back").onclick=()=>fsClose(false);
   fsWire(layer);
@@ -6417,6 +6893,19 @@ addEventListener("popstate",()=>{ if(fsLayerOpen()) fsClose(true); });
 addEventListener("keydown",e=>{ if(e.key==="Escape"&&fsLayerOpen()){ e.stopPropagation(); fsClose(false); } },true);
 /* Formel-Kästen: jede Zeile, die zu einer Formel passt, wird anklickbar */
 function fsEnhance(root){
+  const db=activeTreeId()==="db";
+  if(db) root.querySelectorAll("pre:not([data-fz])").forEach(pre=>{
+    pre.dataset.fz="1";
+    if(pre.closest(".fs-card")) return;
+    let changed=false;
+    const out=pre.innerHTML.split("\n").map(p=>{
+      const t=fsTxt(p).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&").replace(/&#39;/g,"'").replace(/&quot;/g,'"');
+      const id=t.trim()&&fsMatchDB(t); if(!id||!FS_BY[id]) return p;
+      changed=true;
+      return `<span class="fz" data-f="${id}" tabindex="0" role="link" title="Erklärt: ${esc(fsTxt(FS_BY[id].name))}">${p}</span>`;
+    });
+    if(changed) pre.innerHTML=out.join("\n");
+  });
   root.querySelectorAll(".formel:not([data-fz])").forEach(box=>{
     box.dataset.fz="1";
     if(box.closest(".fs-card")) return;
@@ -6424,9 +6913,9 @@ function fsEnhance(root){
     let changed=false;
     const out=parts.map(p=>{
       const t=fsTxt(p).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();
-      const id=t&&fsMatch(t); if(!id||!FS_BY[id]) return p;
+      const fx=p.match(/data-fid="([\w-]+)"/); const id=fx?fx[1]:t&&(db?fsMatchDB(t):fsMatch(t)); if(!id||!FS_BY[id]) return p;
       changed=true;
-      return `<span class="fz" data-f="${id}" tabindex="0" role="link" title="Formel erklärt: ${esc(FS_BY[id].name)}">${p}</span>`;
+      return `<span class="fz" data-f="${id}" tabindex="0" role="link" title="Formel erklärt: ${esc(fsTxt(FS_BY[id].name))}">${p}</span>`;
     });
     if(changed){ box.innerHTML=out.join("<br>"); box.classList.add("has-fz"); }
   });
@@ -6436,14 +6925,15 @@ new MutationObserver(()=>{ if(fsQueued) return; fsQueued=true; setTimeout(()=>{ 
   .observe(document.querySelector("main"),{childList:true,subtree:true});
 function fsActivate(z){
   const id=z.dataset.f;
-  if(document.body.dataset.page==="formeln"){ fsGo(view,id); return; }
+  if(document.body.dataset.page==="formeln"&&view.querySelector("#fz-"+CSS.escape(id))){ fsGo(view,id); return; }
   fsOpen(id);
 }
 document.addEventListener("click",e=>{ const z=e.target.closest&&e.target.closest(".fz[data-f]"); if(!z) return; if(getSelection&&String(getSelection()).length>2) return; e.preventDefault(); fsActivate(z); });
 document.addEventListener("keydown",e=>{ if(e.key!=="Enter"&&e.key!==" ") return; const z=e.target.closest&&e.target.closest(".fz[data-f]"); if(!z) return; e.preventDefault(); fsActivate(z); });
 function renderFormeln(r){
-  crumb.innerHTML=`${SUBJ_NAME.stat} › <b>Formelsammlung</b>`; view.style.removeProperty("--g");
-  view.innerHTML=`<div class="fs-page">${fsHTML()}</div>`;
+  const subj=fsPageSubj(r);
+  crumb.innerHTML=`${SUBJ_NAME[subj]} › <b>Formelsammlung</b>`; view.style.removeProperty("--g");
+  view.innerHTML=`<div class="fs-page">${fsHTML(subj)}</div>`;
   fsWire(view);
   if(r.f) setTimeout(()=>fsGo(view,r.f),0);
 }
@@ -6452,7 +6942,7 @@ function route(){
   const navFocus=document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#side,#crumb");
   const r=parseHash();
   if(fsLayerOpen()) fsClose(true);
-  if(r.page==="formeln" && activeTreeId()!=="stat"){ S.settings.activeTree="stat"; persist(); TREE=null; vb=null; vbFitted=false; }
+  if(r.page==="formeln"){ const fsj=fsPageSubj(r); if(fsj!==activeTreeId()){ S.settings.activeTree=fsj; persist(); TREE=null; vb=null; vbFitted=false; } }
   if(r.m && (r.m.subj||"db")!==activeTreeId()){ S.settings.activeTree=r.m.subj||"db"; persist(); TREE=null; vb=null; vbFitted=false; }
   if(lastPage==="tests" && r.page!=="tests") markLeft();
   lastPage=r.m?"modul":r.page;
