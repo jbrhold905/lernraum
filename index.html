@@ -885,6 +885,48 @@ pre.sql{background:#f4efe3;color:#2a2118;border-left:3px solid #b9ab94;padding:1
 .formel{background:#f4efe3;color:#2a2118;border-left:3px solid #b9ab94;padding:9px 14px;border-radius:6px;margin:10px 0;font:15px/1.75 "Cambria Math","STIX Two Math","Cambria",Georgia,serif;overflow-x:auto}
 .antwort{margin:10px 0 2px;padding:8px 12px;border-radius:6px;background:#eef4e4;border-left:3px solid #4c7a2c;font-size:14px;line-height:1.5}
 [data-mode="dark"] .formel{background:#2a2620;color:#efe7d8;border-left-color:#7d705c}
+/* Formelsammlung */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.fz{cursor:pointer;border-radius:4px;text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:4px;transition:background-color .15s}
+.fz:hover,.fz:focus-visible{background:color-mix(in srgb,currentColor 10%,transparent);text-decoration-style:solid;outline:none}
+.fz:focus-visible{box-shadow:0 0 0 2px var(--accent)}
+.fs-layer{position:fixed;inset:0;z-index:60;background:var(--bg-grad,var(--bg));background-color:var(--bg);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html:has(.fs-layer:not([hidden])){overflow:hidden}
+.fs-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top,0px)) 16px 10px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.fs-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 10px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--fg);font:inherit;font-weight:600;cursor:pointer}
+.fs-back:hover{background:var(--surface-2)}
+.fs-back svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fs-from{color:var(--muted);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.fs{max-width:820px;margin:0 auto;padding:16px 16px 48px}
+.fs-page .fs{padding-top:4px}
+.fs-head h1{margin:.2em 0 .3em}
+.fs-lead{color:var(--muted);margin:0 0 14px;max-width:62ch}
+.fs-search{display:block}
+.fs-q{width:100%;box-sizing:border-box;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);color:var(--fg);font:inherit;font-size:16px}
+.fs-toc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.fs-toc button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.fs-toc button:hover{border-color:var(--line-strong);background:var(--surface-2)}
+.fs-sec{scroll-margin-top:calc(var(--topbar-h,60px) + 12px)}
+.fs-layer .fs-sec,.fs-layer .fs-card{scroll-margin-top:80px}
+.fs-sec h2{margin:30px 0 10px;font-size:1.2rem}
+.fs-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px;scroll-margin-top:calc(var(--topbar-h,60px) + 12px);box-shadow:var(--shadow)}
+.fs-card:focus{outline:none}
+.fs-card h3{margin:0 0 6px;font-size:1.08rem}
+.fs-card h4{margin:12px 0 4px;font-size:.95rem;color:var(--muted);font-weight:600}
+.fs-card .formel{font-size:17px;margin:8px 0 4px}
+.fs-parts{display:grid;gap:8px;margin:4px 0 10px}
+.fs-parts div{display:grid;grid-template-columns:minmax(96px,max-content) 1fr;gap:14px;align-items:baseline}
+.fs-parts dt{font:600 16px/1.5 "Cambria Math","STIX Two Math","Cambria",Georgia,serif}
+.fs-parts dd{margin:0;line-height:1.5}
+.fs-card p{margin:6px 0;line-height:1.55}
+.fs-num{font-family:"Cambria Math","STIX Two Math","Cambria",Georgia,serif}
+.fs-acht{padding:6px 10px;border-radius:6px;background:var(--warn-soft,var(--surface-2))}
+.fs-mod{display:inline-block;margin-top:8px;font-weight:600;color:var(--fg)}
+.fs-empty{color:var(--muted);text-align:center;margin:30px 0}
+.fs-hit{animation:fsHit 2s ease-out}
+.fs-hit-static{outline:2px solid var(--accent);outline-offset:2px}
+@keyframes fsHit{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}35%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 30%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+@media (max-width:560px){.fs-parts div{grid-template-columns:1fr;gap:0}.fs-card{padding:14px}.fs-from{display:none}}
 [data-mode="dark"] .antwort{background:#24301c;color:#e3ecd8}
 [data-mode="dark"] #panel .merke{background:#24301c;color:#e3ecd8}
 [data-mode="dark"] #panel .fix{background:#3a2220;color:#f3dcd8}
@@ -1349,7 +1391,8 @@ const VERSIONS = [
   {nr:45, date:"2026-12-04", text:"Neuer Avatar: Gesicht, Haare und Kleidung haben jetzt Licht und Schatten und wirken dadurch plastisch. Dein Avatar blinzelt, atmet leicht, schaut zum Mauszeiger und lächelt bei Erfolgen (aus bei „Animationen reduzieren“). Neu zum Anpassen: Gesichtsform, Nase, Ohren, Lippen, Hautunterton, acht weitere Frisuren (z. B. Afro, Braids, Undercut, Man-Bun), Pulli, Rollkragen, Jacke, Beanie, Fischerhut, Haarreif, Schal, Kopfhörer und mehr; jede Farbe auch frei wählbar. Der Baukasten ist neu: große Vorschau, Bereiche als Reiter, jede Auswahl als kleines Bild, Zufall und Rückgängig, auf dem Handy als Vollbild. Gespeicherte Avatare bleiben erhalten."},
   {nr:46, date:"2026-12-04", text:"Neuer Begriffs-Baum: geschwungene Äste mit Licht- und Schattenseite, eine weiche Krone in drei Tönen und Begriffe als Knospen an den Zweigspitzen. Grundlagen sitzen nah am Stamm, schwierige Begriffe außen. Verstandene Knospen leuchten golden, so siehst du deinen Fortschritt auch von weitem. Jede Kategorie hat ein Holzschild am Ast. Von weitem siehst du Äste, Schilder und Knospen, beim Heranzoomen erscheinen die Begriffs-Namen ohne Überlappung. Suchtreffer bleiben in jeder Zoomstufe lesbar. Die Figur am Lagerfeuer trägt jetzt auch die neuen Oberteile, Schal und Kopfhörer."},
   {nr:47, date:"2026-12-04", text:"Der Begriffs-Baum hat wieder seine bewährte Laubkrone und die Begriffs-Schilder wie zuvor, immer sichtbar. Stamm und Äste behalten die neue Form: geschwungen, mit Licht- und Schattenseite und kleinen Nebenzweigen."},
-  {nr:48, date:"2026-12-04", text:"Lebendigere Landschaft: Die Szene füllt jetzt die ganze Fläche, auch auf dem Handy. Ferne Berge und Hügel liegen im Dunst und wirken dadurch tiefer. Der Wind weht in unregelmäßigen Böen, der Nachbarbaum folgt etwas später. Tagsüber ziehen ab und zu Vogelschwärme vorbei, nachts schweben Glühwürmchen um den Baum. Morgens und abends ist das Licht wärmer. Die Figur wechselt zufällig ihre Tätigkeit: Sie schaut in die Ferne, winkt, sieht sich um oder wippt; nachts wärmt sie sich am Feuer, döst ein oder schaut in die Flammen. Bei „Animationen reduzieren“ bleibt alles still."}
+  {nr:48, date:"2026-12-04", text:"Lebendigere Landschaft: Die Szene füllt jetzt die ganze Fläche, auch auf dem Handy. Ferne Berge und Hügel liegen im Dunst und wirken dadurch tiefer. Der Wind weht in unregelmäßigen Böen, der Nachbarbaum folgt etwas später. Tagsüber ziehen ab und zu Vogelschwärme vorbei, nachts schweben Glühwürmchen um den Baum. Morgens und abends ist das Licht wärmer. Die Figur wechselt zufällig ihre Tätigkeit: Sie schaut in die Ferne, winkt, sieht sich um oder wippt; nachts wärmt sie sich am Feuer, döst ein oder schaut in die Flammen. Bei „Animationen reduzieren“ bleibt alles still."},
+  {nr:49, date:"2026-12-04", text:"Neue Formelsammlung für Statistik: Jede Formel ist mit allen Bestandteilen erklärt, dazu wann du sie brauchst und ein Beispiel. Tippst du in einer Lösung auf eine Formel, öffnet sich die passende Erklärung; der Zurück-Pfeil bringt dich genau dorthin zurück, wo du warst. Außerdem wurden alle Aufgaben geprüft: Fehlende Angaben ergänzt (z. B. die Messwerte bei den Zwillingen), unklare Fragen präzisiert, wenig sinnvolle Fragen (etwa „Wie viele Zeilen hat personal?“) durch Fragen zu JOINs und Tabellenverbindungen ersetzt, Erklärungen zu allen Heft-Fragen ergänzt und neue Übungsaufgaben aufgenommen (Poisson, hypergeometrisch, Krabbenbrot, t- und χ²-Verteilung, Bierausschank)."}
 ];
 
 /* =====================================================================
@@ -1546,7 +1589,7 @@ ${TB(["Begriff","Bedeutung"],[["Schlüsselkandidat","minimale Attributmenge, die
  quiz:[
   {q:"Neuer Studiengang ohne Studierende lässt sich nicht speichern – welche Anomalie?", opts:["Insert-Anomalie","Update-Anomalie","Delete-Anomalie"], ok:0, ex:"Der Schlüssel (MtNr) fehlt noch.", src:"Skript · Anomalien"},
   {q:"R1 mit C → A, (B,C) → E, E → A, A → D. Was ist {C}⁺?", opts:["{C, A, D}","{C, A}","{A, B, C, D, E}"], ok:0, ex:"C → A, dann A → D.", src:"Musterklausur · Aufgabe 2"},
-  {q:"Kann eine Tabelle mit einspaltigem Schlüssel die 2NF verletzen?", opts:["Nein","Ja","Nur bei mehr als drei Spalten"], ok:0, ex:"Es gibt keinen echten Teil eines einspaltigen Schlüssels.", src:"Skript · 2NF"}],
+  {q:"Kann eine Tabelle, deren einziger Schlüssel aus einer Spalte besteht, die 2NF verletzen?", opts:["Nein","Ja","Nur bei mehr als drei Spalten"], ok:0, ex:"Es gibt keinen echten Teil eines einspaltigen Schlüssels.", src:"Skript · 2NF"}],
  tasks:[
   {id:"n1", kind:"text", title:"Musterklausur 2: Schlüsselkandidaten", src:"Musterklausur · Aufgabe 2 (5 P)", quote:"R1 = {A, B, C, D, E} mit C → A, (B, C) → E, E → A, A → D. Bestimmen Sie alle Schlüsselkandidaten.", text:"Schreibe den Lösungsweg auf.",
    sol:"B und C stehen nie rechts → in jedem Schlüssel. {B, C}⁺: C → A, A → D, (B, C) → E ⇒ {A, B, C, D, E}. {B, C} ist minimal ({C}⁺ = {C, A, D}). Einziger Schlüsselkandidat: <b>{B, C}</b>.", result:"Ein Schlüsselkandidat: (B, C)."},
@@ -1645,8 +1688,9 @@ ${TB(["Aufgabe","Thema","Punkte","Zeit"],[["1","ER-Diagramm, Tabellen","15","15 
 <div data-timer="60"></div>`, src:"Musterklausur.pdf"},
   {h:"So gehst du vor", html:`<ol><li>Erst alles überfliegen, mit der sicheren Aufgabe beginnen.</li><li>Bei SQL zuerst Tabellen und JOIN-Pfad notieren, dann schreiben.</li><li>Texte in Anführungszeichen, Bedingungen vollständig, COUNT bei LEFT JOIN über die rechte Tabelle.</li><li>Am Ende jede Abfrage gegen die Frage lesen.</li></ol>`, src:"Skript · Strategie"}],
  flash:[
-  {q:"Wie viele Punkte bringt der SQL-Teil?", a:"22 von 55.", src:"Musterklausur.pdf"},
-  {q:"Ab wie viel Prozent ist die Klausur bestanden?", a:"Ab 50 %.", src:"Skript · Organisation"},
+   {q:"Was findet WHERE NNAME LIKE '_e%'?", a:"Alle Nachnamen mit e als zweitem Buchstaben. _ steht für genau ein Zeichen, % für beliebig viele.", src:"Musterklausur.pdf"},
+  {q:"Wie entfernst du Doppelungen, wenn GROUP BY verboten ist?", a:"Mit SELECT DISTINCT.", src:"Musterklausur.pdf"},
+  {q:"Wie erscheinen Dozenten ohne Vorlesung mit 0 in der Zählung?", a:"Mit LEFT JOIN LIEST und COUNT(l.VERANSTALTUNG_ID) statt COUNT(*).", src:"Musterklausur.pdf"},
   {q:"Welche Datenbank nutzt die echte Klausur?", a:"Die Firmen-DB (die Musterklausur nutzt das FH-Abbild).", src:"Musterklausur.pdf"}],
  quiz:[
   {q:"Welche FH-Tabelle verbindet Dozenten mit Veranstaltungen?", opts:["LIEST","BETREUT","PRUEFUNG"], ok:0, ex:"LIEST(PIN, VERANSTALTUNG_ID, Aktuell).", src:"fhw-datenbanken-abbild.pdf"},
@@ -1661,7 +1705,7 @@ ${TB(["Aufgabe","Thema","Punkte","Zeit"],[["1","ER-Diagramm, Tabellen","15","15 
   {id:"k4b", title:"4b: Krankenkassen (3 P)", src:"Musterklausur · 4b", quote:"Geben Sie alle Krankenkassen ohne Doppelung aus. (Group By ist nicht erlaubt)", text:"DISTINCT.", sol:"SELECT DISTINCT k.KK_NAME\nFROM PERSON p\nJOIN KRANKENKASSE k ON p.KRANKENKASSE_ID = k.KRANKENKASSE_ID;", result:"Jede genutzte Krankenkasse einmal."},
   {id:"k4c", title:"4c: Vorlesungen pro Dozent (3 P)", src:"Musterklausur · 4c", quote:"Geben Sie alle Dozenten aus mit der Anzahl der gehaltenen Vorlesungen.", text:"Auch Dozenten mit 0.", sol:"SELECT p.VNAME, p.NNAME, COUNT(l.VERANSTALTUNG_ID) AS anzahl\nFROM DOZENT d\nJOIN PERSON p ON p.PIN = d.PIN\nLEFT JOIN LIEST l ON l.PIN = d.PIN\nGROUP BY p.PIN, p.VNAME, p.NNAME;", result:"Eine Zeile pro Dozent."},
   {id:"k4d", title:"4d: aok und Klausuren ab Semester 3 (4 P)", src:"Musterklausur · 4d", quote:"… von Personen gehalten werden die in der aok versichert sind und mindestens eine Klausur für die Semester 3 und höher gestellt haben. Nutzen Sie den In-Operator mit einer Subquery.", text:"Annahme: „Semester“ ist die Spalte in PRUEFUNG.",
-   sol:"SELECT v.VERANSTALTUNG_BEZ\nFROM VERANSTALTUNG v\nJOIN LIEST l ON l.VERANSTALTUNG_ID = v.VERANSTALTUNG_ID\nWHERE l.PIN IN (SELECT p.PIN FROM PERSON p\n                JOIN KRANKENKASSE k ON k.KRANKENKASSE_ID = p.KRANKENKASSE_ID\n                WHERE k.KK_NAME = 'aok')\n  AND l.PIN IN (SELECT pr.MIT_PIN FROM PRUEFUNG pr\n                WHERE pr.Semester >= 3);", result:"Alle passenden Veranstaltungen."},
+   sol:"SELECT DISTINCT v.VERANSTALTUNG_BEZ\nFROM VERANSTALTUNG v\nJOIN LIEST l ON l.VERANSTALTUNG_ID = v.VERANSTALTUNG_ID\nWHERE l.PIN IN (SELECT p.PIN FROM PERSON p\n                JOIN KRANKENKASSE k ON k.KRANKENKASSE_ID = p.KRANKENKASSE_ID\n                WHERE k.KK_NAME = 'aok')\n  AND l.PIN IN (SELECT pr.MIT_PIN FROM PRUEFUNG pr\n                WHERE pr.Semester >= 3);", result:"Alle passenden Veranstaltungen."},
   {id:"k4e", title:"4e: BAföG-Statistik (3 P)", src:"Musterklausur · 4e", quote:"kleinster Wert, größter Wert, durchschnittlicher Wert", text:"Tabelle STUDENT.", sol:"SELECT MIN(BAFOEG) AS kleinster, MAX(BAFOEG) AS groesster, AVG(BAFOEG) AS durchschnitt\nFROM STUDENT;", result:"1 Zeile."},
   {id:"k4f", title:"4f: alphabetisch (3 P)", src:"Musterklausur · 4f", quote:"Ordnen Sie die Personen alphabetisch erst nach Name, dann nach Vorname.", text:"", sol:"SELECT NNAME, VNAME\nFROM PERSON\nORDER BY NNAME, VNAME;", result:"Alle Personen sortiert."},
   {id:"k4g", title:"4g: SonstMit und Assistenten (3 P)", src:"Musterklausur · 4g", quote:"Geben Sie eine Tabelle aus mit allen SonstMit und Assistenten.", text:"Zwei Gruppen untereinander.", sol:"SELECT p.PIN, p.VNAME, p.NNAME FROM PERSON p JOIN SONST_MIT s ON s.PIN = p.PIN\nUNION\nSELECT p.PIN, p.VNAME, p.NNAME FROM PERSON p JOIN ASSISTENT a ON a.PIN = p.PIN;", result:"Beide Gruppen in einer Liste."},
@@ -1679,13 +1723,17 @@ ${TB(["Aufgabe","Thema","Punkte","Zeit"],[["1","ER-Diagramm, Tabellen","15","15 
   {h:"FH-Abbild: wichtige Tabellen", html:TB(["Tabelle","Spalten"],[["PERSON","PIN, GESCHLECHT, KRANKENKASSE_ID, VNAME, NNAME, GEBDAT"],["KRANKENKASSE","KRANKENKASSE_ID, KK_NAME"],["STUDENT","PIN, FACHRICHTUNG_ID, FACHSEM, VERWSEM, BAFOEG"],["MITARBEITER","PIN, GEHALTSSTUFE_ID, KUERZEL, TITEL"],["DOZENT · SONST_MIT · ASSISTENT","PIN (+ FACHSCHAFT_ID bzw. AUFGABE_ID)"],["LIEST","PIN, VERANSTALTUNG_ID, Aktuell"],["VERANSTALTUNG","VERANSTALTUNG_ID, VERANSTTYP_ID, VERANSTALTUNG_BEZ"],["PRUEFUNG","STUDIENLEISTUNG_ID, PIN, Semester, MIT_PIN, TEILNAHME, NOTE"],["GEHALTSSTUFE","GEHALTSSTUFE_ID, GS_KUERZEL, GEHALT, WEIHNACHTSGELD"]])+`<p class="note">Im FH-Abbild ist DATE als „Datum und Uhrzeit“ erklärt – DATE speichert nur das Datum.</p>`, src:"fhw-datenbanken-abbild.pdf"},
   {h:"SQL-Spickzettel", html:PRE("SELECT [DISTINCT] spalten | Aggregate\nFROM tabelle AS t\n  [LEFT] JOIN andere AS a ON t.x = a.x\nWHERE bedingung            -- AND vor OR, Text in ' '\nGROUP BY spalten\nHAVING gruppenbedingung\nORDER BY spalte [ASC|DESC];\n\nLIKE '_e%'   BETWEEN 1 AND 5   IN (…)   IS NULL\nUNION [ALL] · EXCEPT · INTERSECT\nINSERT INTO t (a, b) VALUES (…);\nUPDATE t SET a = … WHERE …;\nDELETE FROM t WHERE …;"), src:"Skript · Kapitel 5"}],
  flash:[
-  {q:"Wie viele Zeilen hat personal?", a:"16.", src:"firma_db.pdf"},
-  {q:"Welche Abteilung hat die meisten Mitarbeiter?", a:"d13 Produktion mit 8.", src:"firma_db.pdf"},
-  {q:"Welche Spalten verbinden personal und gehalt?", a:"personal.geh_stufe = gehalt.geh_stufe.", src:"firma_db.pdf"}],
+   {q:"Welche Spalten verbinden personal und gehalt?", a:"personal.geh_stufe = gehalt.geh_stufe.", src:"firma_db.pdf"},
+  {q:"Über welche Spalte verbindest du personal mit abteilung?", a:"personal.abt_nr = abteilung.abt_nr.", src:"firma_db.pdf"},
+  {q:"Wie kommst du von einer Maschine zum Namen des Verantwortlichen?", a:"JOIN personal ON maschine.pnr = personal.pnr, dann personal.name.", src:"firma_db.pdf"},
+  {q:"Welche Tabellen hängen über pnr an personal?", a:"maschine, praemie und kind. Dort ist pnr jeweils Fremdschlüssel.", src:"firma_db.pdf"},
+  {q:"FH-Abbild: Wie kommst du vom Dozenten zu seinen Veranstaltungen?", a:"DOZENT → LIEST (über PIN) → VERANSTALTUNG (über VERANSTALTUNG_ID).", src:"Musterklausur.pdf"},
+  {q:"FH-Abbild: Wo stehen Vor- und Nachnamen?", a:"Nur in PERSON (VNAME, NNAME). STUDENT, MITARBEITER und DOZENT verweisen über PIN darauf.", src:"Musterklausur.pdf"}],
  quiz:[
-  {q:"Welche Maschine hat den höchsten Neuwert?", opts:["Fraesmaschine (40000)","Drehbank (32000)","Bohrmaschine (31000)"], ok:0, ex:"mnr 3, Neuwert 40000.", src:"firma_db.pdf"},
-  {q:"Wer hat die meisten Prämien-Einträge?", opts:["Wagner (227) mit 3","Hahn (168) mit 2","Ehlert (127) mit 1"], ok:0, ex:"550, 610 und 250.", src:"firma_db.pdf"},
-  {q:"Wie heißt Abteilung d12 in der Datenbank?", opts:["Projektierung","Projektleitung","Planung"], ok:0, ex:"Das Skript schreibt „Projektleitung“ – maßgeblich ist die Datenbank.", src:"firma_db.pdf"}],
+   {q:"Welcher JOIN verbindet personal und gehalt richtig?", opts:["JOIN gehalt g ON p.geh_stufe = g.geh_stufe","JOIN gehalt g ON p.pnr = g.geh_stufe","JOIN gehalt g ON p.abt_nr = g.geh_stufe"], ok:0, ex:"Die gemeinsame Spalte ist geh_stufe. pnr und abt_nr kommen in gehalt nicht vor.", src:"firma_db.pdf"},
+  {q:"Du willst zu jeder Maschine den Abteilungsnamen des Verantwortlichen. Welche Tabellen brauchst du?", opts:["maschine, personal und abteilung","maschine und abteilung","maschine und personal"], ok:0, ex:"maschine kennt nur die pnr. Über personal kommst du zur abt_nr, über abteilung zum Namen.", src:"firma_db.pdf"},
+  {q:"SELECT p.name, pr.p_betrag FROM personal p JOIN praemie pr ON p.pnr = pr.pnr; – Warum steht Wagner dreimal im Ergebnis?", opts:["Wagner hat drei Prämien, der JOIN liefert eine Zeile pro Prämie","Ein JOIN erzeugt immer doppelte Zeilen","Wagner steht dreimal in personal"], ok:0, ex:"personal – praemie ist 1:n. Jede passende Zeile aus praemie ergibt eine eigene Ergebniszeile.", src:"firma_db.pdf"},
+  {q:"FH-Abbild: Wo findest du den Nachnamen eines Dozenten?", opts:["In PERSON.NNAME, verbunden über PIN","In DOZENT.NNAME","In LIEST.NNAME"], ok:0, ex:"DOZENT enthält nur PIN und FACHSCHAFT_ID. Die Namen stehen in PERSON.", src:"Musterklausur.pdf"}],
  tasks:[]}
 };
 /* Zusätzliche Inhalte für „Abfragen (DQL)“: alle Aufgaben aus Arbeitsbogen und Zusatzblatt */
@@ -2043,7 +2091,12 @@ ${SM("In N(10; 25) ist 25 die Varianz, also σ = 5.")}`},
   STX("7","Einsame Landstraße","Im Durchschnitt kommen pro Stunde 6 Autos vorbei.","Y = Autos pro Stunde, X = Abstand zweier Autos in Minuten. (1) Verteilungen? (2) P(Y ≤ 3) und P(X ≤ 30).",`<p>(1) Y ~ Poisson(λ = 6), X ~ Exponential mit λ = 6/60 = 0,1 pro Minute.</p>${SF("(2) P(Y ≤ 3) = e⁻⁶ (1 + 6 + 18 + 36) = 0,1512<br>P(X ≤ 30) = 1 − e^(−0,1 · 30) = 1 − e⁻³ = 0,9502")}${SAS("Mit 15,1 % kommen höchstens 3 Autos pro Stunde; mit 95 % folgt das nächste Auto innerhalb einer halben Stunde.")}`,"0,1512 · 0,9502"),
   STX("8","Normalverteilung mit Tabelle","X sei eine N(10; 25)-verteilte Zufallsvariable.","Bestimme P(X ≤ 15) und P(0 ≤ X ≤ 11).",`<p>σ = √25 = 5.</p>${SF("P(X ≤ 15) = Φ((15 − 10)/5) = Φ(1) = 0,8413<br>P(0 ≤ X ≤ 11) = Φ(0,2) − Φ(−2) = 0,5793 − 0,0228 = 0,5565")}${SAS("X liegt mit 84,1 % höchstens bei 15 und mit 55,7 % zwischen 0 und 11.")}`,"0,8413 · 0,5565"),
   STX("9","Normalverteilungsapproximation","Man bestimme mit und ohne Stetigkeitskorrektur …","(1) X ~ B(64; 0,5): P(X = 32). (2) X ~ P(30): P(26 ≤ X ≤ 34).",`<p>(1) 64 · 0,5 · 0,5 = 16 ≥ 9, μ = 32, σ = 4.</p>${SF("mit Korrektur: Φ(0,5/4) − Φ(−0,5/4) = 0,0995 (exakt 0,0993)<br>ohne Korrektur: P(X = 32) = 0")}<p>(2) λ = 30 ≥ 9, μ = 30, σ = √30 = 5,477.</p>${SF("mit Korrektur: Φ(4,5/5,477) − Φ(−4,5/5,477) = 0,5887<br>ohne: Φ(4/5,477) − Φ(−4/5,477) = 0,5348 (exakt 0,5890)")}${SAS("Mit Stetigkeitskorrektur liegen die Näherungen fast genau auf den exakten Werten.")}`,"0,0995 · 0,5887"),
-  STX("10","Kennzahl mit χ²-Verteilung","X folgt einer χ²-Verteilung mit 10 Freiheitsgraden.","a) P(X ≤ 15) b) P(X ≥ 18) c) P(5 ≤ X ≤ 15) d) Grenzwert, den nur 5 % überschreiten.",`${SF("a) F(15 | 10) = 0,8679<br>b) 1 − F(18 | 10) = 0,0550<br>c) F(15 | 10) − F(5 | 10) = 0,8679 − 0,1088 = 0,7591<br>d) χ²(0,95; 10) = 18,307")}${SAS("86,8 % der Lieferungen sind unauffällig, 5,5 % werden kontrolliert, 75,9 % liegen im normalen Bereich; der Grenzwert ist 18,31.")}`,"0,868 · 0,055 · 0,759 · 18,31")
+  STX("10","Kennzahl mit χ²-Verteilung","X folgt einer χ²-Verteilung mit 10 Freiheitsgraden.","a) P(X ≤ 15) b) P(X ≥ 18) c) P(5 ≤ X ≤ 15) d) Grenzwert, den nur 5 % überschreiten.",`${SF("a) F(15 | 10) = 0,8679<br>b) 1 − F(18 | 10) = 0,0550<br>c) F(15 | 10) − F(5 | 10) = 0,8679 − 0,1088 = 0,7591<br>d) χ²(0,95; 10) = 18,307")}${SAS("X ist mit 86,8 % höchstens 15 und mit 5,5 % mindestens 18. Mit 75,9 % liegt X zwischen 5 und 15. Nur 5 % der Werte liegen über 18,31.")}`,"0,868 · 0,055 · 0,759 · 18,31"),
+  STX("11","Wann ist eine Variable Poisson-verteilt?","Beschreiben Sie anhand eines Beispieles die Voraussetzungen, unter denen eine Variable Poisson-verteilt ist.","",`<p>Beispiel: die Anzahl der Tippfehler auf einer Seite (Aufgabe 5) oder der Autos pro Stunde auf der Landstraße (Aufgabe 7).</p><ul><li>Man zählt Ereignisse in einem festen Bereich: pro Seite, pro Stunde, pro Quadratmeter.</li><li>Die Ereignisse treten unabhängig voneinander auf.</li><li>Die mittlere Rate λ ist im ganzen Bereich gleich.</li><li>In einem sehr kleinen Teilbereich passiert höchstens ein Ereignis; zwei fallen praktisch nie genau zusammen.</li><li>Die Anzahl hat keine feste Obergrenze: 0, 1, 2, …</li></ul>${SF("P(X = x) = λˣ · e^(−λ) / x!, E(X) = Var(X) = λ")}${SAS("Eine Variable ist Poisson-verteilt, wenn sie zählt, wie oft ein seltenes Ereignis unabhängig und mit gleichbleibender Rate in einem festen Bereich eintritt.")}`,"Zählen seltener, unabhängiger Ereignisse mit konstanter Rate λ"),
+  STX("12","Wann ist eine Variable hypergeometrisch verteilt?","In welcher Versuchsanordnung spielt die hypergeometrische Verteilung eine Rolle?","",`<ul><li>Eine endliche Grundgesamtheit mit N Elementen, davon M mit der gesuchten Eigenschaft.</li><li>Man zieht n Elemente <b>ohne Zurücklegen</b>.</li><li>X = Anzahl der gezogenen Elemente mit der Eigenschaft.</li></ul><p>Weil nicht zurückgelegt wird, ändert sich die Trefferwahrscheinlichkeit nach jedem Zug. Beispiele: Lotto (6 aus 49), die mündliche Prüfung (Aufgabe 3), Stichproben aus einer Lieferung.</p>${SF("P(X = x) = (M über x) · (N − M über n − x) / (N über n)")}<p>Ist N ≥ 20n, ändert ein einzelner Zug die Anteile kaum. Dann rechnet man näherungsweise binomial mit π = M/N.</p>${SAS("Die hypergeometrische Verteilung gilt beim Ziehen ohne Zurücklegen aus einer endlichen Grundgesamtheit mit zwei Sorten von Elementen.")}`,"Ziehen ohne Zurücklegen aus N Elementen, davon M Treffer"),
+  STX("13","Krabbenbrot","Das Gewicht einer Nordseekrabbe ist normalverteilt mit Mittelwert 1 g und Standardabweichung 2 g. Für ein Krabbenbrot braucht man 70 Krabben, das Fleisch macht ca. 30 % des Gewichts aus.","Wie groß ist die Wahrscheinlichkeit, dass das Krabbenfleisch auf dem Brot höchstens 20 g wiegt?",`<p>S = Gesamtgewicht der 70 Krabben. Die Gewichte sind unabhängig, also addieren sich Erwartungswerte und Varianzen: E(S) = 70 · 1 = 70 g, Var(S) = 70 · 2² = 280.</p><p>Fleisch = 0,3 · S ≤ 20 ⇔ S ≤ 20/0,3 = 66,67 g.</p>${SF("P(S ≤ 66,67) = Φ((66,67 − 70)/√280) = Φ(−0,20) = 1 − Φ(0,20) = 1 − 0,5793 = 0,4207")}<p class="note">Mit σ = 2 g bei μ = 1 g wären einzelne Krabben sogar negativ schwer. Die Angabe ist also nur ein Rechenbeispiel.</p>${SAS("Mit etwa 42 % Wahrscheinlichkeit wiegt das Krabbenfleisch auf dem Brot höchstens 20 g.")}`,"≈ 0,42"),
+  STX("14","Aktienrenditen mit t-Verteilung","Die Tagesrendite X einer Aktie wird über Y = (X − 0,0007)/0,013 durch eine t-Verteilung mit einem Freiheitsgrad beschrieben.","(1) Wie groß ist die Wahrscheinlichkeit für eine Rendite größer als 0,04? (2) Wie groß wäre sie, wenn X normalverteilt wäre?",`${SF("y = (0,04 − 0,0007)/0,013 = 3,023<br>P(X > 0,04) = P(Y > 3,023) = 0,5 − arctan(3,023)/π = 0,1017")}<p>Bei einem Freiheitsgrad gilt F(y) = 0,5 + arctan(y)/π. In der t-Tabelle liegt 3,023 zwischen t(0,875; 1) = 2,414 und t(0,9; 1) = 3,078, also ist P etwas mehr als 0,10.</p><p>(2) X ~ N(0,0007; 0,013²):</p>${SF("P(X > 0,04) = 1 − Φ(3,02) = 1 − 0,99874 = 0,0013")}${SFIX("Im Übungsblatt steht für die Normalverteilung μ = 0,00007. Gemeint ist vermutlich derselbe Wert wie in der Transformation, 0,0007. Mit 0,00007 ergibt sich z = 3,07 und P = 0,0011; an der Aussage ändert das nichts.")}${SAS("Mit der t-Verteilung liegt die Rendite an etwa 10 % der Tage über 4 %, mit der Normalverteilung nur an etwa 0,13 % der Tage. Die t-Verteilung hat dickere Ränder und bildet Ausreißer deshalb besser ab.")}`,"0,1017 · 0,0013"),
+  STX("15","χ²-Verteilung mit 30 Freiheitsgraden","Sei X eine χ²-verteilte Zufallsvariable mit ν = 30 Freiheitsgraden.","(1) Berechnen Sie P(X ≤ 20,6). (2) Welchen Wert muss x annehmen, damit P(X ≤ x) = 0,9 gilt?",`${SF("(1) P(X ≤ 20,6) = F(20,6 | 30) = 0,100<br>(2) x = χ²(0,9; 30) = 40,256")}<p>Ab ν ≥ 30 darf man auch mit der Normalverteilung rechnen. Die Formelsammlung transformiert dafür √(2X) − √(2ν − 1) → z:</p>${SF("(1) z = √(2 · 20,6) − √(2 · 30 − 1) = 6,419 − 7,681 = −1,26 → Φ(−1,26) = 0,104<br>(2) √(2x) = √59 + z(0,9) = 7,681 + 1,2816 = 8,963 → x = 8,963²/2 = 40,17")}${SAS("X ist mit 10 % Wahrscheinlichkeit höchstens 20,6. Der Wert 40,26 wird mit 90 % Wahrscheinlichkeit nicht überschritten; die Näherung liefert fast dieselben Zahlen.")}`,"0,100 · 40,26"),
  ]}),
 SMOD("st-stich","st-schliess","Stichproben","Mittelwert, Anteil, Varianz, Endlichkeitskorrektur",{
  learn:[
@@ -2067,7 +2120,7 @@ ${SF("Z = (X̄ − μ) / σ_x̄    bzw.    T = (X̄ − μ) / (S/√n)")}`},
   {q:"Warum teilt s² durch n − 1?", a:"Damit der Schätzer erwartungstreu ist."}
  ],
  quiz:[
-  {q:"N = 1.000, n = 100. Endlichkeitskorrektur nötig?", opts:["Ja, n/N = 0,1 > 0,05","Nein, n > 30","Nein, nur bei Anteilen"], ok:0, ex:"Der Faktor ist √(900/999) = 0,949."},
+  {q:"N = 1.000, n = 100, Ziehen ohne Zurücklegen. Endlichkeitskorrektur nötig?", opts:["Ja, n/N = 0,1 > 0,05","Nein, n > 30","Nein, nur bei Anteilen"], ok:0, ex:"Der Faktor ist √(900/999) = 0,949."},
   {q:"Wie ändert sich der Standardfehler, wenn n vervierfacht wird?", opts:["Er halbiert sich","Er viertelt sich","Er bleibt gleich"], ok:0, ex:"σ/√(4n) = (σ/√n)/2."},
   {q:"π = 0,6, n = 400. P(P ≥ 0,65)?", opts:["0,0206","0,0500","0,1587"], ok:0, ex:"σ_p = 0,0245, z = 0,05/0,0245 = 2,04, 1 − Φ(2,04) = 0,0206."},
   {q:"σ² = 100, n = 20. Welche Verteilung hat 19 · S² / 100?", opts:["χ² mit 19 Freiheitsgraden","t mit 19 Freiheitsgraden","N(0; 1)"], ok:0, ex:"(n − 1)S²/σ² ~ χ²(n − 1)."}
@@ -2110,7 +2163,7 @@ ${SM("n immer aufrunden. Halbe Intervallbreite gewünscht → vierfacher Stichpr
  tasks:[
   STX("1","ML-Schätzer der Normalverteilung","Bestimmen Sie für μ und σ² die Maximum-Likelihood-Schätzer.","Tipp: f zeigt an denselben Stellen Extremwerte wie log f.",`${SF("ln L = −(n/2) ln(2π) − (n/2) ln σ² − (1/(2σ²)) Σ (xᵢ − μ)²<br>∂/∂μ: (1/σ²) Σ (xᵢ − μ) = 0 ⇒ μ̂ = x̄<br>∂/∂σ²: −n/(2σ²) + Σ (xᵢ − μ)²/(2σ⁴) = 0 ⇒ σ̂² = (1/n) Σ (xᵢ − x̄)²")}${SAS("Der ML-Schätzer für μ ist das arithmetische Mittel, für σ² die mittlere quadratische Abweichung mit Nenner n.")}`,"μ̂ = x̄ · σ̂² = (1/n)Σ(xᵢ − x̄)²"),
   STX("2","Kopfumfang (σ bekannt)","Es soll der Mittelwert des normalverteilten Kopfumfangs bei Mädchengeburten geschätzt werden.","Konfidenzintervall zum Niveau 0,99 für n = 100, σ² = 16, x̄ = 42.",`${SF("42 ± 2,576 · 4/√100 = 42 ± 1,03 = [40,97; 43,03]")}${SAS("Der mittlere Kopfumfang liegt mit 99 % Sicherheit zwischen 40,97 und 43,03 cm.")}`,"[40,97; 43,03]"),
-  STX("3","Kopfumfang (σ unbekannt)","Es soll der Mittelwert des normalverteilten Kopfumfangs bei Mädchengeburten geschätzt werden.","Konfidenzintervall zum Niveau 0,99 für n = 31, x̄ = 42, S² = 14.",`<p>σ unbekannt, ν = 30 → t(0,995; 30) = 2,750.</p>${SF("42 ± 2,750 · √14/√31 = 42 ± 1,85 = [40,15; 43,85]")}${SAS("Mit 99 % Sicherheit liegt der mittlere Kopfumfang zwischen 40,15 und 43,85 cm.")}`,"[40,15; 43,85]"),
+  STX("3","Kopfumfang (σ unbekannt)","Es soll der Mittelwert des normalverteilten Kopfumfangs bei Mädchengeburten geschätzt werden.","Konfidenzintervall zum Niveau 0,99 für n = 31, x̄ = 42, S² = 14.",`<p>σ unbekannt, ν = 30 → t(0,995; 30) = 2,750.</p>${SF("42 ± 2,750 · √14/√31 = 42 ± 1,85 = [40,15; 43,85]")}<p class="note">Ab ν ≥ 30 erlaubt die Faustregel auch den z-Wert: 42 ± 2,576 · √14/√31 = [40,27; 43,73]. Das Intervall wird etwas schmaler; mit dem t-Wert rechnest du genauer.</p>${SAS("Mit 99 % Sicherheit liegt der mittlere Kopfumfang zwischen 40,15 und 43,85 cm.")}`,"[40,15; 43,85]"),
   STX("4","Macht Statistik Spaß?","n = 10 Studierende, früher lag der Anteil bei 40 %. Die neue Stichprobe ergibt 30 %.","Konfidenzintervall für den Anteilswert mit α = 0,1.",`${SF("0,3 ± 1,645 · √(0,3 · 0,7/10) = 0,3 ± 0,238 = [0,062; 0,538]")}<p>Achtung: 10 · 0,3 · 0,7 = 2,1 < 9, die Normalverteilungsnäherung ist hier eigentlich nicht erfüllt; das Intervall ist nur grob. Die 40 % aus den Vorjahren spielen für das Intervall keine Rolle.</p>${SAS("Der Anteil der Statistik-Begeisterten liegt mit 90 % Sicherheit etwa zwischen 6 % und 54 %.")}`,"[0,062; 0,538]"),
   STX("5","Ausgaben für Lebensmittel","n = 25 Haushalte, x̄ = 250 €, s = 50 €.","Welche Obergrenze ist mit 95 % für die Standardabweichung der Grundgesamtheit anzunehmen?",`<p>Einseitig nach oben: χ²(0,05; 24) = 13,848.</p>${SF("σ ≤ √(24 · 50² / 13,848) = √4.332,9 = 65,82 €")}<p>(Mit dem zweiseitigen Quantil χ²(0,025; 24) = 12,401 ergäbe sich 69,56 €.)</p>${SAS("Mit 95 % Sicherheit ist die Standardabweichung der Ausgaben höchstens 65,82 €.")}`,"σ ≤ 65,82 €"),
   STX("6","Stichprobenumfang halbieren","Unter 123 Arbeitslosen ohne Ausbildung waren 86 Kurzzeitarbeitslose; 95 %-KI [0,61814; 0,78024].","Wie groß müsste der Stichprobenumfang sein, wenn das Intervall nur halb so lang sein sollte?",`${SF("Breite ∝ 1/√n ⇒ halbe Breite bei 4n: n = 4 · 123 = 492")}${SAS("Man bräuchte 492 befragte Arbeitslose.")}`,"492")
@@ -2170,8 +2223,9 @@ ${SF("β = P(Annahmebereich | wahrer Wert μ₁)<br>z. B. linksseitig: β = 1 �
    `${SF("σ₀ = √(0,75 · 0,25/120) = 0,0395; Annahme: [0,6725; 0,8275]<br>σ₁ = √(0,7 · 0,3/120) = 0,0418<br>β = Φ((0,8275 − 0,7)/0,0418) − Φ((0,6725 − 0,7)/0,0418) = 0,9989 − 0,2553 = 0,744")}${SAS("Mit 74 % wird der Rückgang auf 70 % nicht entdeckt.")}`,"β = 0,744"),
   STX("13","Glücksrad","Angeblich p = 0,3 für eine Gewinnkombination, 170 Spielrunden, α = 0,05.","Fehler 2. Art, falls tatsächlich p = 0,2?",
    `${SF("σ₀ = √(0,3 · 0,7/170) = 0,0351; Annahme: [0,2311; 0,3689]<br>σ₁ = √(0,2 · 0,8/170) = 0,0307<br>β = Φ(5,5) − Φ((0,2311 − 0,2)/0,0307) = 1 − Φ(1,01) = 0,155")}${SAS("Mit 15,5 % bleibt die zu niedrige Gewinnwahrscheinlichkeit unentdeckt.")}`,"β = 0,155"),
-  STX("14","Zwillinge: Körperlänge","Für n = 17 Zwillingspärchen (Junge xᵢ, Mädchen yᵢ) liegen Messwerte vor.","(1) Sind Jungen bei der Geburt signifikant größer (α = 0,01)? (2) Dieselbe Frage, wenn man die Stichproben als unverbunden mit gleicher Varianz behandelt.",
-   `<p>(1) Verbundene Stichproben → Differenzen dᵢ = xᵢ − yᵢ: d̄ = 1,0, s_d = 1,275.</p>${SF("H₀: μ_d ≤ 0, H₁: μ_d > 0<br>T = 1,0/(1,275/√17) = 3,23 > t(0,99; 16) = 2,583 → H₀ ablehnen")}<p>(2) x̄ = 51,0, ȳ = 50,0, s²ₓ = 6,25, s²ᵧ = 7,5, gepoolt s² = 6,875.</p>${SF("T = 1,0/√(6,875 · 2/17) = 1,11 < t(0,99; 32) = 2,449 → H₀ nicht ablehnen")}${SAS("Mit gepaarten Daten sind Jungen signifikant größer; behandelt man die Daten als unverbunden, geht dieser Nachweis verloren, weil die Streuung zwischen den Familien den Effekt überdeckt.")}`,"3,23 > 2,58 · 1,11 < 2,45")
+  STX("14","Zwillinge: Körperlänge","Für n = 17 Zwillingspärchen (Junge xᵢ, Mädchen yᵢ) liegen Messwerte der Körperlänge bei der Geburt vor.","Jungen xᵢ: 50, 55, 51, 49, 54, 52, 47, 47, 50, 51, 52, 49, 55, 52, 49, 50, 54. Mädchen yᵢ (gleiche Reihenfolge der Pärchen): 49, 53, 51, 47, 54, 51, 47, 45, 51, 49, 51, 50, 53, 51, 48, 46, 54. (1) Sind Jungen bei der Geburt signifikant größer (α = 0,01)? (2) Dieselbe Frage, wenn man die Stichproben als unverbunden mit gleicher Varianz behandelt.",
+   `<p>(1) Verbundene Stichproben → Differenzen dᵢ = xᵢ − yᵢ: d̄ = 1,0, s_d = 1,275.</p>${SF("H₀: μ_d ≤ 0, H₁: μ_d > 0<br>T = 1,0/(1,275/√17) = 3,23 > t(0,99; 16) = 2,583 → H₀ ablehnen")}<p>(2) x̄ = 51,0, ȳ = 50,0, s²ₓ = 6,25, s²ᵧ = 7,5, gepoolt s² = 6,875.</p>${SF("T = 1,0/√(6,875 · 2/17) = 1,11 < t(0,99; 32) = 2,449 → H₀ nicht ablehnen")}${SAS("Mit gepaarten Daten sind Jungen signifikant größer; behandelt man die Daten als unverbunden, geht dieser Nachweis verloren, weil die Streuung zwischen den Familien den Effekt überdeckt.")}`,"3,23 > 2,58 · 1,11 < 2,45"),
+  STX("15","Bierausschank","Schenkt der Gastwirt systematisch zu wenig Bier aus?","Eine Kontrolle von 50 Gläsern ergab eine mittlere Füllung von 0,194 l. Aus früheren Jahren ist σ = 0,1 l bekannt. Testen Sie mit α = 0,05.",`${SFIX("Im Übungsblatt steht „0,3 l-Gläser“. Bei einer mittleren Füllung von 0,194 l wären die Gläser dann im Schnitt um ein Drittel zu leer, und ein Test wäre überflüssig (Z = −7,50, H₀ klar abgelehnt). Die Zahlen passen zu einem Sollwert von 0,2 l. Damit wird hier gerechnet.")}<p>Die Vermutung „zu wenig“ kommt in H₁. σ ist bekannt, also Gauß-Test.</p>${SF("H₀: μ ≥ 0,2, H₁: μ < 0,2<br>Z = (x̄ − μ₀)/(σ/√n) = (0,194 − 0,2)/(0,1/√50) = −0,42<br>Kritischer Wert: −z(0,95) = −1,645<br>−0,42 > −1,645 → H₀ nicht ablehnen")}${SAS("Bei α = 5 % lässt sich nicht nachweisen, dass der Gastwirt systematisch zu wenig Bier ausschenkt.")}`,"Z = −0,42 > −1,645")
  ]}),
 SMOD("st-chi","st-schliess","χ²-Tests & p-Wert","Anpassungs-, Unabhängigkeits- und Homogenitätstest",{
  learn:[
@@ -2209,13 +2263,13 @@ ${SFIX("Auf der Folie steht p = P(X = x | H₀). Gemeint ist die Wahrscheinlichk
   STX("5","Parteizugehörigkeit und Position","Einstellungen (Partei A / kein Mitglied): Sachbearbeitung 15/60, Gruppenleitung 15/30, Ressortleitung 19/10, Direktion 1/0.","Abhängigkeit zwischen Position und Parteizugehörigkeit (α = 0,05)?",
    `<p>Für die Direktion wären 0,33 und 0,67 zu erwarten (unter 5) → mit Ressortleitung zusammenfassen: 20/10.</p>${SF("Erwartet: 25/50, 15/30, 10/20<br>χ² = 100/25 + 100/50 + 0 + 0 + 100/10 + 100/20 = 21,0<br>ν = (3 − 1)(2 − 1) = 2, c = 5,991 → H₀ ablehnen")}${SAS("Position und Parteizugehörigkeit sind abhängig: Mitglieder der Partei A sind in Leitungspositionen überrepräsentiert.")}`,"χ² = 21,0 > 5,99"),
   STX("6","Altersverteilung Ost und West","West: 850, 1.400, 700, 1.000, 1.050. Ost: 360, 540, 240, 460, 400.","Unterscheiden sich die Altersverteilungen (α = 0,05)?",
-   `${SF("Homogenitätstest, ν = (2 − 1)(5 − 1) = 4, c = 9,488<br>χ² = 12,45 > 9,488 → H₀ ablehnen")}${SAS("Die Altersverteilungen in Ost und West unterscheiden sich signifikant.")}`,"χ² = 12,45 > 9,49"),
+   `<p>Insgesamt 7.000 Personen (West 5.000, Ost 2.000). Erwartete Häufigkeiten unter H₀: West 864,3; 1.385,7; 671,4; 1.042,9; 1.035,7 · Ost 345,7; 554,3; 268,6; 417,1; 414,3.</p>${SF("eᵢⱼ = Zeilensumme · Spaltensumme / n, z. B. 5.000 · 1.210/7.000 = 864,3<br>Homogenitätstest, ν = (2 − 1)(5 − 1) = 4, c = 9,488<br>χ² = 12,45 > 9,488 → H₀ ablehnen")}${SAS("Die Altersverteilungen in Ost und West unterscheiden sich signifikant.")}`,"χ² = 12,45 > 9,49"),
   STX("7","Haushaltseinkommen normalverteilt?","x̄ = 2.840 €, s = 1.000 € (geschätzt). Klassen bis 800, 800–1.200, 1.200–1.800, 1.800–2.500, 2.500–5.000, ab 5.000 mit 202, 350, 514, 697, 1.664, 327 (Tsd.).","Prüfen Sie bei α = 0,05, ob das Einkommen normalverteilt ist.",
    `<p>Klassenwahrscheinlichkeiten aus N(2.840; 1.000²), z. B. P(X < 800) = Φ(−2,04) = 0,0207; n = 3.754.</p>${SF("erwartet: 77,6; 112,0; 370,4; 817,5; 2.318,8; 57,8<br>χ² ≈ 2.219; ν = 6 − 2 − 1 = 3, c = 7,815 → H₀ ablehnen")}${SAS("Das Haushaltsnettoeinkommen ist nicht normalverteilt (die Verteilung ist rechtsschief).")}`,"χ² ≈ 2.219 > 7,81")
  ]}),
 SMOD("st-formel","st-pruef","Formelübersicht","Quantile, Approximationsregeln und alle Formeln auf einen Blick",{
  learn:[
-  {h:"Wichtige Quantile", html:`${TB(["1 − α","z(1 − α)"],[["0,90","1,2816"],["0,95","1,6449"],["0,975","1,9600"],["0,99","2,3263"],["0,995","2,5758"]])}
+  {h:"Wichtige Quantile", html:`<p><a class="btn" href="#formeln">Zur ausführlichen Formelsammlung</a> Dort ist jede Formel mit allen Bestandteilen erklärt.</p>${TB(["1 − α","z(1 − α)"],[["0,90","1,2816"],["0,95","1,6449"],["0,975","1,9600"],["0,99","2,3263"],["0,995","2,5758"]])}
 <p>Zweiseitig mit α = 0,05 → z(0,975) = 1,96; einseitig → z(0,95) = 1,645. t- und χ²-Quantile stehen in der Formelsammlung (Zeile = Freiheitsgrade).</p>`},
   {h:"Spickzettel Konfidenzintervalle und Tests", html:`${TB(["Größe","Standardfehler","KI","Prüfgröße"],[["μ, σ bekannt","σ/√n","x̄ ± z · σ/√n","(x̄ − μ₀)/(σ/√n)"],["μ, σ unbekannt","s/√n","x̄ ± t · s/√n","(x̄ − μ₀)/(s/√n)"],["π","√(p(1 − p)/n) bzw. √(π₀(1 − π₀)/n)","p ± z · √(p(1 − p)/n)","(p − π₀)/√(π₀(1 − π₀)/n)"],["σ²","–","(n − 1)s²/χ²","(n − 1)s²/σ₀²"]])}
 ${SM("Endlichkeitskorrektur √((N − n)/(N − 1)) bei Ziehen ohne Zurücklegen und n/N > 0,05.")}`},
@@ -2260,7 +2314,7 @@ ${TB(["Klausur","Aufgaben"],[["Sommer 2018 (1)","χ²-Anpassung Altersverteilung
   STX("k2-2","Klausur 2 · A2: Autobatterien (20 P)","Besteht zwischen den mittleren Lebensdauern der beiden Stichproben ein signifikanter Unterschied?","A: n = 100, x̄ = 4,0 Jahre, s² = 0,6. B: n = 200, x̄ = 4,3, s² = 0,8. α = 0,05.",
    `<p>Doppelter t-Test, wegen ν = 298 praktisch normalverteilt.</p>${SF("H₀: μ_A = μ_B, H₁: μ_A ≠ μ_B<br>s² = (99 · 0,6 + 199 · 0,8)/298 = 0,7336<br>T = (4,3 − 4,0)/√(0,7336 · (1/100 + 1/200)) = 2,86<br>t(0,975; 298) = 1,968 < 2,86 → H₀ ablehnen")}${SAS("Die mittleren Lebensdauern der beiden Stichproben unterscheiden sich signifikant.")}`,"T = 2,86 > 1,97"),
   STX("k2-3","Klausur 2 · A3: Schadenfälle Poisson (20 P)","Überprüfen Sie zu α = 0,01, ob die Verteilung der Schadenfälle einer Poisson-Verteilung mit λ = 0,39 folgt.","Beobachtet (0, 1, 2, 3, 4, 5, 6+): 2.051; 755; 173; 16; 4; 1; 0. Theoretisch: 2.031,17; 792,16; 154,47; 20,08; 1,96; 0,15; 0,00.",
-   `<p>Erwartete Häufigkeiten ab 4 sind unter 5 → Klassen 3 und mehr zusammenfassen: beobachtet 21, erwartet 22,19.</p>${SF("χ² = 0,19 + 1,74 + 2,22 + 0,06 = 4,22<br>ν = 4 − 1 − 1 = 2 (λ geschätzt), c = χ²(0,99; 2) = 9,210 → H₀ nicht ablehnen")}${SAS("Man kann von der Poisson-Verteilung mit λ = 0,39 ausgehen.")}`,"χ² = 4,22 < 9,21"),
+   `<p>λ wurde aus den Daten geschätzt: n = 3.000 Fälle mit zusammen 755 + 2 · 173 + 3 · 16 + 4 · 4 + 5 · 1 = 1.170 Schäden, also λ = 1.170/3.000 = 0,39. Deshalb geht ein weiterer Freiheitsgrad verloren.</p><p>Erwartete Häufigkeiten ab 4 sind unter 5 → Klassen 3 und mehr zusammenfassen: beobachtet 21, erwartet 22,19.</p>${SF("χ² = 0,19 + 1,74 + 2,22 + 0,06 = 4,22<br>ν = 4 − 1 − 1 = 2 (λ geschätzt), c = χ²(0,99; 2) = 9,210 → H₀ nicht ablehnen")}${SAS("Man kann von der Poisson-Verteilung mit λ = 0,39 ausgehen.")}`,"χ² = 4,22 < 9,21"),
   STX("k2-4a","Klausur 2 · A4a: Spiralfedern (Annahmegrenze)","Ab welchem Mittelwert der Stichprobe wird eine Lieferung abgelehnt?","Mindestens 200 N, σ = 6 N, n = 16, α = 0,05, normalverteilt.",
    `${SF("H₀: μ ≥ 200, H₁: μ < 200; σ_x̄ = 6/4 = 1,5<br>c = 200 − 1,645 · 1,5 = 197,53")}${SFIX("Die Musterlösung testet zweiseitig (H₁: μ ≠ 200) und erhält c = 200 − 1,96 · 1,5 = 197,06. Die Aufgabe sagt aber „mindestens 200 N“, das verlangt einen einseitigen Test.")}${SAS("Liegt der Stichprobenmittelwert unter 197,53 N, wird die Lieferung abgelehnt.")}`,"c = 197,53 (Musterlösung 197,06)"),
   STX("k2-4b","Klausur 2 · A4b: Spiralfedern (Fehler 2. Art)","Die mittlere Kraft beträgt tatsächlich 196 N. Wie wahrscheinlich ist es, die Lieferung anzunehmen?","Bedingungen wie in a).",
@@ -2275,7 +2329,7 @@ ${SAS("Ihre Einschätzung hängt signifikant mit dem tatsächlichen Geschlecht z
   STX("k3-4","Klausur 3 · A4: Körpergröße (10 P)","Berechnen Sie ein 90 %-Konfidenzintervall für die Standardabweichung der Körpergröße.","n = 16, x̄ = 180 cm, S² = 100 cm².",
    `${SF("χ²(0,95; 15) = 24,996; χ²(0,05; 15) = 7,261<br>σ² ∈ [15 · 100/24,996 ; 15 · 100/7,261] = [60,01; 206,58]<br>σ ∈ [7,75; 14,37] cm")}${SAS("Die Standardabweichung der Körpergröße liegt mit 90 % Sicherheit zwischen 7,75 und 14,37 cm.")}`,"[7,75; 14,37]"),
   STX("k3-5a","Klausur 3 · A5a: Wahlkampagne (12 P)","Bestimme die Wahrscheinlichkeit eines Fehlers 2. Art, wenn in Wirklichkeit p = 0,2 gilt.","Die Hypothese p > 0,3 gilt als bestätigt, wenn unter 100 Befragten mindestens 31 die Partei unterstützen.",
-   `<p>Fehler 2. Art: Die Hypothese „p > 0,3“ wird bestätigt, obwohl in Wirklichkeit p = 0,2 gilt.</p>${SF("β = P(X ≥ 31 | n = 100, p = 0,2) = 1 − P(X ≤ 30) = 0,0062<br>Normal mit Korrektur: 1 − Φ((30,5 − 20)/4) = 1 − Φ(2,63) = 0,0043")}${SAS("Die Wahrscheinlichkeit für einen Fehler 2. Art beträgt etwa 0,6 %.")}`,"β ≈ 0,006"),
+   `<p>In dieser Aufgabe ist die geprüfte Hypothese H₀: p > 0,3. Sie wird angenommen, wenn mindestens 31 von 100 die Partei unterstützen.</p><p>Fehler 2. Art: H₀ „p > 0,3“ wird angenommen, obwohl sie falsch ist, weil in Wirklichkeit p = 0,2 gilt.</p>${SF("β = P(X ≥ 31 | n = 100, p = 0,2) = 1 − P(X ≤ 30) = 0,0062<br>Normal mit Korrektur: 1 − Φ((30,5 − 20)/4) = 1 − Φ(2,63) = 0,0043")}${SAS("Die Wahrscheinlichkeit für einen Fehler 2. Art beträgt etwa 0,6 %.")}`,"β ≈ 0,006"),
   STX("k3-5b","Klausur 3 · A5b: β bei Annäherung","Wie wird sich der Fehler 2. Art verändern, wenn sich der richtige Parameter dem Wert 0,3 annähert?","Nicht rechnen, Skizze genügt.",
    `<p>Je näher der wahre Wert an 0,3 liegt, desto stärker überlappen die Verteilungen unter beiden Annahmen. Ein größerer Teil der Verteilung fällt in den Bereich „mindestens 31“, β wird größer. Bei p knapp unter 0,3 liegt β schon bei etwa 45 % (P(X ≥ 31 | p = 0,3) = 0,451).</p>${SAS("Der Fehler 2. Art wird größer, je näher der wahre Anteil an 30 % liegt.")}`,"β wird größer")
  ]})
@@ -2395,6 +2449,7 @@ const fmt = s => { s=Math.floor(s); const h=Math.floor(s/3600), m=Math.floor(s%3
    ===================================================================== */
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const icons = {
+  sigma:'<svg class="ico" viewBox="0 0 24 24"><path d="M17.5 5H7l6 7-6 7h10.5"/></svg>',
   book:'<svg class="ico" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7h6"/></svg>',
   medal:'<svg class="ico" viewBox="0 0 24 24"><path d="M8 2l4 7 4-7"/><circle cx="12" cy="15" r="6"/></svg>',
   test:'<svg class="ico" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
@@ -2413,6 +2468,7 @@ function parseHash(){
   if(h.startsWith("freund-")){ const c=h.slice(7).toUpperCase(); if(c!==S.friendCode && !S.friends.includes(c)) pendingFriend=c; return {page:"start"}; }
   if(h==="heft"||/^heft-\d+$/.test(h)) return {page:"heft", n:h==="heft"?null:+h.slice(5)};
   if(h.startsWith("heftshare-")) return {page:"heft", share:h.slice(10).toUpperCase()};
+  if(h==="formeln"||h.startsWith("formel-")) return {page:"formeln", f:h.startsWith("formel-")?h.slice(7):null};
   return {page: ["begriffe","tests","erfolge","recht"].includes(h)?h:"start"};
 }
 function closePops(except){
@@ -2852,7 +2908,7 @@ document.getElementById("verBtn").onclick=e=>{e.stopPropagation();togglePop("ver
    ===================================================================== */
 let navOpened=null;   /* Aufklapp-Animation nur beim Öffnen eines Fachs, nicht bei jedem Neuzeichnen */
 function renderNav(){
-  const r=parseHash(), act=activeTreeId(), inSubject=!!r.m||r.page==="begriffe"||r.page==="tests"||(r.page==="heft"&&!r.share);
+  const r=parseHash(), act=activeTreeId(), inSubject=!!r.m||r.page==="begriffe"||r.page==="tests"||r.page==="formeln"||(r.page==="heft"&&!r.share);
   let html=`  <nav class="toplinks"><a href="#start" ${r.page==="start"&&!r.m?'aria-current="page"':""}>${icons.home}Übersicht</a>
     <a href="#erfolge" ${r.page==="erfolge"?'aria-current="page"':""}>${icons.medal}Erfolge<span class="pct" style="margin-left:auto">${ACH.filter(a=>S.ach[a.id]).length}/${ACH.length}</span></a></nav>
   <p class="side-h">Fächer</p>`;
@@ -2863,7 +2919,7 @@ function renderNav(){
         <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M12 15v7M12 18l-3-2M12 17l3-2"/></svg>
         <span><b>${t.name}</b><small>${esc(t.info())}</small></span></button>`;
     if(open){
-      html+=`<div class="subj-body"><nav class="toplinks"><a href="#begriffe" ${r.page==="begriffe"?'aria-current="page"':""}>${icons.tree}Begriffs-Baum<span class="pct" style="margin-left:auto">${undN(t.id)}/${termN(t.id)}</span></a><a href="#heft" ${r.page==="heft"?'aria-current="page"':""}>${icons.book}Lernpfad<span class="pct" style="margin-left:auto">${heftDoneN(t.id)}/${heftItems(t.id).length}</span></a>${t.id==="db"?`<a href="#tests" ${r.page==="tests"?'aria-current="page"':""}>${icons.test}Tests${S.tests.daily[today()]?"":'<span class="badge-dot" title="Tagestest heute noch offen"></span>'}</a>`:""}</nav>`;
+      html+=`<div class="subj-body"><nav class="toplinks"><a href="#begriffe" ${r.page==="begriffe"?'aria-current="page"':""}>${icons.tree}Begriffs-Baum<span class="pct" style="margin-left:auto">${undN(t.id)}/${termN(t.id)}</span></a><a href="#heft" ${r.page==="heft"?'aria-current="page"':""}>${icons.book}Lernpfad<span class="pct" style="margin-left:auto">${heftDoneN(t.id)}/${heftItems(t.id).length}</span></a>${t.id==="stat"?`<a href="#formeln" ${r.page==="formeln"?'aria-current="page"':""}>${icons.sigma}Formelsammlung</a>`:""}${t.id==="db"?`<a href="#tests" ${r.page==="tests"?'aria-current="page"':""}>${icons.test}Tests${S.tests.daily[today()]?"":'<span class="badge-dot" title="Tagestest heute noch offen"></span>'}</a>`:""}</nav>`;
       {
         for(const g of groupsIn(t.id)){
           const gp=groupPct(g.id);
@@ -4855,8 +4911,8 @@ ${MERKE(`Datenbanken lösen das Problem zentral: Daten liegen einmal vor, alle P
 <li>Daten dauerhaft speichern,</li><li>Zugriffe fein steuern, bis hinunter zu einzelnen Werten,</li><li>Suchen, Sortieren und Vergleichen anbieten.</li></ul>
 ${FIX(`Im Skript heißt es, „Dauerhaftigkeit“ bedeute, dass sich Daten nach dem Speichern nicht mehr verändern dürfen. Gemeint ist etwas anderes: Bestätigte Änderungen gehen nicht verloren, auch nicht bei einem Absturz oder Neustart. Ändern darf man gespeicherte Daten selbstverständlich weiterhin, zum Beispiel mit UPDATE.<br>Außerdem: Die neueste Fassung des SQL-Standards ist SQL:2023, nicht 2019.`)}`,
  tasks:[
-  {type:"mc", q:"Was ist ein Datenbanksystem (DBS)?", opts:["Ein laufendes DBMS zusammen mit seinen Datenbanken","Nur die Software, zum Beispiel MySQL","Nur die gespeicherten Daten"], ok:0},
-  {type:"mc", q:"Was bedeutet Dauerhaftigkeit bei einem DBMS?", opts:["Bestätigte Änderungen bleiben auch nach einem Absturz erhalten","Gespeicherte Daten dürfen nie mehr geändert werden","Daten werden nach einem Jahr automatisch archiviert"], ok:0}]},
+  {type:"mc", q:"Was ist ein Datenbanksystem (DBS)?", opts:["Ein laufendes DBMS zusammen mit seinen Datenbanken","Nur die Software, zum Beispiel MySQL","Nur die gespeicherten Daten"], ok:0, ex:"DBS = DBMS + Datenbanken. Das DBMS allein ist nur die Software, die Datenbank allein nur die Daten."},
+  {type:"mc", q:"Was bedeutet Dauerhaftigkeit bei einem DBMS?", opts:["Bestätigte Änderungen bleiben auch nach einem Absturz erhalten","Gespeicherte Daten dürfen nie mehr geändert werden","Daten werden nach einem Jahr automatisch archiviert"], ok:0, ex:"Das D in ACID: Was bestätigt (COMMIT) ist, übersteht auch Abstürze und Stromausfälle."}]},
 {sec:"Grundlagen", topic:"Vom Datenmodell zu SQL", subs:["Konzeptionell, logisch, physisch","Die drei Teilsprachen von SQL"], html:`
 <p>Eine Datenbank entsteht in drei Schritten:</p>
 ${T_(["Modell","Frage","Werkzeug"],[["Konzeptionell","Welche Dinge und Zusammenhänge gibt es?","ER-Diagramm"],["Logisch","In welchen Tabellen speichern wir das?","Relationales Modell, Normalformen"],["Physisch","Wie genau liegt es im DBMS?","Datentypen, Indexe, CREATE TABLE"]])}
@@ -4866,9 +4922,9 @@ ${T_(["Modell","Frage","Werkzeug"],[["Konzeptionell","Welche Dinge und Zusammenh
 <li><b>DML</b> – Data Manipulation Language: Daten einfügen, ändern, löschen (INSERT, UPDATE, DELETE)</li></ul>
 ${MERKE(`Erst modellieren (ER), dann in Tabellen überführen (relational), dann normalisieren, dann mit SQL umsetzen. Genau in dieser Reihenfolge ist dieses Heft aufgebaut.`)}`,
  tasks:[
-  {type:"mc", q:"Zu welchem Modell gehört ein ER-Diagramm?", opts:["Konzeptionelles Modell","Logisches Modell","Physisches Modell"], ok:0},
+  {type:"mc", q:"Zu welchem Modell gehört ein ER-Diagramm?", opts:["Konzeptionelles Modell","Logisches Modell","Physisches Modell"], ok:0, ex:"Das ER-Diagramm beschreibt die Inhalte unabhängig vom DBMS, also konzeptionell. Tabellen sind das logische Modell."},
   {type:"mc", q:"Zu welcher Teilsprache gehört UPDATE?", opts:["DML","DDL","DQL"], ok:0, ex:"UPDATE verändert Daten, also Data Manipulation Language."},
-  {type:"mc", q:"Zu welcher Teilsprache gehört CREATE TABLE?", opts:["DDL","DML","DQL"], ok:0}]},
+  {type:"mc", q:"Zu welcher Teilsprache gehört CREATE TABLE?", opts:["DDL","DML","DQL"], ok:0, ex:"CREATE TABLE legt Strukturen an und gehört damit zur Data Definition Language."}]},
 /* ---------------- Abschnitt 2: ER-Modell ---------------- */
 {sec:"ER-Modell", topic:"Entities, Attribute und Schlüssel", subs:["Entity und Attribut","Primärschlüssel","Zusammengesetzter Schlüssel"], html:`
 <p>Ein <b>Entity</b> ist ein Ding der realen Welt, über das wir Daten speichern: Student, Raum, Maschine. Im Chen-Diagramm ist es ein <b>Rechteck</b>. Seine Eigenschaften heißen <b>Attribute</b> (Ovale), zum Beispiel Name oder Neuwert.</p>
@@ -4878,7 +4934,7 @@ ${BSP(`Ein Student hat Matrikelnummer und Personalausweisnummer. Beide sind eind
 ${T_(["Kennzeichen","Staat","Typ"],[["HH-WE 42","D","Juke"],["PI-X 23","D","Golf"],["HH-WE 42","CH","Corsa"]])}
 ${MERKE(`Ein <b>künstlicher Schlüssel</b> ist eine fortlaufende ID ohne fachliche Bedeutung. Er ist stabil, kurz und immer eindeutig. In der Musterklausur wird er für jedes Entity verlangt.`)}`,
  tasks:[
-  {type:"mc", q:"Warum reicht beim Auto-Beispiel das Kennzeichen allein nicht als Schlüssel?", opts:["Dasselbe Kennzeichen kann es in verschiedenen Staaten geben","Kennzeichen sind zu lang","Ein Auto kann mehrere Typen haben"], ok:0},
+  {type:"mc", q:"Warum reicht beim Auto-Beispiel das Kennzeichen allein nicht als Schlüssel?", opts:["Dasselbe Kennzeichen kann es in verschiedenen Staaten geben","Kennzeichen sind zu lang","Ein Auto kann mehrere Typen haben"], ok:0, ex:"Ein Schlüssel muss eindeutig sein. Kennzeichen wiederholen sich zwischen Staaten, deshalb braucht man Kennzeichen und Staat."},
   {type:"text", q:"Bibliothek: Ein Buchtitel hat eine ISBN, die Bibliothek besitzt aber mehrere Exemplare davon. Taugt die ISBN als Schlüssel für ein Exemplar? Was schlägst du vor?", sol:"Nein. Alle Exemplare desselben Titels haben dieselbe ISBN. Besser: ein eigenes Entity Exemplar mit künstlichem Schlüssel (Exemplar-ID), das zum Buch (ISBN) gehört."}]},
 {sec:"ER-Modell", topic:"Beziehungen und Kardinalitäten", subs:["1:1, 1:n, n:m","Der Frage-Trick"], html:`
 <p>Eine <b>Beziehung</b> (Raute) verbindet Entities. Ihre <b>Kardinalität</b> sagt, wie viele Partner auf jeder Seite möglich sind:</p>
@@ -4890,8 +4946,8 @@ ${MERKE(`Ein <b>künstlicher Schlüssel</b> ist eine fortlaufende ID ohne fachli
 <li>Kann ein Y mehrere X haben? Ja → <b>n</b> an X. Nein → <b>1</b> an X.</li></ol>
 ${BSP(`Firmen-DB: Kann ein Mitarbeiter in mehreren Abteilungen arbeiten? Nein → 1 an Abteilung. Kann eine Abteilung mehrere Mitarbeiter haben? Ja → n an Personal. Ergebnis: Abteilung 1 – n Personal.`)}`,
  tasks:[
-  {type:"mc", q:"Firmen-DB: Ein Mitarbeiter ist für mehrere Maschinen verantwortlich, jede Maschine hat genau einen Verantwortlichen. Welche Kardinalität?", opts:["Personal 1 – n Maschine","Personal n – m Maschine","Personal 1 – 1 Maschine"], ok:0},
-  {type:"mc", q:"Ein Leser leiht viele Exemplare aus (über die Zeit), ein Exemplar wird über die Zeit von vielen Lesern ausgeliehen. Welche Kardinalität hat „leiht aus“?", opts:["n:m","1:n","1:1"], ok:0},
+  {type:"mc", q:"Firmen-DB: Ein Mitarbeiter ist für mehrere Maschinen verantwortlich, jede Maschine hat genau einen Verantwortlichen. Welche Kardinalität?", opts:["Personal 1 – n Maschine","Personal n – m Maschine","Personal 1 – 1 Maschine"], ok:0, ex:"Ein Mitarbeiter, viele Maschinen; jede Maschine, ein Mitarbeiter: 1:n. Deshalb steht in maschine die pnr."},
+  {type:"mc", q:"Ein Leser leiht viele Exemplare aus (über die Zeit), ein Exemplar wird über die Zeit von vielen Lesern ausgeliehen. Welche Kardinalität hat „leiht aus“?", opts:["n:m","1:n","1:1"], ok:0, ex:"Auf beiden Seiten „viele“, also n:m. Daraus wird später eine eigene Tabelle für die Ausleihen."},
   {type:"text", q:"Wende den Frage-Trick an: Land – Publisher („hat Firmensitz in“) aus der Musterklausur.", sol:"Kann ein Publisher Sitze in mehreren Ländern haben? Laut Text nein → 1 an Land. Kann ein Land Sitz mehrerer Publisher sein? Ja → n an Publisher. Also Land 1 – n Publisher."}]},
 {sec:"ER-Modell", topic:"Besondere Beziehungen", subs:["Rekursive Beziehung","Generalisierung (IS-A)","Weak Entity"], html:`
 <p><b>Rekursive Beziehung:</b> Ein Entity steht mit Entities desselben Typs in Beziehung, etwa Firma „ist Anteilseigner von“ Firma. Jede Richtung bekommt einen Rollennamen.</p>
@@ -4900,8 +4956,8 @@ ${BSP(`FH-Abbild: Mitarbeiter und Student sind IS-A Person. Dozent, Sonstiger Mi
 <p><b>Weak Entity (schwaches Entity):</b> existiert nur zusammen mit einem übergeordneten Entity und ist oft nur mit dessen Schlüssel eindeutig. Darstellung mit <b>doppeltem Rahmen</b> für Entity und Beziehung.</p>
 ${BSP(`Firmen-DB: Ein Kind wird nur über die Personalnummer des Elternteils gespeichert. Ohne Elternteil gibt es keinen Datensatz. Kind ist ein Weak Entity.`)}`,
  tasks:[
-  {type:"mc", q:"Woran erkennst du ein Weak Entity im Chen-Diagramm?", opts:["Am doppelten Rahmen","An einem Sechseck","An einem gestrichelten Oval"], ok:0},
-  {type:"mc", q:"Wohin zeigen die Pfeile bei IS-A?", opts:["Vom Untertyp zum Obertyp","Vom Obertyp zum Untertyp","Es gibt keine Pfeile"], ok:0},
+  {type:"mc", q:"Woran erkennst du ein Weak Entity im Chen-Diagramm?", opts:["Am doppelten Rahmen","An einem Sechseck","An einem gestrichelten Oval"], ok:0, ex:"Weak Entities und ihre identifizierende Beziehung zeichnet man mit doppeltem Rahmen."},
+  {type:"mc", q:"Wohin zeigen die Pfeile bei IS-A?", opts:["Vom Untertyp zum Obertyp","Vom Obertyp zum Untertyp","Es gibt keine Pfeile"], ok:0, ex:"Der Untertyp „ist ein“ Obertyp, deshalb zeigt der Pfeil vom Spezialfall zum allgemeinen Typ."},
   {type:"text", q:"FH-Abbild: Welche Entities erben direkt von Mitarbeiter, welche direkt von Person?", sol:"Von Mitarbeiter: Dozent, Sonstiger Mitarbeiter, Assistent. Von Person: Mitarbeiter und Student."}]},
 {sec:"ER-Modell", topic:"Vom Text zum Diagramm", subs:["Vorgehen","Beispiel eSport-Verein","Grenzen des ER-Modells"], html:`
 <ol><li>Hauptwörter markieren → Kandidaten für <b>Entities</b>.</li><li>Eigenschaften → <b>Attribute</b>, Schlüssel unterstreichen.</li>
@@ -4914,7 +4970,7 @@ Lösung: Person n – m Verein „Mitglied“ mit Attribut Eintrittsdatum; Perso
 <li>„Jeder Verein hat eine Abteilung Hearthstone“ – Regeln über konkrete Werte.</li></ul>
 ${MERKE(`Solche Regeln schreibt man als Text neben das Diagramm. Später kann man sie zum Beispiel mit Triggern prüfen.`)}`,
  tasks:[
-  {type:"mc", q:"Welche Regel kann ein ER-Diagramm darstellen?", opts:["Ein Verein besteht aus mehreren Abteilungen","Der Präsident muss Mitglied sein","Jeder Verein hat eine Abteilung Hearthstone"], ok:0},
+  {type:"mc", q:"Welche Regel kann ein ER-Diagramm darstellen?", opts:["Ein Verein besteht aus mehreren Abteilungen","Der Präsident muss Mitglied sein","Jeder Verein hat eine Abteilung Hearthstone"], ok:0, ex:"Mengenverhältnisse wie 1:n kann das Diagramm zeigen. Bedingungen an einzelne Personen oder bestimmte Werte nicht."},
   {type:"text", q:"Zeichne das ER-Diagramm des eSport-Vereins auf deine Notizseite. Vergleiche danach mit der Lösung.", sol:"Entities: Person (ID, Name, Adresse), Verein (ID, Vereinsname, Anzahl Mitglieder), Abteilung (Weak Entity: Name, Anzahl Mitglieder). Beziehungen: Mitglied (Person n – m Verein, Attribut Eintrittsdatum), Präsident (Person 1 – 1 Verein), besteht aus (Verein 1 – n Abteilung, doppelter Rahmen)."}]},
 {sec:"ER-Modell", topic:"Klausuraufgabe: Marcos Spielesammlung", subs:["Text analysieren","Entities und Attribute"], html:`
 <p>Musterklausur, Aufgabe 1a (12 Punkte). Kurzfassung:</p>
@@ -4923,7 +4979,7 @@ ${MERKE(`Solche Regeln schreibt man als Text neben das Diagramm. Später kann ma
 <p><b>Schritt 2 – Attribute zuordnen:</b> Gehört eine Angabe nur zu einer Spielart, kommt sie an den Untertyp.</p>
 ${FIX(`Im Aufgabentext steht „Marco's Game-Collection“ und „Gegeben sei der folgende Beschreibung“. Richtig: „Marcos Spielesammlung“ (ohne Apostroph) und „die folgende Beschreibung“. Inhaltlich ändert das nichts.`)}`,
  tasks:[
-  {type:"text", q:"Schreibe alle Entities mit ihren Attributen auf (Schlüssel unterstrichen).", sol:"Spiel (<u>SpielID</u>, Titel, Erscheinungsjahr, USK, Physisch) · Publisher (<u>PublisherID</u>, Name, Kontonummer) · Land (<u>LandID</u>, Name, Kürzel) · Plattform (<u>PlattformID</u>, Name) · Version (<u>VersionID</u>, Bezeichnung) · Rollenspiel (Schwierigkeitsgrad, Spielstunden) · Actionspiel (Levels, MaxSpieler)."},
+  {type:"text", q:"Schreibe alle Entities mit ihren Attributen auf (Schlüssel unterstrichen).", sol:"Spiel (<u>SpielID</u>, Titel, Erscheinungsjahr, USK, Physisch) · Publisher (<u>PublisherID</u>, Name, Kontonummer) · Land (<u>LandID</u>, Name, Kürzel) · Plattform (<u>PlattformID</u>, Name) · Version (<u>VersionID</u>, Bezeichnung) · Rollenspiel (Schwierigkeitsgrad, Spielstunden; erbt SpielID) · Actionspiel (Levels, MaxSpieler; erbt SpielID)."},
   {type:"mc", q:"Wie modellierst du Rollenspiel und Actionspiel?", opts:["Als Untertypen von Spiel (IS-A)","Als Attribute „Genre“ am Spiel","Als eigene Entities ohne Bezug zu Spiel"], ok:0, ex:"Beide haben eigene Attribute und erben alles von Spiel – klassischer Fall für IS-A."}]},
 {sec:"ER-Modell", topic:"Klausuraufgabe: Marcos Spielesammlung", subs:["Beziehungen","Kardinalitäten","Musterlösung"], html:`
 <p><b>Schritt 3 – Beziehungen und Kardinalitäten:</b></p>
@@ -4932,7 +4988,7 @@ ${T_(["Beziehung","Kardinalität","Begründung"],[["Publisher gibt Spiel heraus"
 ${MERKE(`Punkte gibt es für: alle Entities mit Schlüssel, alle Attribute, IS-A mit Sechseck, alle Beziehungen mit Kardinalitäten. Lies den Text am Ende noch einmal Satz für Satz gegen dein Diagramm.`)}`,
  tasks:[
   {type:"text", q:"Zeichne das vollständige ER-Diagramm in Chen-Notation auf deine Notizseite (12 P).", sol:"Rechtecke: Spiel, Publisher, Land, Plattform, Version, Rollenspiel, Actionspiel. Sechseck IS-A: Rollenspiel und Actionspiel → Spiel. Rauten: gibt heraus (Publisher 1 – n Spiel), hat Sitz (Land 1 – n Publisher), entwickelt in (Spiel n – m Land), verfügbar auf (Spiel n – m Version), gehört zu (Plattform 1 – n Version). Jedes Entity mit künstlichem Schlüssel unterstrichen."},
-  {type:"mc", q:"Welche Kardinalität hat „Spiel entwickelt in Land“?", opts:["n : m","1 : n","1 : 1"], ok:0}]},
+  {type:"mc", q:"Welche Kardinalität hat „Spiel entwickelt in Land“?", opts:["n : m","1 : n","1 : 1"], ok:0, ex:"Ein Spiel kann in mehreren Ländern entwickelt werden, und in einem Land entstehen viele Spiele: n:m."}]},
 /* ---------------- Abschnitt 3: Relationales Modell ---------------- */
 {sec:"Relationales Modell", topic:"Relationen und Schlüssel", subs:["Relation, Tupel, Attribut","Domäne","Schlüsselbegriffe"], html:`
 <p>Im relationalen Modell wird alles als <b>Relation</b> gespeichert: eine Tabelle mit benannten Spalten.</p>
@@ -4941,7 +4997,7 @@ ${MERKE(`Punkte gibt es für: alle Entities mit Schlüssel, alle Attribute, IS-A
 ${T_(["Begriff","Bedeutung"],[["Schlüsselkandidat","minimale Attributmenge, die jedes Tupel eindeutig festlegt"],["Primärschlüssel","der ausgewählte Schlüsselkandidat"],["Fremdschlüssel","Attribut, das auf den Primärschlüssel einer anderen Tabelle verweist"],["Schlüsselattribut","Attribut, das Teil eines Schlüsselkandidaten ist"]])}
 ${BSP(`In personal ist pnr der Primärschlüssel. abt_nr verweist auf abteilung, geh_stufe auf gehalt: beides sind Fremdschlüssel.`)}`,
  tasks:[
-  {type:"mc", q:"Welche Aussage über eine Relation stimmt?", opts:["Es gibt keine doppelten Zeilen und keine feste Zeilenreihenfolge","Die Zeilen stehen immer in Einfügereihenfolge","Eine Spalte darf Listen enthalten"], ok:0},
+  {type:"mc", q:"Welche Aussage über eine Relation stimmt?", opts:["Es gibt keine doppelten Zeilen und keine feste Zeilenreihenfolge","Die Zeilen stehen immer in Einfügereihenfolge","Eine Spalte darf Listen enthalten"], ok:0, ex:"Eine Relation ist eine Menge von Zeilen: keine Duplikate, keine feste Reihenfolge, nur einfache (atomare) Werte."},
   {type:"text", q:"Welche Fremdschlüssel hat die Tabelle maschine der Firmen-DB?", sol:"pnr – sie verweist auf den verantwortlichen Mitarbeiter in personal."}]},
 {sec:"Relationales Modell", topic:"Vom ER-Diagramm zu Tabellen", subs:["Entities","n:m-Beziehungen"], html:`
 <p><b>Entities</b> werden direkt zu Tabellen. Jedes Attribut wird eine Spalte, der Primärschlüssel wird unterstrichen.</p>
@@ -4949,7 +5005,7 @@ ${BSP(`In personal ist pnr der Primärschlüssel. abt_nr verweist auf abteilung,
 ${BSP(`Student n – m Vorlesung „hört“:<br>Student(<u>MtNr</u>, Name) · Vorlesung(<u>VlNr</u>, Titel) · hoert(<u>MtNr</u>, <u>VlNr</u>, Anzahl)`)}
 ${MERKE(`n:m → immer drei Tabellen: zwei Entities und eine Beziehungstabelle.`)}`,
  tasks:[
-  {type:"mc", q:"Wie viele Tabellen entstehen aus zwei Entities mit einer n:m-Beziehung?", opts:["3","2","1"], ok:0},
+  {type:"mc", q:"Wie viele Tabellen entstehen aus zwei Entities mit einer n:m-Beziehung?", opts:["3","2","1"], ok:0, ex:"Jede Entity wird eine Tabelle, die n:m-Beziehung eine dritte Tabelle mit beiden Fremdschlüsseln."},
   {type:"text", q:"eSport-Verein: Wie sieht die Tabelle für „Mitglied“ (Person n – m Verein, mit Eintrittsdatum) aus?", sol:"Mitglied(<u>PersonID</u>, <u>VereinID</u>, Eintrittsdatum) – beide IDs sind Fremdschlüssel und bilden zusammen den Primärschlüssel."}]},
 {sec:"Relationales Modell", topic:"Vom ER-Diagramm zu Tabellen", subs:["1:n und 1:1","IS-A","Weak Entity"], html:`
 <p><b>1:n:</b> Der Fremdschlüssel kommt in die Tabelle auf der <b>n-Seite</b>. Eselsbrücke: <i>Fremdschlüssel beim N</i>. Jede Zeile dort hat höchstens einen Partner, also passt er in eine Spalte.</p>
@@ -4959,8 +5015,8 @@ ${BSP(`Dozent 1 – n Vorlesung: Vorlesung(<u>VlNr</u>, Titel, DozentID)`)}
 <p><b>Weak Entity:</b> Der Schlüssel des übergeordneten Entity wird Teil des eigenen Primärschlüssels.</p>
 ${BSP(`Firmen-DB: kind(<u>pnr</u>, <u>k_vorname</u>, k_name, k_geb) – ohne pnr ist ein Kind nicht eindeutig.`)}`,
  tasks:[
-  {type:"mc", q:"Dozent 1 – n Vorlesung: In welche Tabelle kommt der Fremdschlüssel?", opts:["Vorlesung","Dozent","In eine eigene Beziehungstabelle"], ok:0},
-  {type:"mc", q:"FH-Abbild: Wie ist die Tabelle DOZENT mit MITARBEITER verbunden?", opts:["DOZENT.PIN ist Primär- und Fremdschlüssel auf MITARBEITER.PIN","Über eine Beziehungstabelle","Gar nicht, Dozent hat eigene Daten"], ok:0}]},
+  {type:"mc", q:"Dozent 1 – n Vorlesung: In welche Tabelle kommt der Fremdschlüssel?", opts:["Vorlesung","Dozent","In eine eigene Beziehungstabelle"], ok:0, ex:"Bei 1:n wandert der Schlüssel der 1-Seite als Fremdschlüssel auf die n-Seite, hier also in Vorlesung."},
+  {type:"mc", q:"FH-Abbild: Wie ist die Tabelle DOZENT mit MITARBEITER verbunden?", opts:["DOZENT.PIN ist Primär- und Fremdschlüssel auf MITARBEITER.PIN","Über eine Beziehungstabelle","Gar nicht, Dozent hat eigene Daten"], ok:0, ex:"Untertypen übernehmen den Schlüssel des Obertyps. DOZENT.PIN ist deshalb Primär- und Fremdschlüssel zugleich."}]},
 {sec:"Relationales Modell", topic:"Klausuraufgabe: Tabellen der Spielesammlung", subs:["Aufgabe 1b","Kontrolle"], html:`
 <p>Musterklausur, Aufgabe 1b (3 Punkte): „Die Datenbank wird in ein relationales Modell überführt. Schreiben Sie alle Tabellennamen auf.“</p>
 <p>Gehe dein Diagramm systematisch durch:</p>
@@ -4968,7 +5024,7 @@ ${BSP(`Firmen-DB: kind(<u>pnr</u>, <u>k_vorname</u>, k_name, k_geb) – ohne pnr
 ${MERKE(`Gefragt sind nur die Namen. Schreib trotzdem die Schlüssel dazu, wenn Zeit bleibt – es hilft dir beim Prüfen.`)}`,
  tasks:[
   {type:"text", q:"Schreibe alle Tabellen der Spielesammlung mit Schlüsseln auf.", sol:"Spiel(<u>SpielID</u>, Titel, Jahr, USK, Physisch, PublisherID) · Publisher(<u>PublisherID</u>, Name, Kontonummer, LandID) · Land(<u>LandID</u>, Name, Kürzel) · Plattform(<u>PlattformID</u>, Name) · Version(<u>VersionID</u>, Bezeichnung, PlattformID) · Rollenspiel(<u>SpielID</u>, Schwierigkeitsgrad, Spielstunden) · Actionspiel(<u>SpielID</u>, Levels, MaxSpieler) · EntwickeltIn(<u>SpielID</u>, <u>LandID</u>) · VerfuegbarAuf(<u>SpielID</u>, <u>VersionID</u>). Insgesamt 9 Tabellen."},
-  {type:"mc", q:"Erzeugt „Publisher gibt Spiel heraus“ (1:n) eine eigene Tabelle?", opts:["Nein, PublisherID wird Fremdschlüssel in Spiel","Ja, eine Beziehungstabelle","Ja, aber nur mit Attributen"], ok:0}]},
+  {type:"mc", q:"Erzeugt „Publisher gibt Spiel heraus“ (1:n) eine eigene Tabelle?", opts:["Nein, PublisherID wird Fremdschlüssel in Spiel","Ja, eine Beziehungstabelle","Ja, aber nur mit Attributen"], ok:0, ex:"Eine 1:n-Beziehung braucht keine eigene Tabelle: PublisherID wird Fremdschlüssel in Spiel."}]},
 /* ---------------- Abschnitt 4: Normalisierung ---------------- */
 {sec:"Normalisierung", topic:"Anomalien", subs:["Update-Anomalie","Insert-Anomalie","Delete-Anomalie"], html:`
 <p>Schlechte Tabellen mischen Daten, die nicht zusammengehören. Beispiel:</p>
@@ -4979,16 +5035,16 @@ ${T_(["VLNr","VL-Name","DtNr","Dozent","E-Mail"],[["71","Macht 1","A1","Yoda","y
 ${FIX(`Auf der Skriptfolie zur 2. Normalform steht in derselben Tabelle bei Vader die DtNr A1 – die gehört aber schon zu Yoda. Richtig ist A3 wie auf den vorherigen Folien.`)}
 ${MERKE(`Lösung: Die Tabelle aufteilen. Vorlesung(<u>VLNr</u>, VL-Name) und Dozent(<u>DtNr</u>, Name, E-Mail) plus eine Zuordnung liest(<u>VLNr</u>, <u>DtNr</u>).`)}`,
  tasks:[
-  {type:"mc", q:"Ein neuer Studiengang ohne Studierende lässt sich nicht speichern. Welche Anomalie?", opts:["Insert-Anomalie","Update-Anomalie","Delete-Anomalie"], ok:0},
-  {type:"mc", q:"Mit dem letzten Studenten eines Studiengangs verschwindet auch der Studiengang. Welche Anomalie?", opts:["Delete-Anomalie","Insert-Anomalie","Update-Anomalie"], ok:0}]},
+  {type:"mc", q:"Ein neuer Studiengang ohne Studierende lässt sich nicht speichern. Welche Anomalie?", opts:["Insert-Anomalie","Update-Anomalie","Delete-Anomalie"], ok:0, ex:"Insert-Anomalie: Man kann etwas nicht speichern, ohne andere, noch fehlende Daten mitzuspeichern."},
+  {type:"mc", q:"Mit dem letzten Studenten eines Studiengangs verschwindet auch der Studiengang. Welche Anomalie?", opts:["Delete-Anomalie","Insert-Anomalie","Update-Anomalie"], ok:0, ex:"Delete-Anomalie: Beim Löschen gehen ungewollt andere Informationen mit verloren."}]},
 {sec:"Normalisierung", topic:"Funktionale Abhängigkeiten", subs:["Definition","Beispiele aus der Firmen-DB"], html:`
 <p>Eine <b>funktionale Abhängigkeit</b> A → B bedeutet: Kennt man die Werte von A, liegt der Wert von B eindeutig fest.</p>
 <ul><li>{pnr} → {name, vorname, geh_stufe, abt_nr, krankenkasse}</li><li>{geh_stufe} → {betrag} (in gehalt)</li><li>{PLZ} → {Ort}</li><li>{MtNr, VlNr} → {Anzahl}</li></ul>
 <p>Prüfe Abhängigkeiten immer an der Bedeutung, nicht nur an zufälligen Daten. In der Firmen-DB heißen zwei Mitarbeiter Meier. Also gilt name → pnr <b>nicht</b>.</p>
 ${MERKE(`Ein Schlüssel ist eine Attributmenge, von der alle anderen Attribute funktional abhängen – und die minimal ist.`)}`,
  tasks:[
-  {type:"mc", q:"Gilt in personal die Abhängigkeit name → pnr?", opts:["Nein, es gibt zwei Mitarbeiter namens Meier","Ja, jeder Name ist eindeutig","Nur wenn die Tabelle sortiert ist"], ok:0},
-  {type:"mc", q:"Welche Abhängigkeit gilt in der Firmen-DB?", opts:["geh_stufe → betrag","betrag → pnr","abt_nr → pnr"], ok:0}]},
+  {type:"mc", q:"Gilt in personal die Abhängigkeit name → pnr?", opts:["Nein, es gibt zwei Mitarbeiter namens Meier","Ja, jeder Name ist eindeutig","Nur wenn die Tabelle sortiert ist"], ok:0, ex:"Meier (124) und Meier (134) haben verschiedene pnr. Der Name bestimmt die pnr also nicht."},
+  {type:"mc", q:"Welche Abhängigkeit gilt in der Firmen-DB?", opts:["geh_stufe → betrag","betrag → pnr","abt_nr → pnr"], ok:0, ex:"Jede Gehaltsstufe hat genau einen Betrag. Ein Betrag oder eine Abteilung gehört dagegen zu mehreren Mitarbeitern."}]},
 {sec:"Normalisierung", topic:"Schlüsselkandidaten bestimmen", subs:["Attributhülle","Vorgehen","Klausuraufgabe 2"], html:`
 <p>Die <b>Attributhülle</b> X⁺ enthält alle Attribute, die aus X folgen. Ist X⁺ die ganze Relation und X minimal, ist X ein Schlüsselkandidat.</p>
 <ol><li>Attribute, die <b>nie rechts</b> in einer Abhängigkeit stehen, müssen in jedem Schlüssel stecken.</li><li>Hülle dieser Menge bilden.</li><li>Reicht sie nicht, schrittweise weitere Attribute dazunehmen.</li></ol>
@@ -4997,7 +5053,7 @@ ${T_(["Abhängigkeit"],[["C → A"],["(B, C) → E"],["E → A"],["A → D"]])}
 <p>B und C stehen nie rechts, gehören also in jeden Schlüssel. Hülle von {B, C}: B, C → A (wegen C → A) → D (wegen A → D) → E (wegen B, C → E). Damit sind alle fünf Attribute erreicht.</p>`,
  tasks:[
   {type:"text", q:"Bestimme alle Schlüsselkandidaten von R1 und begründe, warum es keine weiteren gibt.", sol:"Einziger Schlüsselkandidat ist {B, C}. B und C stehen in keiner Abhängigkeit rechts, müssen also in jedem Schlüssel enthalten sein. {B, C} erzeugt bereits alle Attribute und ist minimal ({B} allein und {C} allein reichen nicht: {C}⁺ = {C, A, D}). Jede andere Menge müsste B und C enthalten und wäre damit nicht minimal."},
-  {type:"mc", q:"Was ist die Hülle {C}⁺?", opts:["{C, A, D}","{C, A}","{A, B, C, D, E}"], ok:0}]},
+  {type:"mc", q:"Was ist die Hülle {C}⁺?", opts:["{C, A, D}","{C, A}","{A, B, C, D, E}"], ok:0, ex:"C → A, dann A → D. Für (B, C) → E fehlt B, also endet die Hülle bei {C, A, D}."}]},
 {sec:"Normalisierung", topic:"Die Normalformen", subs:["1. Normalform","2. Normalform","3. Normalform"], html:`
 <p><b>1NF:</b> Alle Werte sind atomar. Keine Listen in einem Feld („Prüfungen: 3, 7, 9“), keine zusammengesetzten Felder („Name: Karl Lehmann“).</p>
 <p><b>2NF:</b> 1NF und kein Nichtschlüsselattribut hängt nur von einem <b>Teil</b> eines Schlüssels ab. Betrifft nur zusammengesetzte Schlüssel.</p>
@@ -5006,7 +5062,7 @@ ${T_(["Prüfschritt","Frage","Nein →"],[["1NF","Alle Werte atomar?","nicht in 
 ${BSP(`Student(<u>MtNr</u>, Name, StgNr, Studiengang): MtNr → StgNr → Studiengang ist transitiv, also nicht in 3NF. Lösung: Studiengang(<u>StgNr</u>, Studiengang) auslagern.`)}`,
  tasks:[
   {type:"mc", q:"hoert(MtNr, VlNr, Anzahl, VL-Name) mit Schlüssel (MtNr, VlNr) und VlNr → VL-Name. Welche Normalform ist verletzt?", opts:["2NF","1NF","3NF, aber 2NF ist erfüllt"], ok:0, ex:"VL-Name hängt nur vom Schlüsselteil VlNr ab."},
-  {type:"mc", q:"Kann eine Tabelle mit einspaltigem Primärschlüssel (und keinem anderen Schlüssel) gegen die 2NF verstoßen?", opts:["Nein, es gibt keinen echten Teil des Schlüssels","Ja, immer","Nur wenn sie mehr als 3 Spalten hat"], ok:0}]},
+  {type:"mc", q:"Kann eine Tabelle mit einspaltigem Primärschlüssel (und keinem anderen Schlüssel) gegen die 2NF verstoßen?", opts:["Nein, es gibt keinen echten Teil des Schlüssels","Ja, immer","Nur wenn sie mehr als 3 Spalten hat"], ok:0, ex:"Die 2NF verbietet Abhängigkeiten von einem echten Teil eines Schlüssels. Ein einspaltiger Schlüssel hat keinen echten Teil."}]},
 {sec:"Normalisierung", topic:"Klausuraufgabe: Normalform bestimmen und herstellen", subs:["Aufgabe 3a","Aufgabe 3b","Denormalisierung"], html:`
 <p>Wieder R1 = {A, B, C, D, E} mit C → A, (B, C) → E, E → A, A → D und dem Schlüssel (B, C).</p>
 <p><b>3a (3 P):</b> 1NF ist erfüllt (atomare Werte vorausgesetzt). 2NF ist verletzt: A hängt mit C → A nur von einem Teil des Schlüssels ab, über A → D auch D. Die Relation ist also nur in <b>1NF</b>.</p>
@@ -5016,7 +5072,7 @@ ${T_(["Relation","Schlüssel","Abhängigkeit"],[["R1(B, C, E)","(B, C)","(B, C) 
  tasks:[
   {type:"text", q:"Aufgabe 3a: In welcher Normalform ist R1 und warum?", sol:"Nur in 1NF. 1NF gilt (atomare Werte). 2NF ist verletzt, weil das Nichtschlüsselattribut A schon vom Schlüsselteil C abhängt (C → A), ebenso D über C → A → D. Damit kann auch 3NF nicht gelten; zusätzlich gibt es transitive Abhängigkeiten wie (B, C) → E → A."},
   {type:"text", q:"Aufgabe 3b: Bring R1 in die 3NF.", sol:"R1(<u>B</u>, <u>C</u>, E), R2(<u>C</u>, A), R3(<u>E</u>, A), R4(<u>A</u>, D). Jede Relation enthält genau eine Abhängigkeit, deren linke Seite Schlüssel ist – also alle in 3NF. Der ursprüngliche Schlüssel (B, C) bleibt in R1 erhalten."},
-  {type:"mc", q:"Wann ist Denormalisierung am ehesten sinnvoll?", opts:["Bei viel gelesenen, kaum geänderten Daten","Bei Daten, die ständig geändert werden","Immer, weil Normalformen langsam sind"], ok:0}]},
+  {type:"mc", q:"Wann ist Denormalisierung am ehesten sinnvoll?", opts:["Bei viel gelesenen, kaum geänderten Daten","Bei Daten, die ständig geändert werden","Immer, weil Normalformen langsam sind"], ok:0, ex:"Denormalisierung spart JOINs beim Lesen, macht Änderungen aber aufwendiger. Das lohnt sich nur bei selten geänderten Daten."}]},
 /* ---------------- Abschnitt 5: SQL – erste Abfragen ---------------- */
 {sec:"SQL: erste Abfragen", topic:"Die Firmen-Datenbank", subs:["Tabellen und Spalten","Projektion und Selektion"], html:`
 <p>Alle SQL-Übungen nutzen die Firmen-DB. Die wichtigsten Tabellen:</p>
@@ -5024,8 +5080,8 @@ ${T_(["Tabelle","Spalten","Zeilen"],[["personal","pnr, name, vorname, geh_stufe,
 <p><b>Projektion</b> = Spalten auswählen (im SELECT). <b>Selektion</b> = Zeilen auswählen (im WHERE). Das Ergebnis ist immer wieder eine Tabelle.</p>
 ${FIX(`Im Skript heißt Abteilung d12 „Projektleitung“, in der Firmen-DB „Projektierung“. Maßgeblich für Abfragen ist der Wert in der Datenbank.`)}`,
  tasks:[
-  {type:"mc", q:"Wie viele Zeilen hat die Tabelle personal?", opts:["16","8","9"], ok:0},
-  {type:"mc", q:"Was ist eine Projektion?", opts:["Die Auswahl von Spalten","Die Auswahl von Zeilen","Das Verbinden zweier Tabellen"], ok:0}]},
+  {type:"mc", q:"Über welche Spalte verbindest du personal mit abteilung?", opts:["abt_nr","pnr","name"], ok:0, ex:"personal.abt_nr ist der Fremdschlüssel auf abteilung.abt_nr."},
+  {type:"mc", q:"Was ist eine Projektion?", opts:["Die Auswahl von Spalten","Die Auswahl von Zeilen","Das Verbinden zweier Tabellen"], ok:0, ex:"Projektion wählt Spalten aus (SELECT-Liste). Zeilen auswählen heißt Selektion (WHERE)."}]},
 {sec:"SQL: erste Abfragen", topic:"SELECT, FROM, WHERE", subs:["Das Grundmuster","Texte in Anführungszeichen"], html:`
 <p>Jede Abfrage hat dasselbe Grundmuster und endet mit einem Semikolon:</p>
 ${Q_("SELECT spalte1, spalte2\nFROM firma.tabelle\nWHERE bedingung;")}
@@ -5035,7 +5091,7 @@ ${MERKE(`Fehlen die Anführungszeichen, hält die Datenbank den Wert für einen 
  tasks:[
   {type:"sql", q:"Arbeitsbogen 1a: Für die Telefonliste Nachname und Vorname aller Mitarbeiter.", sol:"SELECT name, vorname\nFROM firma.personal;", result:"16 Zeilen, 2 Spalten."},
   {type:"sql", q:"Arbeitsbogen 1b: Wer ist bei der aok versichert? Zeige Nachname und Vorname.", sol:"SELECT name, vorname\nFROM firma.personal\nWHERE krankenkasse = 'aok';", result:"7 Zeilen: Lehmann, Meier (Richard), Wutschke, Schroeder, Schulz, Schultze, Krohn."},
-  {type:"mc", q:"Was passiert bei WHERE krankenkasse = aok (ohne Anführungszeichen)?", opts:["Fehler: Unknown column 'aok'","Leeres Ergebnis","Es funktioniert genauso"], ok:0}]},
+  {type:"mc", q:"Was passiert bei WHERE krankenkasse = aok (ohne Anführungszeichen)?", opts:["Fehler: Unknown column 'aok'","Leeres Ergebnis","Es funktioniert genauso"], ok:0, ex:"Ohne Anführungszeichen hält SQL aok für einen Spaltennamen, und die Spalte gibt es nicht."}]},
 {sec:"SQL: erste Abfragen", topic:"Mehrere Bedingungen", subs:["AND und OR","Klammern","Typischer Fehler"], html:`
 <p>Bedingungen werden mit <b>AND</b> (beide müssen gelten) und <b>OR</b> (eine reicht) verknüpft. <b>AND bindet stärker als OR</b> – wie Punkt vor Strich.</p>
 ${Q_("SELECT * FROM firma.personal\nWHERE (krankenkasse = 'aok' OR krankenkasse = 'tkk')\n  AND geh_stufe = 'it1';")}
@@ -5051,7 +5107,7 @@ ${T_(["Operator","Bedeutung"],[["= &lt;&gt;","gleich, ungleich"],["&lt; &lt;=","
  tasks:[
   {type:"sql", q:"Arbeitsbogen 2a: Welche Maschinen hatten neu einen Wert unter 30000 Euro? Zeige name und neuwert.", sol:"SELECT name, neuwert\nFROM firma.maschine\nWHERE neuwert < 30000;", result:"1 Zeile: Hobelmaschine, 29000. Mit <= wären es 3 Zeilen (dazu zwei Bohrmaschinen mit genau 30000)."},
   {type:"sql", q:"Arbeitsbogen 2b: Welche Drehbank wurde nach dem Jahr 2000 angeschafft? Zeige alle Spalten.", sol:"SELECT *\nFROM firma.maschine\nWHERE name = 'Drehbank' AND ansch_datum >= '2001-01-01';", result:"1 Zeile: mnr 16, Drehbank, pnr 134, 2001-11-25, Neuwert 32000, Zeitwert 23000."},
-  {type:"mc", q:"Welche Bedingung ist gleichwertig zu pnr BETWEEN 100 AND 200?", opts:["pnr >= 100 AND pnr <= 200","pnr > 100 AND pnr < 200","pnr >= 100 OR pnr <= 200"], ok:0}]},
+  {type:"mc", q:"Welche Bedingung ist gleichwertig zu pnr BETWEEN 100 AND 200?", opts:["pnr >= 100 AND pnr <= 200","pnr > 100 AND pnr < 200","pnr >= 100 OR pnr <= 200"], ok:0, ex:"BETWEEN schließt beide Grenzen ein, also >= und <=."}]},
 {sec:"SQL: erste Abfragen", topic:"Muster und fehlende Werte", subs:["LIKE mit % und _","NULL"], html:`
 <p><b>LIKE</b> vergleicht Texte mit einem Muster:</p>
 <ul><li><code>%</code> steht für beliebig viele Zeichen (auch keins).</li><li><code>_</code> steht für genau ein Zeichen.</li></ul>
@@ -5077,7 +5133,7 @@ ${T_(["Funktion","Ergebnis"],[["COUNT(*)","Anzahl der Zeilen"],["COUNT(spalte)",
  tasks:[
   {type:"sql", q:"Gib alle Krankenkassen der Firma ohne Doppelung aus – ohne GROUP BY (wie Klausuraufgabe 4b).", sol:"SELECT DISTINCT krankenkasse\nFROM firma.personal;", result:"6 Zeilen: aok, kkh, tkk, bek, bak, dak."},
   {type:"sql", q:"Wie hoch ist der durchschnittliche Neuwert einer Maschine?", sol:"SELECT AVG(neuwert) AS durchschnitt\nFROM firma.maschine;", result:"31875."},
-  {type:"mc", q:"Spalte zahl: 100, NULL, 100. Was liefert COUNT(zahl)?", opts:["2","3","1"], ok:0}]},
+  {type:"mc", q:"Spalte zahl: 100, NULL, 100. Was liefert COUNT(zahl)?", opts:["2","3","1"], ok:0, ex:"COUNT(spalte) zählt nur Werte, die nicht NULL sind. COUNT(*) würde 3 liefern."}]},
 {sec:"SQL: Gruppieren und Verknüpfen", topic:"GROUP BY und HAVING", subs:["Gruppen bilden","Gruppen filtern","Reihenfolge der Verarbeitung"], html:`
 <p><b>GROUP BY</b> fasst Zeilen mit gleichen Werten zu Gruppen zusammen; Aggregate werden dann pro Gruppe berechnet.</p>
 ${Q_("SELECT abt_nr, COUNT(*) AS anzahl\nFROM firma.personal\nGROUP BY abt_nr\nHAVING COUNT(*) >= 5;")}
@@ -5087,7 +5143,7 @@ ${FIX(`Im Skriptbeispiel steht <code>FROM frima.personal</code> – richtig ist 
  tasks:[
   {type:"sql", q:"Wie viele Mitarbeiter arbeiten in jeder Abteilung?", sol:"SELECT abt_nr, COUNT(*) AS anzahl\nFROM firma.personal\nGROUP BY abt_nr;", result:"d11: 3, d12: 1, d13: 8, d14: 2, d15: 2."},
   {type:"sql", q:"Nur Abteilungen mit mindestens 5 Mitarbeitern.", sol:"SELECT abt_nr, COUNT(*) AS anzahl\nFROM firma.personal\nGROUP BY abt_nr\nHAVING COUNT(*) >= 5;", result:"1 Zeile: d13 mit 8."},
-  {type:"mc", q:"Wo filterst du „nur Mitarbeiter mit Krankenkasse aok“ vor dem Zählen pro Abteilung?", opts:["Im WHERE","Im HAVING","Im ORDER BY"], ok:0}]},
+  {type:"mc", q:"Wo filterst du „nur Mitarbeiter mit Krankenkasse aok“ vor dem Zählen pro Abteilung?", opts:["Im WHERE","Im HAVING","Im ORDER BY"], ok:0, ex:"WHERE filtert einzelne Zeilen vor dem Gruppieren. HAVING filtert erst die fertigen Gruppen."}]},
 {sec:"SQL: Gruppieren und Verknüpfen", topic:"Tabellen verknüpfen mit JOIN", subs:["Idee","Syntax und Aliase","Vorgehen in vier Schritten"], html:`
 <p>Normalisierte Daten liegen in mehreren Tabellen. Ein <b>JOIN</b> setzt sie über gleiche Werte wieder zusammen.</p>
 ${Q_("SELECT p.name, g.betrag\nFROM firma.personal AS p\nJOIN firma.gehalt AS g ON p.geh_stufe = g.geh_stufe;")}
@@ -5110,7 +5166,7 @@ ${FIX(`Das Skript nutzt <code>SELECT DISTINCT p.name</code> für „Personen mit
 ${MERKE(`„Wie viele Maschinen betreut jede Person?“ verlangt auch die Nullen. Also LEFT JOIN und <code>COUNT(m.mnr)</code> – nicht <code>COUNT(*)</code>, das würde die NULL-Zeile als 1 zählen.`)}`,
  tasks:[
   {type:"sql", q:"Für wie viele Maschinen ist jede Person verantwortlich, auch wenn es keine ist?", sol:"SELECT p.pnr, p.name, COUNT(m.mnr) AS anzahl\nFROM firma.personal AS p\nLEFT JOIN firma.maschine AS m ON p.pnr = m.pnr\nGROUP BY p.pnr, p.name;", result:"16 Zeilen: Lehmann 3, Ehlert 2, Meier (Richard) 1, Schroeder 1, Meier (Gerd) 1, alle anderen 0."},
-  {type:"mc", q:"Warum wäre COUNT(*) bei dieser Abfrage falsch?", opts:["Personen ohne Maschine würden mit 1 gezählt","COUNT(*) ist bei JOINs verboten","Es zählt nur Maschinen ohne Person"], ok:0}]},
+  {type:"mc", q:"Warum wäre COUNT(*) bei dieser Abfrage falsch?", opts:["Personen ohne Maschine würden mit 1 gezählt","COUNT(*) ist bei JOINs verboten","Es zählt nur Maschinen ohne Person"], ok:0, ex:"Beim LEFT JOIN bekommt eine Person ohne Maschine eine Zeile mit NULL. COUNT(*) zählt sie als 1, COUNT(m.mnr) richtig als 0."}]},
 {sec:"SQL: Gruppieren und Verknüpfen", topic:"Mengenoperationen", subs:["UNION und UNION ALL","EXCEPT und INTERSECT","FULL OUTER JOIN nachbauen"], html:`
 <p><b>UNION</b> hängt zwei Ergebnisse untereinander und entfernt Duplikate; <b>UNION ALL</b> behält sie (und ist schneller). Beide Teile brauchen gleich viele Spalten mit passenden Typen. Die Spaltennamen kommen vom ersten Teil; ORDER BY nur ganz am Ende.</p>
 <p><b>EXCEPT</b> liefert die Differenz, <b>INTERSECT</b> die Schnittmenge.</p>
@@ -5118,7 +5174,7 @@ ${FIX(`1. Im Skript steht, EXCEPT funktioniere nicht in MySQL. Seit MySQL 8.0.31
 ${Q_("SELECT * FROM firma.maschine AS m RIGHT JOIN firma.personal AS p ON p.pnr = m.pnr\nUNION ALL\nSELECT * FROM firma.maschine AS m LEFT JOIN firma.personal AS p ON p.pnr = m.pnr\nWHERE p.pnr IS NULL;")}`,
  tasks:[
   {type:"sql", q:"Liste aller Vornamen aus personal und kind, jeder Name nur einmal.", sol:"SELECT k_vorname FROM firma.kind\nUNION\nSELECT vorname FROM firma.personal;", result:"22 Zeilen (16 Vornamen der Mitarbeiter plus Fritz, Ida, Sven, Klaus, Susi, Dirk)."},
-  {type:"mc", q:"Wann nimmst du UNION ALL statt UNION?", opts:["Wenn Duplikate erhalten bleiben sollen","Wenn die Spaltenzahl verschieden ist","Wenn sortiert werden soll"], ok:0}]},
+  {type:"mc", q:"Wann nimmst du UNION ALL statt UNION?", opts:["Wenn Duplikate erhalten bleiben sollen","Wenn die Spaltenzahl verschieden ist","Wenn sortiert werden soll"], ok:0, ex:"UNION entfernt Duplikate, UNION ALL behält sie."}]},
 {sec:"SQL: Gruppieren und Verknüpfen", topic:"Unterabfragen", subs:["IN, EXISTS, ANY/ALL","Korreliert oder nicht","Schritt für Schritt auswerten"], html:`
 <p>Eine <b>Unterabfrage</b> ist ein vollständiges SELECT in WHERE, FROM oder SELECT einer äußeren Abfrage.</p>
 ${T_(["Variante","Unterabfrage liefert"],[["EXISTS","beliebig viele Zeilen; geprüft wird nur „gibt es welche?“"],["= (ohne ANY/ALL)","genau einen Wert"],["= ANY, &gt; ALL …","eine Spalte, beliebig viele Zeilen"],["IN","eine Spalte, beliebig viele Zeilen"]])}
@@ -5127,7 +5183,7 @@ ${MERKE(`<code>= ANY</code> entspricht <code>IN</code>, <code>&lt;&gt; ALL</code
  tasks:[
   {type:"sql", q:"Welche Mitarbeiter sind für eine Maschine verantwortlich, die vor 2000 angeschafft wurde? Nutze IN.", sol:"SELECT name, vorname\nFROM firma.personal\nWHERE pnr IN (SELECT pnr FROM firma.maschine\n              WHERE ansch_datum < '2000-01-01');", result:"3 Zeilen: Lehmann, Meier (Richard), Schroeder. Die Unterabfrage liefert 123, 124, 126, 123."},
   {type:"sql", q:"Alle Mitarbeiter mit Kindern – diesmal mit EXISTS.", sol:"SELECT * FROM firma.personal AS p\nWHERE EXISTS (SELECT * FROM firma.kind AS k\n              WHERE k.pnr = p.pnr);", result:"5 Zeilen."},
-  {type:"mc", q:"Ist die EXISTS-Unterabfrage oben korreliert?", opts:["Ja, sie nutzt p.pnr aus der äußeren Abfrage","Nein, sie kann allein stehen","Nur bei mehr als einem Treffer"], ok:0}]},
+  {type:"mc", q:"Ist die EXISTS-Unterabfrage oben korreliert?", opts:["Ja, sie nutzt p.pnr aus der äußeren Abfrage","Nein, sie kann allein stehen","Nur bei mehr als einem Treffer"], ok:0, ex:"Korreliert heißt: Die Unterabfrage nutzt eine Spalte der äußeren Abfrage (p.pnr) und läuft für jede äußere Zeile neu."}]},
 /* ---------------- Abschnitt 7: DDL und DML ---------------- */
 {sec:"SQL: Tabellen anlegen und ändern", topic:"CREATE TABLE und Datentypen", subs:["Tabellen anlegen","Datentypen","DROP TABLE"], html:`
 ${Q_("CREATE TABLE abteilung (\n  abt_nr CHAR(3) NOT NULL,\n  name   VARCHAR(30),\n  PRIMARY KEY (abt_nr)\n);")}
@@ -5136,7 +5192,7 @@ ${T_(["Typ","Bedeutung"],[["INT","ganze Zahl"],["DECIMAL(g, k)","g Stellen insge
 ${FIX(`Die Datentyp-Tabelle im Skript ist teils ungenau: Bei <code>INTEGER(Länge)</code> gibt die Zahl in MySQL nur eine Anzeigebreite an, nicht die Bytes (INT hat immer 4 Byte). CHAR fasst in MySQL bis 255 Zeichen, VARCHAR bis 65.535 Byte (4.000 gilt für Oracle). Und im FH-Abbild steht „DATE – Datum und Uhrzeit“: DATE speichert nur das Datum.`)}`,
  tasks:[
   {type:"sql", q:"Lege die Tabelle gehalt an: geh_stufe (Text, 3 Zeichen, Primärschlüssel) und betrag (ganze Zahl).", sol:"CREATE TABLE gehalt (\n  geh_stufe CHAR(3) NOT NULL,\n  betrag    INT,\n  PRIMARY KEY (geh_stufe)\n);", result:"Leere Tabelle mit zwei Spalten."},
-  {type:"mc", q:"Welcher Typ passt für einen Geldbetrag mit Cent?", opts:["DECIMAL(8,2)","INT","CHAR(8)"], ok:0}]},
+  {type:"mc", q:"Welcher Typ passt für einen Geldbetrag mit Cent?", opts:["DECIMAL(8,2)","INT","CHAR(8)"], ok:0, ex:"DECIMAL(8,2) speichert genau zwei Nachkommastellen ohne Rundungsfehler. INT kennt keine Cent."}]},
 {sec:"SQL: Tabellen anlegen und ändern", topic:"Integritätsbedingungen", subs:["PRIMARY KEY, NOT NULL, UNIQUE","FOREIGN KEY","ON DELETE CASCADE","ALTER TABLE"], html:`
 <ul><li><b>Entity Integrity:</b> Primärschlüssel dürfen nie NULL sein. Zusammengesetzte Schlüssel nur mit <code>PRIMARY KEY (a, b)</code>.</li>
 <li><b>Referential Integrity:</b> Ein Fremdschlüssel ist NULL oder verweist auf einen vorhandenen Primärschlüssel.</li>
@@ -5144,7 +5200,7 @@ ${FIX(`Die Datentyp-Tabelle im Skript ist teils ungenau: Bei <code>INTEGER(Läng
 ${Q_("CREATE TABLE kind (\n  pnr       INT NOT NULL,\n  k_vorname VARCHAR(20) NOT NULL,\n  k_name    VARCHAR(20),\n  k_geb     INT,\n  PRIMARY KEY (pnr, k_vorname),\n  CONSTRAINT fk_kind_personal FOREIGN KEY (pnr)\n    REFERENCES personal(pnr) ON DELETE CASCADE\n);")}
 <p>Weitere Schlüssel deklariert man mit <code>UNIQUE</code>. Strukturänderungen: <code>ALTER TABLE personal ADD plz INT;</code> und <code>ALTER TABLE personal DROP plz;</code></p>`,
  tasks:[
-  {type:"mc", q:"Was bewirkt ON DELETE CASCADE in kind, wenn ein Mitarbeiter gelöscht wird?", opts:["Seine Kinder werden mitgelöscht","Das Löschen wird verhindert","Die pnr der Kinder wird NULL"], ok:0},
+  {type:"mc", q:"Was bewirkt ON DELETE CASCADE in kind, wenn ein Mitarbeiter gelöscht wird?", opts:["Seine Kinder werden mitgelöscht","Das Löschen wird verhindert","Die pnr der Kinder wird NULL"], ok:0, ex:"CASCADE gibt das Löschen an die abhängigen Zeilen weiter. Die Einträge seiner Kinder verschwinden mit."},
   {type:"sql", q:"Lege maschine an: mnr (Primärschlüssel), name, pnr (Fremdschlüssel auf personal), ansch_datum, neuwert, zeitwert.", sol:"CREATE TABLE maschine (\n  mnr         INT NOT NULL,\n  name        VARCHAR(30),\n  pnr         INT,\n  ansch_datum DATE,\n  neuwert     INT,\n  zeitwert    INT,\n  PRIMARY KEY (mnr),\n  FOREIGN KEY (pnr) REFERENCES personal(pnr)\n);", result:"Tabelle mit Fremdschlüssel auf personal."}]},
 {sec:"SQL: Tabellen anlegen und ändern", topic:"INSERT, UPDATE, DELETE", subs:["Einfügen","Ändern","Löschen"], html:`
 ${Q_("INSERT INTO personal (pnr, name, vorname, geh_stufe, abt_nr, krankenkasse)\nVALUES (240, 'Neumann', 'Lena', 'it2', 'd14', 'tkk');\n\nUPDATE praemie SET p_betrag = p_betrag * 1.1\nWHERE p_betrag > 650;\n\nDELETE FROM kind WHERE k_geb < 2000;")}
@@ -5153,7 +5209,7 @@ ${FIX(`Im Skript heißt die Tabelle in DELETE-Beispiel und Trigger „kinder“.
  tasks:[
   {type:"sql", q:"Erhöhe alle Prämien über 650 um 10 Prozent. Wie viele Zeilen ändern sich?", sol:"UPDATE praemie\nSET p_betrag = p_betrag * 1.1\nWHERE p_betrag > 650;", result:"1 Zeile: die Prämie 700 von Hahn wird 770."},
   {type:"sql", q:"Lösche alle Kinder, die vor 2000 geboren sind. Wie viele Zeilen sind betroffen?", sol:"DELETE FROM kind\nWHERE k_geb < 2000;", result:"5 Zeilen: Fritz (1997), Ida (1999), Hans (1993), Klaus (1996), Gustav (1999)."},
-  {type:"mc", q:"Was macht UPDATE personal SET krankenkasse = 'tkk'; (ohne WHERE)?", opts:["Alle 16 Mitarbeiter wechseln zur tkk","Nur der erste Mitarbeiter","Einen Fehler, weil WHERE fehlt"], ok:0}]},
+  {type:"mc", q:"Was macht UPDATE personal SET krankenkasse = 'tkk'; (ohne WHERE)?", opts:["Alle 16 Mitarbeiter wechseln zur tkk","Nur der erste Mitarbeiter","Einen Fehler, weil WHERE fehlt"], ok:0, ex:"Ohne WHERE gilt UPDATE für jede Zeile der Tabelle, hier also für alle 16 Mitarbeiter."}]},
 /* ---------------- Abschnitt 8: Weiterführende Konzepte ---------------- */
 {sec:"Weiterführende Konzepte", topic:"Index", subs:["Wozu ein Index?","Anlegen und löschen","Vor- und Nachteile"], html:`
 <p>Ein <b>Index</b> ist eine zusätzliche, sortierte Struktur – wie das Stichwortverzeichnis eines Buches. Die Datenbank findet Zeilen damit, ohne die ganze Tabelle zu durchsuchen.</p>
@@ -5162,7 +5218,7 @@ ${Q_("CREATE INDEX personal_name ON personal(name);\nDROP INDEX personal_name ON
 <li>Kosten: zusätzlicher Speicher, und jedes INSERT, UPDATE, DELETE muss den Index mitpflegen.</li><li>Abfragen müssen nicht angepasst werden; sie werden einfach schneller.</li></ul>`,
  tasks:[
   {type:"text", q:"Musterklausur 5b (2 P): Beschreiben Sie Indexe.", sol:"Ein Index ist eine zusätzliche Datenstruktur zu einer oder mehreren Spalten, die das Suchen, Sortieren und Verknüpfen beschleunigt (ähnlich einem Stichwortverzeichnis). Er wird mit CREATE INDEX angelegt, kostet aber Speicher und verlangsamt Änderungen, weil er bei INSERT, UPDATE und DELETE mitgepflegt werden muss. Für Primärschlüssel legen DBMS meist automatisch einen an."},
-  {type:"mc", q:"Wann lohnt sich ein Index am meisten?", opts:["Bei einer Spalte, nach der häufig gesucht wird","Bei einer Tabelle, in die ständig massenhaft geschrieben wird","Bei jeder Spalte, sicherheitshalber"], ok:0}]},
+  {type:"mc", q:"Wann lohnt sich ein Index am meisten?", opts:["Bei einer Spalte, nach der häufig gesucht wird","Bei einer Tabelle, in die ständig massenhaft geschrieben wird","Bei jeder Spalte, sicherheitshalber"], ok:0, ex:"Ein Index beschleunigt das Suchen, muss aber bei jeder Änderung mitgepflegt werden."}]},
 {sec:"Weiterführende Konzepte", topic:"Trigger", subs:["Ereignis, Zeitpunkt, Aktion","FOR EACH ROW","Beispiel"], html:`
 <p>Ein <b>Trigger</b> ist eine gespeicherte Aktion, die die Datenbank bei einem Ereignis an einer Tabelle automatisch ausführt.</p>
 <ul><li><b>Ereignis:</b> INSERT, UPDATE oder DELETE.</li><li><b>Zeitpunkt:</b> BEFORE (vorher, kann Werte prüfen oder ändern) oder AFTER (nachher).</li>
@@ -5180,8 +5236,8 @@ ${T_(["Aufgabe","Thema","Punkte"],[["1","ER-Diagramm und Tabellen","15"],["2","S
 ${T_(["Tabelle","Wichtige Spalten"],[["PERSON","PIN, VNAME, NNAME, KRANKENKASSE_ID"],["KRANKENKASSE","KRANKENKASSE_ID, KK_NAME"],["STUDENT","PIN, FACHSEM, BAFOEG"],["MITARBEITER","PIN, GEHALTSSTUFE_ID, KUERZEL, TITEL"],["DOZENT / SONST_MIT / ASSISTENT","PIN (Untertypen von MITARBEITER)"],["LIEST","PIN, VERANSTALTUNG_ID (Dozent hält Veranstaltung)"],["PRUEFUNG","STUDIENLEISTUNG_ID, PIN (Student), Semester, MIT_PIN (Prüfer), NOTE"],["VERANSTALTUNG","VERANSTALTUNG_ID, VERANSTALTUNG_BEZ"]])}
 ${FIX(`Im Klausurtext: „Wenn Sie mehr Platz brauche“ → „brauchen“; „Geben Sie eine Statistik Tabelle aus … aus“ → „Geben Sie eine Statistiktabelle … aus“. Im FH-Abbild ist DATE als „Datum und Uhrzeit“ erklärt – DATE enthält nur das Datum.`)}`,
  tasks:[
-  {type:"mc", q:"Welche FH-Tabelle verbindet Dozenten mit ihren Veranstaltungen?", opts:["LIEST","BETREUT","PRUEFUNG"], ok:0},
-  {type:"mc", q:"Wie viele Punkte bringt der SQL-Teil der Musterklausur?", opts:["22 von 55","8 von 55","15 von 55"], ok:0}]},
+  {type:"mc", q:"Welche FH-Tabelle verbindet Dozenten mit ihren Veranstaltungen?", opts:["LIEST","BETREUT","PRUEFUNG"], ok:0, ex:"LIEST enthält die PIN des Dozenten und die VERANSTALTUNG_ID und verbindet so beide Tabellen."},
+  {type:"mc", q:"Wo stehen im FH-Abbild Vor- und Nachname eines Dozenten?", opts:["In PERSON (VNAME, NNAME), verbunden über PIN","In DOZENT","In MITARBEITER"], ok:0, ex:"DOZENT und MITARBEITER enthalten nur die PIN. Die Namen stehen für alle Personen in PERSON."}]},
 {sec:"Klausurtraining", topic:"Aufgabe 4: SQL im FH-Abbild", subs:["4a LIKE","4b DISTINCT","4c Zählen pro Dozent"], html:`
 <p>Löse erst auf der Notizseite – so wie in der Klausur auf Papier – und vergleiche dann.</p>
 <p><b>Tipp zu 4c:</b> Dozenten ohne Vorlesung sollen mit 0 erscheinen. Das verlangt einen LEFT JOIN und COUNT über eine Spalte der rechten Tabelle.</p>`,
@@ -5192,7 +5248,7 @@ ${FIX(`Im Klausurtext: „Wenn Sie mehr Platz brauche“ → „brauchen“; „
 {sec:"Klausurtraining", topic:"Aufgabe 4: SQL im FH-Abbild", subs:["4d Unterabfrage mit IN","4e Statistik","4f Sortieren","4g UNION"], html:`
 <p><b>Zu 4d:</b> In PRUEFUNG ist <code>MIT_PIN</code> der Mitarbeiter, der die Prüfung stellt. „Semester 3 und höher“ bezieht sich auf die Spalte <code>Semester</code>. Die Aufgabe ist an dieser Stelle nicht ganz eindeutig; schreib deine Annahme in der Klausur kurz dazu.</p>`,
  tasks:[
-  {type:"sql", q:"4d (4 P): Alle Vorlesungen, die von Personen gehalten werden, die in der aok versichert sind und mindestens eine Klausur für Semester 3 und höher gestellt haben. Nutzen Sie IN mit Subquery.", sol:"SELECT v.VERANSTALTUNG_BEZ\nFROM VERANSTALTUNG v\nJOIN LIEST l ON l.VERANSTALTUNG_ID = v.VERANSTALTUNG_ID\nWHERE l.PIN IN (SELECT p.PIN FROM PERSON p\n                JOIN KRANKENKASSE k ON k.KRANKENKASSE_ID = p.KRANKENKASSE_ID\n                WHERE k.KK_NAME = 'aok')\n  AND l.PIN IN (SELECT pr.MIT_PIN FROM PRUEFUNG pr\n                WHERE pr.Semester >= 3);", result:"Alle passenden Veranstaltungen."},
+  {type:"sql", q:"4d (4 P): Alle Vorlesungen, die von Personen gehalten werden, die in der aok versichert sind und mindestens eine Klausur für Semester 3 und höher gestellt haben. Nutzen Sie IN mit Subquery.", sol:"SELECT DISTINCT v.VERANSTALTUNG_BEZ\nFROM VERANSTALTUNG v\nJOIN LIEST l ON l.VERANSTALTUNG_ID = v.VERANSTALTUNG_ID\nWHERE l.PIN IN (SELECT p.PIN FROM PERSON p\n                JOIN KRANKENKASSE k ON k.KRANKENKASSE_ID = p.KRANKENKASSE_ID\n                WHERE k.KK_NAME = 'aok')\n  AND l.PIN IN (SELECT pr.MIT_PIN FROM PRUEFUNG pr\n                WHERE pr.Semester >= 3);", result:"Alle passenden Veranstaltungen."},
   {type:"sql", q:"4e (3 P): Statistik zur BAföG-Auszahlung: kleinster, größter und durchschnittlicher Wert.", sol:"SELECT MIN(BAFOEG) AS kleinster,\n       MAX(BAFOEG) AS groesster,\n       AVG(BAFOEG) AS durchschnitt\nFROM STUDENT;", result:"1 Zeile mit drei Werten."},
   {type:"sql", q:"4f (3 P): Alle Personen alphabetisch, erst nach Name, dann nach Vorname.", sol:"SELECT NNAME, VNAME\nFROM PERSON\nORDER BY NNAME, VNAME;", result:"Alle Personen sortiert."},
   {type:"sql", q:"4g (3 P): Eine Tabelle mit allen sonstigen Mitarbeitern und Assistenten.", sol:"SELECT p.PIN, p.VNAME, p.NNAME\nFROM PERSON p JOIN SONST_MIT s ON s.PIN = p.PIN\nUNION\nSELECT p.PIN, p.VNAME, p.NNAME\nFROM PERSON p JOIN ASSISTENT a ON a.PIN = p.PIN;", result:"Beide Gruppen untereinander."}]},
@@ -5277,7 +5333,7 @@ ${FIX(`Wer Leute in der Mensa anspricht, zieht keine Zufallsstichprobe: Wer nie 
 ${TB(["Fall","Standardfehler","Verteilung"],[["σ bekannt, mit Zurücklegen oder n/N ≤ 0,05","σ/√n","normal"],["ohne Zurücklegen, n/N > 0,05","σ/√n · √((N − n)/(N − 1))","normal"],["σ unbekannt, n klein, GG normal","s/√n","t(n − 1)"],["σ unbekannt, n > 30","s/√n","≈ normal"]])}
 ${BSP(`Zuckerpakete N(1.000; 625): σ = 25. Für n = 100 ist σ_x̄ = 2,5, also P(X̄ > 1.005) = 1 − Φ(2) = 0,0228.`)}`,
  tasks:[
-  {type:"mc", q:"N = 1.000, n = 100. Endlichkeitskorrektur?", opts:["Ja, Faktor √(900/999) = 0,949","Nein, n > 30","Nur bei Anteilen"], ok:0, ex:"n/N = 0,1 > 0,05."},
+  {type:"mc", q:"N = 1.000, n = 100, Ziehen ohne Zurücklegen. Endlichkeitskorrektur?", opts:["Ja, Faktor √(900/999) = 0,949","Nein, n > 30","Nur bei Anteilen"], ok:0, ex:"n/N = 0,1 > 0,05."},
   {type:"text", q:"Sparlampen: μ = 8.000 h, σ = 50 h, n = 100. P(X̄ > 8.010)?", sol:"σ_x̄ = 5, z = 2, P = 1 − Φ(2) = 0,0228."}]},
 {sec:"Stichproben", topic:"Anteil und Varianz in der Stichprobe", subs:["Standardfehler des Anteils","χ²-Verteilung"], html:`
 <p>Für den Stichprobenanteil P gilt E(P) = π und <b>σ_p = √(π(1 − π)/n)</b>, normalverteilt bei nπ(1 − π) ≥ 9.</p>
@@ -5996,9 +6052,407 @@ function flipTo(n,opt={}){
    ===================================================================== */
 function refreshAll(){ checkAchievements(); renderNav(); renderTracker(); }
 let lastPage=null;
+/* ===== FORMELSAMMLUNG (Induktive Statistik) ===== */
+const FS_SECS=[
+ ["wr","Wahrscheinlichkeit"],["zv","Zufallsvariablen"],["vert","Verteilungen"],["appr","Näherungen"],
+ ["stich","Stichproben"],["schaetz","Schätzen"],["test","Tests"],["chi","χ²-Tests"],["quant","Quantile"]];
+const FORMELN=[
+/* --- Wahrscheinlichkeit --- */
+{id:"komplement",sec:"wr",name:"Gegenereignis",f:"P(Ā) = 1 − P(A)",
+ parts:[["A","ein Ereignis, z. B. „die Person raucht“"],["Ā","das Gegenereignis: A tritt nicht ein"],["P(A)","Wahrscheinlichkeit von A, immer zwischen 0 und 1"]],
+ wann:"Wenn „mindestens einer“, „nicht“ oder „keiner“ gefragt ist. Oft ist das Gegenereignis leichter zu rechnen.",
+ bsp:"P(X > 2) = 1 − P(X ≤ 2)",mod:["st-wr","lernen"]},
+{id:"laplace",sec:"wr",name:"Laplace-Wahrscheinlichkeit",f:"P(A) = Anzahl günstige Ergebnisse / Anzahl mögliche Ergebnisse",
+ parts:[["günstige Ergebnisse","Ergebnisse, bei denen A eintritt"],["mögliche Ergebnisse","alle Ergebnisse des Experiments"]],
+ wann:"Nur wenn alle Ergebnisse gleich wahrscheinlich sind (fairer Würfel, faire Münze, zufälliges Ziehen).",
+ bsp:"Augenzahl 6 beim fairen Würfel: P = 1/6",mod:["st-wr","lernen"]},
+{id:"addition",sec:"wr",name:"Additionssatz",f:"P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
+ parts:[["A ∪ B","A oder B (oder beide) treten ein"],["A ∩ B","A und B treten gleichzeitig ein"],["− P(A ∩ B)","der gemeinsame Teil wurde doppelt gezählt und wird einmal abgezogen"]],
+ wann:"Wenn die Wahrscheinlichkeit für „A oder B“ gesucht ist.",
+ achtung:"Nur wenn A und B sich ausschließen, fällt P(A ∩ B) weg.",mod:["st-wr","lernen"]},
+{id:"bedingt",sec:"wr",name:"Bedingte Wahrscheinlichkeit",f:"P(A|B) = P(A ∩ B) / P(B)",
+ parts:[["P(A|B)","Wahrscheinlichkeit von A, wenn man schon weiß, dass B eingetreten ist"],["P(A ∩ B)","Wahrscheinlichkeit, dass A und B gemeinsam eintreten"],["P(B)","Wahrscheinlichkeit der Bedingung, P(B) > 0"]],
+ wann:"Wenn eine Gruppe vorgegeben ist („eine Studentin“, „unter den Lesern“). Die Bedingung wird zur neuen Grundmenge.",
+ bsp:"P(Nichtraucherin | weiblich) = 250 / 400 = 0,625",mod:["st-wr","aufgaben"]},
+{id:"multiplikation",sec:"wr",name:"Multiplikationssatz",f:"P(A ∩ B) = P(A|B) · P(B)",
+ parts:[["P(A ∩ B)","A und B treten gemeinsam ein"],["P(A|B)","Wahrscheinlichkeit von A unter der Bedingung B"],["P(B)","Wahrscheinlichkeit von B"]],
+ wann:"Wenn eine gemeinsame Wahrscheinlichkeit aus einer bedingten berechnet werden soll, z. B. ein Pfad im Baumdiagramm.",
+ bsp:"P(liest ∩ weiblich) = 0,3 · 0,4 = 0,12",mod:["st-wr","aufgaben"]},
+{id:"unabhaengig",sec:"wr",name:"Stochastische Unabhängigkeit",f:"A, B unabhängig ⇔ P(A ∩ B) = P(A) · P(B) ⇔ P(A|B) = P(A)",
+ parts:[["P(A ∩ B)","gemeinsame Wahrscheinlichkeit, z. B. aus der Vierfeldertafel"],["P(A) · P(B)","Produkt der Einzelwahrscheinlichkeiten"],["P(A|B) = P(A)","das Wissen über B ändert nichts an A"]],
+ wann:"Wenn gefragt ist, ob zwei Merkmale zusammenhängen. Beide Seiten ausrechnen und vergleichen.",
+ bsp:"300/1.300 = 0,2308, aber (900/1.300) · (450/1.300) = 0,2396 → abhängig",mod:["st-wr","aufgaben"]},
+{id:"totale",sec:"wr",name:"Satz der totalen Wahrscheinlichkeit",f:"P(A) = Σ P(A|Bᵢ) · P(Bᵢ)",
+ parts:[["B₁, B₂, …","eine vollständige Zerlegung: Die Bᵢ schließen sich aus und decken alles ab (z. B. männlich/weiblich)"],["P(A|Bᵢ)","Wahrscheinlichkeit von A in der Gruppe Bᵢ"],["P(Bᵢ)","Anteil der Gruppe Bᵢ"],["Σ","Summe über alle Gruppen"]],
+ wann:"Wenn A in jeder Gruppe anders wahrscheinlich ist und die Gesamtwahrscheinlichkeit gesucht ist.",
+ bsp:"P(liest) = 0,4 · 0,6 + 0,3 · 0,4 = 0,36",mod:["st-wr","aufgaben"]},
+{id:"bayes",sec:"wr",name:"Satz von Bayes",f:"P(Bⱼ|A) = P(A|Bⱼ) · P(Bⱼ) / P(A)",
+ parts:[["P(Bⱼ|A)","gesuchte Umkehrung: Wahrscheinlichkeit der Gruppe Bⱼ, wenn A beobachtet wurde"],["P(A|Bⱼ)","bekannte Wahrscheinlichkeit von A in der Gruppe Bⱼ"],["P(Bⱼ)","Anteil der Gruppe (A-priori-Wahrscheinlichkeit)"],["P(A)","Gesamtwahrscheinlichkeit von A, meist mit der totalen Wahrscheinlichkeit berechnet"]],
+ wann:"Wenn P(A|B) gegeben ist, aber P(B|A) gesucht wird („Wie viele der Leser sind Männer?“).",
+ bsp:"P(männlich | liest) = 0,4 · 0,6 / 0,36 = 0,667",mod:["st-wr","aufgaben"]},
+/* --- Zufallsvariablen --- */
+{id:"erwartungswert",sec:"zv",name:"Erwartungswert",f:"diskret: E(X) = Σ xᵢ · f(xᵢ)<br>stetig: E(X) = ∫ x · f(x) dx",
+ parts:[["E(X) = μ","Mittelwert, der sich auf lange Sicht ergibt"],["xᵢ","mögliche Werte der Zufallsvariablen"],["f(xᵢ)","Wahrscheinlichkeit des Werts xᵢ"],["f(x)","Dichtefunktion bei stetigen Zufallsvariablen"]],
+ wann:"Wenn ein durchschnittlicher Wert gesucht ist („Wie viele Reisende im Mittel?“).",
+ achtung:"E(g(X)) ist nicht g(E(X)): Kosten pro Reisendem sind E(60/X), nicht 60/E(X).",
+ bsp:"E(X) = 1 · 0,3 + 2 · 0,4 + 3 · 0,2 + 4 · 0,1 = 2,1",mod:["st-vert","aufgaben"]},
+{id:"varianz",sec:"zv",name:"Varianz und Standardabweichung",f:"Var(X) = Σ (xᵢ − μ)² · f(xᵢ) = E(X²) − μ²<br>σ = √Var(X)",
+ parts:[["Var(X) = σ²","mittlere quadrierte Abweichung vom Erwartungswert"],["μ","Erwartungswert E(X)"],["E(X²)","Erwartungswert der quadrierten Werte"],["σ","Standardabweichung, in der Einheit von X"]],
+ wann:"Wenn die Streuung einer Zufallsvariablen gesucht ist. Die Form E(X²) − μ² ist meist schneller.",
+ bsp:"Gleichverteilung auf [0; 10]: 100/3 − 5² = 8,33",mod:["st-vert","aufgaben"]},
+{id:"gleichverteilung",sec:"zv",name:"Stetige Gleichverteilung",f:"f(x) = 1/(β − α) für α ≤ x ≤ β<br>E(X) = (α + β)/2, Var(X) = (β − α)²/12",
+ parts:[["α, β","untere und obere Grenze des Intervalls"],["1/(β − α)","konstante Dichte: jeder Wert im Intervall ist gleich wahrscheinlich"]],
+ wann:"Wenn jeder Wert in einem Intervall gleich wahrscheinlich ist.",bsp:"α = 0, β = 10: E = 5, Var = 100/12 = 8,33",mod:["st-vert","aufgaben"]},
+/* --- Verteilungen --- */
+{id:"binomial",sec:"vert",name:"Binomialverteilung B(n; π)",f:"P(X = x) = (n über x) · πˣ · (1 − π)ⁿ⁻ˣ<br>E(X) = nπ, Var(X) = nπ(1 − π)",
+ parts:[["n","Anzahl der unabhängigen Versuche"],["x","Anzahl der Treffer, x = 0, 1, …, n"],["π","Trefferwahrscheinlichkeit in jedem Versuch"],["(n über x)","Binomialkoeffizient n! / (x! (n − x)!): Zahl der Reihenfolgen für x Treffer"],["πˣ (1 − π)ⁿ⁻ˣ","Wahrscheinlichkeit einer bestimmten Reihenfolge"]],
+ wann:"Ja/Nein-Versuche mit gleicher Wahrscheinlichkeit, mit Zurücklegen oder aus einer sehr großen Grundgesamtheit (N ≥ 20n).",
+ bsp:"Ausschuss: P(X ≥ 6) bei B(12; 0,8) = 0,9961",mod:["st-vert","aufgaben"]},
+{id:"hypergeometrisch",sec:"vert",name:"Hypergeometrische Verteilung",f:"P(X = x) = (M über x) · (N − M über n − x) / (N über n)<br>E(X) = n · M/N, Var(X) = n · M/N · (1 − M/N) · (N − n)/(N − 1)",
+ parts:[["N","Größe der Grundgesamtheit"],["M","Zahl der „Treffer“-Elemente in der Grundgesamtheit"],["n","Stichprobenumfang (gezogen ohne Zurücklegen)"],["x","Zahl der Treffer in der Stichprobe"]],
+ wann:"Ziehen ohne Zurücklegen aus einer kleinen Grundgesamtheit (N < 20n).",
+ bsp:"Prüfung: N = 10, M = 5, n = 3: P(X ≥ 2) = (50 + 10)/120 = 0,5",mod:["st-vert","aufgaben"]},
+{id:"poisson",sec:"vert",name:"Poisson-Verteilung P(λ)",f:"P(X = x) = λˣ · e^(−λ) / x!<br>E(X) = Var(X) = λ",
+ parts:[["λ","mittlere Zahl der Ereignisse im betrachteten Zeitraum oder Bereich"],["x","Zahl der Ereignisse, x = 0, 1, 2, …"],["e","Eulersche Zahl 2,71828…"],["x!","Fakultät: 1 · 2 · … · x, dabei 0! = 1"]],
+ wann:"Seltene, unabhängige Ereignisse pro Zeit- oder Flächeneinheit (Tippfehler pro Seite, Autos pro Stunde).",
+ bsp:"λ = 2: P(X = 0) = e⁻² = 0,1353",mod:["st-vert","aufgaben"]},
+{id:"geometrisch",sec:"vert",name:"Geometrische Verteilung",f:"P(X = x) = (1 − π)ˣ⁻¹ · π<br>E(X) = 1/π",
+ parts:[["π","Wahrscheinlichkeit für das Ereignis in jedem Versuch"],["x","Nummer des Versuchs, bei dem das Ereignis zum ersten Mal eintritt"]],
+ wann:"Wenn gefragt ist, wie lange (wie viele Versuche) man bis zum ersten Treffer wartet.",
+ bsp:"Ausfall mit π = 0,0002: im Mittel beim 1/0,0002 = 5.000. Einschalten",mod:["st-vert","aufgaben"]},
+{id:"exponential",sec:"vert",name:"Exponentialverteilung",f:"F(x) = P(X ≤ x) = 1 − e^(−λx), x ≥ 0<br>E(X) = 1/λ",
+ parts:[["λ","Rate: Ereignisse pro Zeiteinheit (dieselbe Einheit wie x)"],["x","Wartezeit"],["F(x)","Wahrscheinlichkeit, höchstens x zu warten"]],
+ wann:"Wartezeit zwischen zwei Poisson-Ereignissen.",
+ achtung:"Einheiten angleichen: 6 Autos pro Stunde sind λ = 0,1 pro Minute.",
+ bsp:"P(X ≤ 30) = 1 − e^(−0,1 · 30) = 0,9502",mod:["st-vert","aufgaben"]},
+{id:"standardisierung",sec:"vert",name:"Normalverteilung und Standardisierung",f:"X ~ N(μ; σ²): P(X ≤ x) = Φ((x − μ)/σ)<br>P(a ≤ X ≤ b) = Φ((b − μ)/σ) − Φ((a − μ)/σ)",
+ parts:[["μ","Erwartungswert, die Mitte der Glocke"],["σ²","Varianz; in N(μ; σ²) steht die Varianz, nicht σ"],["z = (x − μ)/σ","z-Wert: um wie viele Standardabweichungen x von μ entfernt ist"],["Φ(z)","Verteilungsfunktion der Standardnormalverteilung, aus der Tabelle"]],
+ wann:"Für jede Wahrscheinlichkeit einer normalverteilten Größe, auch für Näherungen.",
+ achtung:"Bei N(10; 25) ist σ = √25 = 5, nicht 25.",
+ bsp:"P(X ≤ 15) = Φ((15 − 10)/5) = Φ(1) = 0,8413",mod:["st-vert","aufgaben"]},
+{id:"phi-symmetrie",sec:"vert",name:"Symmetrie von Φ",f:"Φ(−z) = 1 − Φ(z)<br>P(−z ≤ Z ≤ z) = 2Φ(z) − 1",
+ parts:[["Φ(z)","Tabellenwert für z ≥ 0"],["Φ(−z)","Wert für negative z, den die Tabelle meist nicht enthält"],["2Φ(z) − 1","Wahrscheinlichkeit für ein symmetrisches Intervall um die Mitte"]],
+ wann:"Bei negativen z-Werten und bei symmetrischen Bereichen wie |X − μ| ≤ e.",
+ bsp:"Φ(−2) = 1 − 0,9772 = 0,0228",mod:["st-vert","aufgaben"]},
+{id:"t-verteilung",sec:"vert",name:"t-Verteilung",f:"T ~ t(ν): P(T ≤ t) = F_t(t | ν)<br>Quantil: t(1 − α; ν)",
+ parts:[["ν","Freiheitsgrade, meist ν = n − 1"],["F_t(t | ν)","Verteilungsfunktion, aus der t-Tabelle"],["t(1 − α; ν)","Quantil: Wert, unter dem 1 − α der Verteilung liegt"]],
+ wann:"Wenn σ unbekannt ist und durch s geschätzt wird (kleine Stichproben, Grundgesamtheit normalverteilt).",
+ achtung:"Symmetrisch wie Φ: F_t(−t | ν) = 1 − F_t(t | ν). Ab ν ≥ 30 darf man mit z rechnen.",
+ bsp:"t(0,975; 15) = 2,131",mod:["st-stich","aufgaben"]},
+{id:"chi2-verteilung",sec:"vert",name:"χ²-Verteilung",f:"X ~ χ²(ν): P(X ≤ x) = F(x | ν)<br>Quantil: χ²(1 − α; ν)<br>Ab ν ≥ 30: √(2X) − √(2ν − 1) ≈ N(0; 1)",
+ parts:[["ν","Freiheitsgrade"],["F(x | ν)","Verteilungsfunktion, aus der χ²-Tabelle"],["χ²(1 − α; ν)","Quantil: Wert, unter dem 1 − α der Verteilung liegt"],["√(2X) − √(2ν − 1)","Transformation auf die Standardnormalverteilung; erlaubt ab ν ≥ 30"]],
+ wann:"Für Varianzen (Stichprobenvarianz, KI und Test für σ²) und für alle χ²-Tests.",
+ achtung:"Nicht symmetrisch: Unteres und oberes Quantil müssen beide nachgeschlagen werden.",
+ bsp:"χ²(0,95; 10) = 18,307",mod:["st-vert","aufgaben"]},
+/* --- Näherungen --- */
+{id:"faustregeln",sec:"appr",name:"Faustregeln für Näherungen",f:"Hypergeometrisch → Binomial: N ≥ 20n<br>Binomial → Poisson: n > 10 und π < 0,05, λ = nπ<br>Binomial → Normal: nπ(1 − π) ≥ 9<br>Poisson → Normal: λ ≥ 9<br>t bzw. χ² → Normal: ν ≥ 30",
+ parts:[["N, n","Größe der Grundgesamtheit, Stichprobenumfang"],["π","Trefferwahrscheinlichkeit"],["λ","Parameter der Poisson-Verteilung"],["ν","Freiheitsgrade"]],
+ wann:"Vor jeder Näherung prüfen und die Prüfung in der Klausur hinschreiben.",
+ bsp:"75 · 0,15 · 0,85 = 9,56 ≥ 9 → Normalverteilung erlaubt",mod:["st-stich","aufgaben"]},
+{id:"normal-approx",sec:"appr",name:"Normalverteilung als Näherung",f:"Binomial: μ = nπ, σ = √(nπ(1 − π))<br>Poisson: μ = λ, σ = √λ",
+ parts:[["μ","Erwartungswert der ursprünglichen Verteilung"],["σ","ihre Standardabweichung"]],
+ wann:"Wenn die Faustregel erfüllt ist und die exakte Rechnung zu lang wäre.",
+ bsp:"B(400; 0,025): μ = 10, σ = √9,75 = 3,12",mod:["st-stich","aufgaben"]},
+{id:"stetigkeitskorrektur",sec:"appr",name:"Stetigkeitskorrektur",f:"P(X ≤ k) ≈ Φ((k + 0,5 − μ)/σ)<br>P(X ≥ k) ≈ 1 − Φ((k − 0,5 − μ)/σ)",
+ parts:[["k","ganzzahlige Grenze der diskreten Verteilung"],["± 0,5","jeder ganze Wert bekommt das Intervall von k − 0,5 bis k + 0,5"],["μ, σ","Erwartungswert und Standardabweichung der Näherung"]],
+ wann:"Immer, wenn eine diskrete Verteilung (Binomial, Poisson) durch die Normalverteilung ersetzt wird.",
+ achtung:"Ohne Korrektur wäre P(X = k) = 0.",
+ bsp:"P(X ≥ 15) ≈ 1 − Φ((14,5 − 11,25)/3,09) = 0,147",mod:["st-stich","aufgaben"]},
+/* --- Stichproben --- */
+{id:"se-mittel",sec:"stich",name:"Standardfehler des Mittelwerts",f:"σ_x̄ = σ / √n",
+ parts:[["σ_x̄","Standardabweichung des Stichprobenmittels X̄"],["σ","Standardabweichung der Grundgesamtheit"],["n","Stichprobenumfang"]],
+ wann:"Bei allen Wahrscheinlichkeiten, Intervallen und Tests für einen Mittelwert.",
+ achtung:"Vierfaches n halbiert den Standardfehler.",
+ bsp:"σ = 60, n = 36: σ_x̄ = 60/6 = 10",mod:["st-stich","aufgaben"]},
+{id:"endlichkeit",sec:"stich",name:"Endlichkeitskorrektur",f:"Korrekturfaktor √((N − n)/(N − 1))",
+ parts:[["N","Größe der Grundgesamtheit"],["n","Stichprobenumfang"]],
+ wann:"Beim Ziehen ohne Zurücklegen, wenn n/N > 0,05. Der Standardfehler wird mit dem Faktor multipliziert.",
+ bsp:"N = 1.000, n = 100: √(900/999) = 0,949",mod:["st-stich","aufgaben"]},
+{id:"z-mittel",sec:"stich",name:"Verteilung des Stichprobenmittels",f:"Z = (X̄ − μ) / σ_x̄ ~ N(0; 1)<br>T = (X̄ − μ) / (S/√n) ~ t(n − 1)",
+ parts:[["X̄","Mittelwert der Stichprobe"],["μ","Mittelwert der Grundgesamtheit"],["σ_x̄","Standardfehler σ/√n (σ bekannt)"],["S","Standardabweichung der Stichprobe (σ unbekannt)"],["n − 1","Freiheitsgrade der t-Verteilung"]],
+ wann:"Z, wenn σ bekannt oder n groß ist; T, wenn σ geschätzt wird und n klein ist (Grundgesamtheit normalverteilt).",
+ bsp:"F_t((80 − 71,5)/7,07 | 4) − F_t((70 − 71,5)/7,07 | 4) = 0,431",mod:["st-stich","aufgaben"]},
+{id:"se-anteil",sec:"stich",name:"Standardfehler des Anteils",f:"E(P) = π, σ_p = √(π(1 − π)/n)",
+ parts:[["P","Anteil in der Stichprobe (Zufallsvariable)"],["π","Anteil in der Grundgesamtheit"],["n","Stichprobenumfang"],["σ_p","Standardabweichung des Stichprobenanteils"]],
+ wann:"Bei Wahrscheinlichkeiten und Tests für einen Anteil. Im Test steht dort π₀ aus der Nullhypothese.",
+ bsp:"π = 0,6, n = 400: σ_p = √(0,6 · 0,4/400) = 0,0245",mod:["st-stich","aufgaben"]},
+{id:"stichprobenvarianz",sec:"stich",name:"Stichprobenvarianz",f:"s² = 1/(n − 1) · Σ (xᵢ − x̄)²",
+ parts:[["xᵢ","einzelne Messwerte"],["x̄","Mittelwert der Stichprobe"],["n − 1","Nenner: macht den Schätzer erwartungstreu"],["s = √s²","Standardabweichung der Stichprobe"]],
+ wann:"Wenn σ unbekannt ist und aus den Daten geschätzt werden muss.",
+ bsp:"90, 60, 80, 70, 50: s² = 1.000/4 = 250",mod:["st-stich","aufgaben"]},
+{id:"chi2-varianz",sec:"stich",name:"Verteilung der Stichprobenvarianz",f:"(n − 1) · S² / σ² ~ χ²(n − 1)<br>P(S² ≤ c) = F((n − 1)c/σ² | n − 1)",
+ parts:[["S²","Stichprobenvarianz"],["σ²","Varianz der Grundgesamtheit"],["n − 1","Freiheitsgrade"],["c","Grenze für S²"]],
+ wann:"Wenn eine Wahrscheinlichkeit für die Stichprobenvarianz gesucht ist (Grundgesamtheit normalverteilt).",
+ bsp:"P(70 ≤ S² ≤ 110) = F(20,9 | 19) − F(13,3 | 19) = 0,480",mod:["st-stich","aufgaben"]},
+/* --- Schätzen --- */
+{id:"ml",sec:"schaetz",name:"Maximum-Likelihood-Schätzer",f:"L(θ) = Π f(xᵢ | θ), ln L ableiten und = 0 setzen<br>Normalverteilung: μ̂ = x̄, σ̂² = (1/n) Σ (xᵢ − x̄)²",
+ parts:[["θ","unbekannter Parameter (z. B. μ oder σ²)"],["L(θ)","Likelihood: Wahrscheinlichkeit der beobachteten Daten für den Wert θ"],["ln L","Logarithmus; hat das Maximum an derselben Stelle und ist leichter abzuleiten"],["μ̂, σ̂²","Schätzwerte"]],
+ wann:"Wenn ein Schätzer hergeleitet werden soll.",
+ achtung:"σ̂² mit Nenner n ist nicht erwartungstreu, s² mit n − 1 schon.",mod:["st-schaetz","aufgaben"]},
+{id:"ki-mu-z",sec:"schaetz",name:"Konfidenzintervall für μ (σ bekannt)",f:"x̄ ± z(1 − α/2) · σ/√n",
+ parts:[["x̄","Mittelwert der Stichprobe"],["z(1 − α/2)","Quantil der Standardnormalverteilung, z. B. 1,96 für 95 %"],["σ/√n","Standardfehler"],["1 − α","Konfidenzniveau"]],
+ wann:"Mittelwert schätzen, wenn σ bekannt ist oder n groß ist.",
+ bsp:"42 ± 2,576 · 4/√100 = [40,97; 43,03]",mod:["st-schaetz","aufgaben"]},
+{id:"ki-mu-t",sec:"schaetz",name:"Konfidenzintervall für μ (σ unbekannt)",f:"x̄ ± t(1 − α/2; n − 1) · s/√n",
+ parts:[["x̄","Mittelwert der Stichprobe"],["t(1 − α/2; n − 1)","Quantil der t-Verteilung mit n − 1 Freiheitsgraden"],["s","Standardabweichung der Stichprobe"],["n","Stichprobenumfang"]],
+ wann:"Mittelwert schätzen, wenn σ unbekannt ist und n klein ist (Grundgesamtheit normalverteilt).",
+ achtung:"Einseitig: nur eine Grenze und t(1 − α; n − 1).",
+ bsp:"42 ± 2,750 · √14/√31 = [40,15; 43,85]",mod:["st-schaetz","aufgaben"]},
+{id:"ki-anteil",sec:"schaetz",name:"Konfidenzintervall für einen Anteil",f:"p ± z(1 − α/2) · √(p(1 − p)/n)",
+ parts:[["p","Anteil in der Stichprobe"],["z(1 − α/2)","Quantil der Standardnormalverteilung"],["√(p(1 − p)/n)","geschätzter Standardfehler des Anteils"]],
+ wann:"Anteil schätzen; Voraussetzung np(1 − p) ≥ 9.",
+ bsp:"0,3 ± 1,645 · √(0,3 · 0,7/10) = [0,062; 0,538]",mod:["st-schaetz","aufgaben"]},
+{id:"ki-varianz",sec:"schaetz",name:"Konfidenzintervall für σ²",f:"[(n − 1)s² / χ²(1 − α/2; n − 1) ; (n − 1)s² / χ²(α/2; n − 1)]",
+ parts:[["s²","Stichprobenvarianz"],["χ²(1 − α/2; n − 1)","oberes Quantil, ergibt die untere Grenze"],["χ²(α/2; n − 1)","unteres Quantil, ergibt die obere Grenze"]],
+ wann:"Streuung schätzen (Grundgesamtheit normalverteilt). Für σ die Wurzel aus beiden Grenzen ziehen.",
+ achtung:"Einseitige Obergrenze: (n − 1)s² / χ²(α; n − 1).",
+ bsp:"σ ≤ √(24 · 50² / 13,848) = 65,82 €",mod:["st-schaetz","aufgaben"]},
+{id:"stichprobenumfang",sec:"schaetz",name:"Nötiger Stichprobenumfang",f:"Mittelwert: n ≥ z² · σ² / e²<br>Anteil: n ≥ z² · π(1 − π) / e², ohne Vorwissen π = 0,5",
+ parts:[["z","z(1 − α/2) zum gewünschten Konfidenzniveau"],["e","gewünschte halbe Intervallbreite (Genauigkeit)"],["σ²","Varianz der Grundgesamtheit"],["π(1 − π)","höchstens 0,25 (bei π = 0,5), deshalb der ungünstigste Fall"]],
+ wann:"Vor einer Erhebung: Wie viele Personen brauche ich für eine bestimmte Genauigkeit? Immer aufrunden.",
+ bsp:"± 3 Prozentpunkte, 95 %: 1,96² · 0,25 / 0,03² = 1.067,1 → 1.068",mod:["st-schaetz","aufgaben"]},
+/* --- Tests --- */
+{id:"hypothesen",sec:"test",name:"Hypothesen aufstellen",f:"zweiseitig: H₀: μ = μ₀, H₁: μ ≠ μ₀<br>linksseitig: H₀: μ ≥ μ₀, H₁: μ < μ₀<br>rechtsseitig: H₀: μ ≤ μ₀, H₁: μ > μ₀",
+ parts:[["H₀","Nullhypothese: enthält immer das Gleichheitszeichen (=, ≥ oder ≤)"],["H₁","Gegenhypothese: das, was man nachweisen will"],["μ₀","Vergleichswert aus der Aufgabe; genauso für π₀ oder σ₀²"],["α","Signifikanzniveau: höchstens so oft wird H₀ irrtümlich abgelehnt"]],
+ wann:"Erster Schritt jedes Tests. Signalwörter: „mindestens“ → H₀: μ ≥ μ₀; „höchstens“ → H₀: μ ≤ μ₀; „unterscheidet sich“ → zweiseitig.",
+ achtung:"Die Behauptung, die man widerlegen will, steht in H₀. Was man zeigen will, steht in H₁.",
+ bsp:"„mindestens 100 g“: H₀: μ ≥ 100, H₁: μ < 100",mod:["st-test","aufgaben"]},
+{id:"test-mu-z",sec:"test",name:"Test für μ (σ bekannt)",f:"Z = (x̄ − μ₀) / (σ/√n)",
+ parts:[["x̄","Mittelwert der Stichprobe"],["μ₀","Wert aus der Nullhypothese"],["σ/√n","Standardfehler"],["Z","Prüfgröße, unter H₀ standardnormalverteilt"]],
+ wann:"Mittelwert testen, wenn σ bekannt ist oder n > 30.",
+ achtung:"Ablehnen, wenn Z im kritischen Bereich liegt: rechtsseitig Z > z(1 − α), linksseitig Z < −z(1 − α), zweiseitig |Z| > z(1 − α/2).",
+ bsp:"Z = (1,6 − 1,5)/0,0794 = 1,26 < 1,2816",mod:["st-test","aufgaben"]},
+{id:"test-mu-t",sec:"test",name:"t-Test für μ (σ unbekannt)",f:"T = (x̄ − μ₀) / (s/√n), ν = n − 1",
+ parts:[["x̄","Mittelwert der Stichprobe"],["μ₀","Wert aus der Nullhypothese"],["s","Standardabweichung der Stichprobe"],["ν","Freiheitsgrade für das t-Quantil"]],
+ wann:"Mittelwert testen, wenn σ unbekannt und n klein ist (Grundgesamtheit normalverteilt).",
+ bsp:"T = (19,2 − 19)/(0,2/√16) = 4,0 > t(0,975; 15) = 2,131",mod:["st-test","aufgaben"]},
+{id:"kritischer-wert",sec:"test",name:"Kritischer Wert (Annahmegrenze)",f:"linksseitig: c = μ₀ − z(1 − α) · σ/√n<br>rechtsseitig: c = μ₀ + z(1 − α) · σ/√n<br>zweiseitig: μ₀ ± z(1 − α/2) · σ/√n",
+ parts:[["c","Grenze zwischen Annahme- und Ablehnungsbereich für x̄"],["μ₀","Wert aus der Nullhypothese"],["z(1 − α)","Quantil zum Signifikanzniveau α"]],
+ wann:"Wenn Annahme- und Ablehnungsbereich gesucht sind oder als Vorstufe für den Fehler 2. Art.",
+ bsp:"c = 1.000 − 1,2816 · 10 = 987,18 g",mod:["st-test","aufgaben"]},
+{id:"test-anteil",sec:"test",name:"Test für einen Anteil",f:"Z = (p − π₀) / √(π₀(1 − π₀)/n)",
+ parts:[["p","Anteil in der Stichprobe"],["π₀","Anteil aus der Nullhypothese"],["√(π₀(1 − π₀)/n)","Standardfehler unter H₀, deshalb mit π₀ statt p"]],
+ wann:"Anteil testen; Voraussetzung nπ₀(1 − π₀) ≥ 9.",
+ bsp:"Z = (0,132 − 0,1)/0,025 = 1,28 < 1,645",mod:["st-test","aufgaben"]},
+{id:"test-varianz",sec:"test",name:"Test für die Varianz",f:"χ² = (n − 1) · s² / σ₀², ν = n − 1",
+ parts:[["s²","Stichprobenvarianz"],["σ₀²","Varianz aus der Nullhypothese"],["ν","Freiheitsgrade"]],
+ wann:"Streuung testen (Grundgesamtheit normalverteilt). Kritischer Wert aus der χ²-Tabelle.",
+ bsp:"χ² = 29 · 170/100 = 49,3 < χ²(0,99; 29) = 49,59",mod:["st-test","aufgaben"]},
+{id:"fehler2",sec:"test",name:"Fehler 2. Art (β)",f:"β = P(H₀ beibehalten | H₁ wahr)<br>linksseitig: β = 1 − Φ((c − μ₁)/σ_x̄)<br>zweiseitig: β = Φ((c₂ − μ₁)/σ₁) − Φ((c₁ − μ₁)/σ₁)",
+ parts:[["c, c₁, c₂","Grenzen des Annahmebereichs, unter H₀ berechnet"],["μ₁","wahrer Wert, wenn H₀ falsch ist"],["σ_x̄, σ₁","Standardfehler unter dem wahren Wert (beim Anteil mit π₁)"],["1 − β","Trennschärfe (Power) des Tests"]],
+ wann:"Wenn gefragt ist, wie wahrscheinlich eine falsche Nullhypothese unentdeckt bleibt.",
+ achtung:"Kleineres α macht β größer. Beide sinken nur mit größerem n.",
+ bsp:"β = 1 − Φ((987,18 − 980)/10) = 0,236",mod:["st-test","aufgaben"]},
+{id:"n-alpha-beta",sec:"test",name:"Stichprobenumfang für α und β",f:"n ≥ ((z(1 − α) + z(1 − β)) · σ / (μ₁ − μ₀))²",
+ parts:[["z(1 − α)","Quantil zum Fehler 1. Art (zweiseitig z(1 − α/2))"],["z(1 − β)","Quantil zum Fehler 2. Art"],["μ₁ − μ₀","Abstand, der noch erkannt werden soll"],["σ","Standardabweichung der Grundgesamtheit"]],
+ wann:"Wenn α und β gleichzeitig vorgegeben sind. Immer aufrunden.",
+ bsp:"n ≥ ((1,645 + 1,645) · 1/0,5)² = 43,3 → 44",mod:["st-test","aufgaben"]},
+{id:"zwei-mittel",sec:"test",name:"Vergleich zweier Mittelwerte (unverbunden)",f:"s² = ((n₁ − 1)s₁² + (n₂ − 1)s₂²) / (n₁ + n₂ − 2)<br>T = (x̄₁ − x̄₂) / √(s² · (1/n₁ + 1/n₂)), ν = n₁ + n₂ − 2",
+ parts:[["x̄₁, x̄₂","Mittelwerte der beiden Stichproben"],["s₁², s₂²","Varianzen der beiden Stichproben"],["s²","gepoolte (gemeinsame) Varianz, gleiche Varianzen vorausgesetzt"],["ν","Freiheitsgrade"]],
+ wann:"Zwei unabhängige Gruppen vergleichen (doppelter t-Test).",
+ bsp:"T = (4,3 − 4,0)/√(0,7336 · (1/100 + 1/200)) = 2,86",mod:["st-klausur","aufgaben"]},
+{id:"differenzen",sec:"test",name:"Verbundene Stichproben (Differenzentest)",f:"dᵢ = xᵢ − yᵢ, T = d̄ / (s_d/√n), ν = n − 1",
+ parts:[["dᵢ","Differenz innerhalb eines Paares"],["d̄","Mittelwert der Differenzen"],["s_d","Standardabweichung der Differenzen"],["n","Zahl der Paare"]],
+ wann:"Wenn jeweils zwei Werte zusammengehören (Zwillinge, vorher/nachher).",
+ bsp:"T = 1,0/(1,275/√17) = 3,23 > t(0,99; 16) = 2,583",mod:["st-test","aufgaben"]},
+{id:"zwei-anteile",sec:"test",name:"Vergleich zweier Anteile",f:"p̄ = (x₁ + x₂)/(n₁ + n₂)<br>Z = (p₁ − p₂) / √(p̄(1 − p̄) · (1/n₁ + 1/n₂))",
+ parts:[["p₁, p₂","Anteile in den beiden Stichproben"],["x₁, x₂","Zahl der Treffer in den Stichproben"],["p̄","gemeinsamer Anteil unter H₀ (π₁ = π₂)"]],
+ wann:"Wenn zwei Gruppen auf denselben Anteil geprüft werden.",
+ bsp:"Z = (0,25 − 0,21)/√(0,226 · 0,774 · (1/300 + 1/200)) = 1,05",mod:["st-klausur","aufgaben"]},
+/* --- χ²-Tests --- */
+{id:"chi2-statistik",sec:"chi",name:"χ²-Prüfgröße",f:"χ² = Σ (hᵢ − eᵢ)² / eᵢ",
+ parts:[["hᵢ","beobachtete Häufigkeit in Klasse oder Zelle i"],["eᵢ","erwartete Häufigkeit unter H₀"],["Σ","Summe über alle Klassen bzw. Zellen"]],
+ wann:"Für Anpassungs-, Unabhängigkeits- und Homogenitätstest. Abgelehnt wird, wenn χ² > χ²(1 − α; ν).",
+ achtung:"Jedes eᵢ muss mindestens 5 sein, sonst Klassen zusammenfassen.",
+ bsp:"χ² = (4 − 10)²/10 + (31 − 20)²/20 + (65 − 70)²/70 = 10,01",mod:["st-chi","aufgaben"]},
+{id:"chi2-erwartet",sec:"chi",name:"Erwartete Häufigkeiten",f:"Anpassung: eᵢ = n · πᵢ<br>Unabhängigkeit/Homogenität: eᵢⱼ = hᵢ• · h•ⱼ / n",
+ parts:[["n","Gesamtzahl der Beobachtungen"],["πᵢ","Wahrscheinlichkeit der Klasse i unter der behaupteten Verteilung"],["hᵢ•","Zeilensumme"],["h•ⱼ","Spaltensumme"]],
+ wann:"Erster Rechenschritt jedes χ²-Tests.",
+ bsp:"60 · 30 / 120 = 15",mod:["st-chi","aufgaben"]},
+{id:"chi2-fg",sec:"chi",name:"Freiheitsgrade beim χ²-Test",f:"Anpassung: ν = k − m − 1<br>Tabelle: ν = (r − 1)(s − 1)",
+ parts:[["k","Zahl der Klassen (nach dem Zusammenfassen)"],["m","Zahl der aus den Daten geschätzten Parameter (λ: 1, μ und σ: 2)"],["r, s","Zahl der Zeilen und Spalten der Kreuztabelle"]],
+ wann:"Für den kritischen Wert χ²(1 − α; ν).",
+ bsp:"Poisson mit geschätztem λ, 4 Klassen: ν = 4 − 1 − 1 = 2",mod:["st-chi","aufgaben"]},
+{id:"p-wert",sec:"chi",name:"p-Wert",f:"p ≤ α → H₀ ablehnen<br>p > α → H₀ beibehalten",
+ parts:[["p","Wahrscheinlichkeit, unter H₀ eine mindestens so extreme Prüfgröße zu erhalten"],["α","Signifikanzniveau"]],
+ wann:"Statt des kritischen Werts: Man vergleicht direkt mit α.",
+ bsp:"χ² = 6,0 bei ν = 2: p = e⁻³ = 0,0498 ≤ 0,05 → ablehnen",mod:["st-chi","aufgaben"]},
+/* --- Quantile --- */
+{id:"z-quantile",sec:"quant",name:"Wichtige z-Quantile",f:"z(0,90) = 1,2816 · z(0,95) = 1,6449 · z(0,975) = 1,96 · z(0,99) = 2,3263 · z(0,995) = 2,5758",
+ parts:[["z(1 − α)","einseitiger Test oder einseitiges Intervall"],["z(1 − α/2)","zweiseitiger Test oder zweiseitiges Intervall"]],
+ wann:"Bei jedem Intervall und Test mit Normalverteilung.",
+ bsp:"95 % zweiseitig: z(0,975) = 1,96; einseitig: z(0,95) = 1,645",mod:["st-formel","lernen"]}
+];
+/* Welche Zeile einer Formel-Box zu welcher Formel gehört: Muster von speziell nach allgemein */
+const FS_RULES=[
+ [/H₀:\s*π₂|p̄ = \(|\(1\/300|1\/n₁ \+ 1\/n₂/,"zwei-anteile"],
+ [/μ_A|gepoolt|\(99 · 0,6|\(n₁ − 1\)|\(1\/100 \+ 1\/200\)|· 2\/17\)/,"zwei-mittel"],
+ [/μ_d|d̄|dᵢ|s_d|1,275/,"differenzen"],
+ [/H₀:/,"hypothesen"],
+ [/Bayes|P\(Bⱼ\|A\)|P\(m\|Z\)|P\(Ä\|\+\)|P\(männlich/,"bayes"],
+ [/Σ P\(A\|Bᵢ\)|P\(r₂\)|P\([^|()]+\) = [\d,]+ · [\d,]+ \+ [\d,]+ · [\d,]+/,"totale"],
+ [/unabhängig ⇔|P\(A ∩ B\) = P\(A\) · P\(B\)|≠ P\(/,"unabhaengig"],
+ [/Multiplikationssatz|P\([^)|]*∩[^)|]*\) = [\d,]+ · [\d,]+/,"multiplikation"],
+ [/∪/,"addition"],
+ [/Laplace|günstige/,"laplace"],
+ [/P\(Ā\)|P\(−\|Ä\)/,"komplement"],
+ [/P\([^)]*\|[^)]*\) = P\([^)]*∩/,"bedingt"],
+ [/n ≥ \(\(|z\(1 − β\)/,"n-alpha-beta"],
+ [/β = |σ₁ = |Annahmebereich für p/,"fehler2"],
+ [/n ≥ z²|n ≥ 1,96²|Konfidenzniveau aus gegebener Breite|Breite ∝/,"stichprobenumfang"],
+ [/σ² ∈|σ ∈|σ ≤ √\(\d+ ·|χ²\(0,05; 15\)/,"ki-varianz"],
+ [/ln L|μ̂|σ̂²/,"ml"],
+ [/χ² = [\d,]+ · [\d,]+²?\/|χ² = \d+ · [\d,]+|\(n − 1\)s²\/σ₀²/,"test-varianz"],
+ [/\(n − 1\) · S² \/ σ²|S² ≤|P\(70 ≤ S²|F\(19/,"chi2-varianz"],
+ [/ν = \(|ν = \d+ − \d+ − \d+|Homogenitätstest, ν|ν = 2, c|ν = 4 − 1|ν = \d+ − \d+ =/,"chi2-fg"],
+ [/χ² = Σ/,"chi2-statistik"],
+ [/[Ee]rwartet|eᵢⱼ/,"chi2-erwartet"],
+ [/χ² = Σ|χ² = [\d,]+\/|χ² = \(|χ² = [\d,]+ \+|χ² ≈|χ² = [\d,]+ >|vereinfacht: χ²/,"chi2-statistik"],
+ [/p ≤ α|p > α|p = P\(χ²/,"p-wert"],
+ [/F\([\d,]+ \| \d+\)|χ²\(0,95; 10\)|√\(2 · [\d,]+\) − √\(2|√\(2x\) = √/,"chi2-verteilung"],
+ [/± [\d.,]+ · √\([\d,]+ · [\d,]+ ?\/ ?\d+\)/,"ki-anteil"],
+ [/± (1,645|1,96|2,576|2,5758|1,2816|2,326) ·/,"ki-mu-z"],
+ [/± [\d,]+ · |t\(0,99; 19\) · s|Untergrenze: x̄ −/,"ki-mu-t"],
+ [/σ_p|E\(P\)|σ₀ = √\(|√\(0,25\/\d+\)/,"se-anteil"],
+ [/√\(\(N − n\)|√\(900\/999\)/,"endlichkeit"],
+ [/c = [\d.,]+ [−+] [\d,]+ ·|Annahme: x̄|ablehnen bei x̄/,"kritischer-wert"],
+ [/Z = \(X̄ − μ\)/,"z-mittel"],
+ [/T = \([^)]*\)\/\([\d,]+\/√\d+\)/,"test-mu-t"],
+ [/Z = \(0,[\d]+ − 0,[\d]+\)\//,"test-anteil"],
+ [/Z = \(x̄ − μ₀\)\/\(σ\/√n\)|Z = \([\d.,]+ − [\d.,]+\)\/\([\d,]+\/\d\)|Z = \([\d,]+ − [\d,]+\)\/[\d,]+$|Z = \([\d.,]+ − [\d.,]+\)\/[\d,]+;?/,"test-mu-z"],
+ [/Z = \(X̄ − μ\)|F_t\(/,"z-mittel"],
+ [/σ_x̄ =|σ̂_x̄/,"se-mittel"],
+ [/,5 − [\d,]+\)\/|Korrektur:/,"stetigkeitskorrektur"],
+ [/1 − e\^?\(?−|1 − e⁻/,"exponential"],
+ [/\/ \(\d+ über|\/ \(N über n\)/,"hypergeometrisch"],
+ [/e⁻|e\^\(−|λˣ|x!/,"poisson"],
+ [/1\/π|1\/0,0002/,"geometrisch"],
+ [/über x\)|πˣ|0,[\d]+[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]|0,[\d]+ˣ|\d+ · 0,4 · 0,6/,"binomial"],
+ [/Gleichverteilung|\(β − α\)/,"gleichverteilung"],
+ [/Var\(X\)/,"varianz"],
+ [/E\(X\)|E\(Y\)|E\(X²\)/,"erwartungswert"],
+ [/2Φ\(|Φ\(−z\)/,"phi-symmetrie"],
+ [/Φ\(/,"standardisierung"],
+ [/t\(0,\d+; ?\d+\)|arctan/,"t-verteilung"],
+ [/χ²\(0,\d+; ?\d+\)/,"chi2-verteilung"],
+ [/z\(0,\d+\) = /,"z-quantile"],
+ [/x̄ = [\d.,]+[,;] s = /,"stichprobenvarianz"]
+];
+function fsMatch(line){ for(const [re,id] of FS_RULES) if(re.test(line)) return id; return null; }
+
+/* ===== Formelsammlung: Seite, Ebene über der Seite, anklickbare Formeln ===== */
+const FS_BY=Object.fromEntries(FORMELN.map(f=>[f.id,f]));
+const fsTxt=h=>String(h).replace(/<br\s*\/?>/g," ").replace(/<[^>]+>/g,"");
+const fsNorm=s=>fsTxt(s).toLowerCase().replace(/\s+/g," ");
+function fsCard(f){
+  const m=MODULES.find(x=>x.id===f.mod[0]);
+  return `<article class="fs-card" id="fz-${f.id}" tabindex="-1" data-q="${esc(fsNorm([f.name,f.f,f.wann,...f.parts.flat()].join(" ")))}">
+    <h3>${f.name}</h3>
+    <div class="formel fs-f">${f.f}</div>
+    <h4>Bestandteile</h4>
+    <dl class="fs-parts">${f.parts.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
+    <p><b>Wann?</b> ${f.wann}</p>
+    ${f.achtung?`<p class="fs-acht"><b>Achtung:</b> ${f.achtung}</p>`:""}
+    ${f.bsp?`<p class="fs-bsp"><b>Beispiel:</b> <span class="fs-num">${f.bsp}</span></p>`:""}
+    ${m?`<a class="fs-mod" href="#${m.id}-${f.mod[1]}">${f.mod[1]==="aufgaben"?"Passende Aufgaben":"Mehr dazu"}: ${esc(m.title)}</a>`:""}
+  </article>`;
+}
+function fsHTML(){
+  return `<div class="fs">
+    <header class="fs-head">
+      <h1>Formelsammlung</h1>
+      <p class="fs-lead">Alle Formeln der Induktiven Statistik, jede mit ihren Bestandteilen, wann du sie brauchst und einem Beispiel aus den Aufgaben. Tippst du in einer Lösung auf eine Formel, landest du direkt hier.</p>
+      <label class="fs-search"><span class="sr-only">Formel suchen</span><input type="search" class="fs-q" placeholder="Suchen, z. B. Bayes, t-Test, Varianz" autocomplete="off"></label>
+      <nav class="fs-toc" aria-label="Kapitel">${FS_SECS.map(([id,n])=>`<button type="button" data-sec="${id}">${n}</button>`).join("")}</nav>
+    </header>
+    ${FS_SECS.map(([id,n])=>`<section class="fs-sec" id="fs-sec-${id}"><h2>${n}</h2>${FORMELN.filter(f=>f.sec===id).map(fsCard).join("")}</section>`).join("")}
+    <p class="fs-empty" hidden>Keine Formel gefunden. Versuch es mit einem anderen Wort.</p>
+  </div>`;
+}
+function fsWire(root){
+  const q=root.querySelector(".fs-q");
+  q.addEventListener("input",()=>{
+    const v=fsNorm(q.value).trim(); let any=false;
+    root.querySelectorAll(".fs-sec").forEach(sec=>{
+      let n=0; sec.querySelectorAll(".fs-card").forEach(c=>{ const hit=!v||c.dataset.q.includes(v); c.hidden=!hit; if(hit) n++; });
+      sec.hidden=!n; if(n) any=true;
+    });
+    root.querySelector(".fs-empty").hidden=any;
+  });
+  root.querySelectorAll(".fs-toc [data-sec]").forEach(b=>b.onclick=()=>{
+    const s=root.querySelector("#fs-sec-"+b.dataset.sec); if(s&&!s.hidden) s.scrollIntoView({block:"start",behavior:avMotionOff()?"auto":"smooth"});
+  });
+  root.querySelectorAll(".fs-mod").forEach(a=>a.addEventListener("click",()=>{ if(fsLayerOpen()) fsClose(true); }));
+}
+function fsGo(root,id){
+  const c=root.querySelector("#fz-"+CSS.escape(id)); if(!c) return;
+  c.scrollIntoView({block:"start"});
+  c.focus({preventScroll:true});
+  c.classList.remove("fs-hit"); void c.offsetWidth; c.classList.add(avMotionOff()?"fs-hit-static":"fs-hit");
+  setTimeout(()=>c.classList.remove("fs-hit","fs-hit-static"),2200);
+}
+/* Ebene über der aktuellen Seite: Zurück lässt alles so, wie es war (offene Lösung, Scrollposition) */
+let fsReturnFocus=null;
+const fsLayerOpen=()=>{ const l=document.getElementById("fsLayer"); return !!(l&&!l.hidden); };
+function fsOpen(id){
+  let layer=document.getElementById("fsLayer");
+  if(!layer){ layer=document.createElement("div"); layer.id="fsLayer"; layer.className="fs-layer"; layer.setAttribute("role","dialog"); layer.setAttribute("aria-modal","true"); layer.setAttribute("aria-label","Formelsammlung"); layer.hidden=true; document.body.appendChild(layer); }
+  const from=(document.title||"").split("›").pop().trim();
+  fsReturnFocus=document.activeElement;
+  layer.innerHTML=`<div class="fs-bar"><button class="fs-back" type="button" aria-label="Zurück zu ${esc(from||"der Seite")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Zurück</span></button><span class="fs-from">${esc(from)}</span></div>`+fsHTML();
+  layer.hidden=false; layer.scrollTop=0;
+  layer.querySelector(".fs-back").onclick=()=>fsClose(false);
+  fsWire(layer);
+  history.pushState({fs:id},"");
+  setTimeout(()=>fsGo(layer,id),0);
+}
+function fsClose(fromHistory){
+  const layer=document.getElementById("fsLayer"); if(!layer||layer.hidden) return;
+  layer.hidden=true; layer.innerHTML="";
+  if(!fromHistory && history.state&&history.state.fs) history.back();
+  if(fsReturnFocus&&fsReturnFocus.isConnected) fsReturnFocus.focus({preventScroll:true});
+  fsReturnFocus=null;
+}
+addEventListener("popstate",()=>{ if(fsLayerOpen()) fsClose(true); });
+addEventListener("keydown",e=>{ if(e.key==="Escape"&&fsLayerOpen()){ e.stopPropagation(); fsClose(false); } },true);
+/* Formel-Kästen: jede Zeile, die zu einer Formel passt, wird anklickbar */
+function fsEnhance(root){
+  root.querySelectorAll(".formel:not([data-fz])").forEach(box=>{
+    box.dataset.fz="1";
+    if(box.closest(".fs-card")) return;
+    const parts=box.innerHTML.split(/<br\s*\/?>/i);
+    let changed=false;
+    const out=parts.map(p=>{
+      const t=fsTxt(p).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();
+      const id=t&&fsMatch(t); if(!id||!FS_BY[id]) return p;
+      changed=true;
+      return `<span class="fz" data-f="${id}" tabindex="0" role="link" title="Formel erklärt: ${esc(FS_BY[id].name)}">${p}</span>`;
+    });
+    if(changed){ box.innerHTML=out.join("<br>"); box.classList.add("has-fz"); }
+  });
+}
+let fsQueued=false;
+new MutationObserver(()=>{ if(fsQueued) return; fsQueued=true; setTimeout(()=>{ fsQueued=false; fsEnhance(document.querySelector("main")); },30); })
+  .observe(document.querySelector("main"),{childList:true,subtree:true});
+function fsActivate(z){
+  const id=z.dataset.f;
+  if(document.body.dataset.page==="formeln"){ fsGo(view,id); return; }
+  fsOpen(id);
+}
+document.addEventListener("click",e=>{ const z=e.target.closest&&e.target.closest(".fz[data-f]"); if(!z) return; if(getSelection&&String(getSelection()).length>2) return; e.preventDefault(); fsActivate(z); });
+document.addEventListener("keydown",e=>{ if(e.key!=="Enter"&&e.key!==" ") return; const z=e.target.closest&&e.target.closest(".fz[data-f]"); if(!z) return; e.preventDefault(); fsActivate(z); });
+function renderFormeln(r){
+  crumb.innerHTML=`${SUBJ_NAME.stat} › <b>Formelsammlung</b>`; view.style.removeProperty("--g");
+  view.innerHTML=`<div class="fs-page">${fsHTML()}</div>`;
+  fsWire(view);
+  if(r.f) setTimeout(()=>fsGo(view,r.f),0);
+}
+
 function route(){
   const navFocus=document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#side,#crumb");
   const r=parseHash();
+  if(fsLayerOpen()) fsClose(true);
+  if(r.page==="formeln" && activeTreeId()!=="stat"){ S.settings.activeTree="stat"; persist(); TREE=null; vb=null; vbFitted=false; }
   if(r.m && (r.m.subj||"db")!==activeTreeId()){ S.settings.activeTree=r.m.subj||"db"; persist(); TREE=null; vb=null; vbFitted=false; }
   if(lastPage==="tests" && r.page!=="tests") markLeft();
   lastPage=r.m?"modul":r.page;
@@ -6016,6 +6470,7 @@ function route(){
   else if(r.page==="erfolge") renderErfolge();
   else if(r.page==="recht") renderRecht();
   else if(r.page==="heft") renderHeft(r);
+  else if(r.page==="formeln") renderFormeln(r);
   else { view.style.removeProperty("--g"); renderStart(); }
   refreshAll();
   /* Kein Seitenname: der Tab zeigt, wo man gerade ist */
