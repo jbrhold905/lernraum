@@ -1421,7 +1421,8 @@ const VERSIONS = [
   {nr:48, date:"2026-12-04", text:"Lebendigere Landschaft: Die Szene füllt jetzt die ganze Fläche, auch auf dem Handy. Ferne Berge und Hügel liegen im Dunst und wirken dadurch tiefer. Der Wind weht in unregelmäßigen Böen, der Nachbarbaum folgt etwas später. Tagsüber ziehen ab und zu Vogelschwärme vorbei, nachts schweben Glühwürmchen um den Baum. Morgens und abends ist das Licht wärmer. Die Figur wechselt zufällig ihre Tätigkeit: Sie schaut in die Ferne, winkt, sieht sich um oder wippt; nachts wärmt sie sich am Feuer, döst ein oder schaut in die Flammen. Bei „Animationen reduzieren“ bleibt alles still."},
   {nr:49, date:"2026-12-04", text:"Neue Formelsammlung für Statistik: Jede Formel ist mit allen Bestandteilen erklärt, dazu wann du sie brauchst und ein Beispiel. Tippst du in einer Lösung auf eine Formel, öffnet sich die passende Erklärung; der Zurück-Pfeil bringt dich genau dorthin zurück, wo du warst. Außerdem wurden alle Aufgaben geprüft: Fehlende Angaben ergänzt (z. B. die Messwerte bei den Zwillingen), unklare Fragen präzisiert, wenig sinnvolle Fragen (etwa „Wie viele Zeilen hat personal?“) durch Fragen zu JOINs und Tabellenverbindungen ersetzt, Erklärungen zu allen Heft-Fragen ergänzt und neue Übungsaufgaben aufgenommen (Poisson, hypergeometrisch, Krabbenbrot, t- und χ²-Verteilung, Bierausschank)."},
   {nr:50, date:"2026-12-04", text:"Datenbanken hat jetzt auch eine Formelsammlung: alle SQL-Bausteine und Regeln vom SELECT-Gerüst über JOINs und GROUP BY bis zu den Normalformen, jeweils mit Bestandteilen, Stolperfallen und Beispiel. Tippst du in einer SQL-Lösung auf eine Zeile, öffnet sich die passende Erklärung. In beiden Lernpfad-Heften stehen unter jeder Überschrift Verweise auf die Formeln der Seite, mit Zurück-Pfeil. Lösungen werden jetzt Schritt für Schritt erklärt, und unter den Aufgaben gibt es „Weitere Übungen“ zum Selbstrechnen. Den Anfang macht das Modul Wahrscheinlichkeit, die übrigen folgen."},
-  {nr:51, date:"2026-12-04", text:"Induktive Statistik ist komplett überarbeitet: Jede Aufgabe aller sieben Module hat jetzt eine Lösung Schritt für Schritt – gegeben, Formel, einsetzen, prüfen, Antwortsatz – und darunter drei weitere Übungen mit anderen Zahlen und eigener ausklappbarer Lösung. Formelzeilen in den Lösungen führen direkt in die Formelsammlung. Datenbanken folgt als Nächstes."}
+  {nr:51, date:"2026-12-04", text:"Induktive Statistik ist komplett überarbeitet: Jede Aufgabe aller sieben Module hat jetzt eine Lösung Schritt für Schritt – gegeben, Formel, einsetzen, prüfen, Antwortsatz – und darunter drei weitere Übungen mit anderen Zahlen und eigener ausklappbarer Lösung. Formelzeilen in den Lösungen führen direkt in die Formelsammlung. Datenbanken folgt als Nächstes."},
+  {nr:52, date:"2026-12-04", text:"Jetzt ist alles überarbeitet: Auch alle Datenbank-Module, die Datenbank-Klausur und die Aufgaben in beiden Lernpfad-Heften haben eine Lösung Schritt für Schritt mit Antwortsatz und je drei weitere Übungen mit eigener ausklappbarer Lösung. Die SQL-Übungen laufen alle auf der Firmen-Datenbank und sind dort geprüft. Formelzeilen und SQL-Zeilen führen direkt in die passende Formelsammlung."}
 ];
 
 /* =====================================================================
@@ -7604,6 +7605,888 @@ UPD("st-klausur",{
    ["Antwortsatz",SAS("Bei p = 0,28 liegt β schon bei 28,5 %; es wächst, je näher p an 0,3 kommt.")]),result:"β = 0,285"}]}
 });
 /*END st-klausur*/
+/*BLOCK db-konzept*/
+UPD("er-modell",{
+"e1":{sol:STEPS(
+ ["Beziehungen im Diagramm suchen",LN("Jede Raute im Diagramm ist eine Beziehung. Notiere, welche zwei Entities sie verbindet.")],
+ ["Kardinalitäten mit dem Frage-Trick",LN("Frage in beide Richtungen: „Kann ein X mehrere Y haben?“","Ja → n an der Seite von Y. Nein → 1.")],
+ ["Beispiel ausführlich",LN("Kann ein Mitarbeiter mehrere Maschinen verantworten? Ja → n an Maschine.","Kann eine Maschine mehrere Verantwortliche haben? Nein → 1 an Personal.","→ Personal 1 – n Maschine.")],
+ ["Alle Beziehungen",SF(FX("db-1n","Abteilung 1 – n Personal (arbeitet in)<br>Gehalt 1 – n Personal (eingruppiert)<br>Personal 1 – n Prämie (ausgezeichnet)<br>Personal 1 – n Maschine (verantwortlich)<br>Personal 1 – n Kind (Elternteil von)"))+LN("Kind ist eine Weak Entity: Ein Kind gibt es in der Datenbank nur zusammen mit seinem Elternteil.")],
+ ["Antwortsatz",SAS("Die Firmen-DB hat 5 Beziehungen, alle vom Typ 1 : n.")]),
+ vars:[
+ {q:"Bibliothek: Ein Leser kann mehrere Exemplare gleichzeitig ausleihen, ein Exemplar ist immer nur bei einem Leser. Welche Kardinalität hat „leiht aus“?",
+  sol:STEPS(["Frage-Trick",LN("Kann ein Leser mehrere Exemplare haben? Ja → n an Exemplar.","Kann ein Exemplar bei mehreren Lesern sein? Nein → 1 an Leser.")],
+   ["Ergebnis",SF(FX("db-1n","Leser 1 – n Exemplar"))],
+   ["Antwortsatz",SAS("„Leiht aus“ ist eine 1 : n-Beziehung. Betrachtet man die ganze Ausleih-Geschichte, wird daraus n : m.")]),result:"1 : n"},
+ {q:"Shop: Ein Kunde gibt mehrere Bestellungen auf; eine Bestellung enthält mehrere Artikel in einer Menge; ein Artikel steckt in vielen Bestellungen. Nenne beide Beziehungen.",
+  sol:STEPS(["Kunde – Bestellung",LN("Eine Bestellung gehört genau einem Kunden.")+SF(FX("db-1n","Kunde 1 – n Bestellung"))],
+   ["Bestellung – Artikel",LN("In beide Richtungen „mehrere“.")+SF(FX("db-nm","Bestellung n – m Artikel, Attribut Menge an der Beziehung"))],
+   ["Antwortsatz",SAS("Kunde–Bestellung ist 1 : n, Bestellung–Artikel ist n : m mit dem Beziehungsattribut Menge.")]),result:"1 : n und n : m"},
+ {q:"Ein Land hat genau eine Hauptstadt, eine Hauptstadt gehört zu genau einem Land. Welche Kardinalität?",
+  sol:STEPS(["Frage-Trick",LN("Mehrere Hauptstädte je Land? Nein. Mehrere Länder je Hauptstadt? Nein.")],
+   ["Ergebnis",SF(FX("db-11","Land 1 – 1 Hauptstadt"))],
+   ["Antwortsatz",SAS("Die Beziehung ist 1 : 1.")]),result:"1 : 1"}]},
+"e2":{sol:STEPS(
+ ["Entities und Attribute",LN("Person (<u>ID</u>, Name, Adresse).","Verein (<u>ID</u>, Vereinsname, Anzahl Mitglieder).","Abteilung (Name, Anzahl Mitglieder): Sie existiert nur innerhalb eines Vereins → Weak Entity mit doppeltem Rahmen.")],
+ ["Beziehung Mitglied",LN("Eine Person ist in mindestens einem Verein, ein Verein hat viele Personen.")+SF(FX("db-nm","Person n – m Verein, Attribut Eintrittsdatum"))],
+ ["Beziehung Präsident",SF(FX("db-11","Person 1 – 1 Verein (Präsident)"))],
+ ["Beziehung besteht aus",SF(FX("db-weak","Verein 1 – n Abteilung (identifizierende Beziehung, doppelter Rahmen)"))],
+ ["Was das Diagramm nicht abbilden kann",LN("Der Präsident muss Mitglied des Vereins sein.","Die Summe der Abteilungsmitglieder ist höchstens die Zahl der Vereinsmitglieder.","Jeder Verein hat eine Abteilung Hearthstone.")],
+ ["Antwortsatz",SAS("Das Diagramm hat 3 Entities und 3 Beziehungen.<br>Drei Regeln müssen als Text daneben stehen.")]),
+ vars:[
+ {q:"Schule: Lehrer unterrichten mehrere Klassen in einem Fach, eine Klasse hat viele Lehrer. Jede Klasse hat genau einen Klassenlehrer. Jeder Schüler gehört zu genau einer Klasse. Nenne die Beziehungen und eine Regel, die das Diagramm nicht zeigt.",
+  sol:STEPS(["Beziehungen",SF(FX("db-nm","Lehrer n – m Klasse (unterrichtet), Attribut Fach"))+SF(FX("db-11","Lehrer 1 – 1 Klasse (Klassenlehrer)"))+SF(FX("db-1n","Klasse 1 – n Schüler"))],
+   ["Nicht darstellbar",LN("Der Klassenlehrer muss die Klasse auch unterrichten.")],
+   ["Antwortsatz",SAS("Drei Beziehungen (n : m, 1 : 1, 1 : n); die Klassenlehrer-Regel steht als Text daneben.")]),result:"n : m, 1 : 1, 1 : n"},
+ {q:"Krankenhaus: Eine Station besteht aus Zimmern (Zimmernummern nur innerhalb der Station eindeutig). Ein Patient liegt in einem Zimmer. Ein Arzt leitet genau eine Station. Welche Entity ist schwach?",
+  sol:STEPS(["Schwache Entity erkennen",LN("Zimmer 12 gibt es auf jeder Station; erst mit der Station ist es eindeutig.")+SF(FX("db-weak","Station 1 – n Zimmer (Zimmer = Weak Entity, Teilschlüssel Zimmernummer)"))],
+   ["Weitere Beziehungen",SF(FX("db-1n","Zimmer 1 – n Patient"))+SF(FX("db-11","Arzt 1 – 1 Station (leitet)"))],
+   ["Nicht darstellbar",LN("Ein Zimmer hat höchstens 3 Patienten.")],
+   ["Antwortsatz",SAS("Zimmer ist die Weak Entity; ihr Schlüssel ist Station + Zimmernummer.")]),result:"Zimmer"},
+ {q:"Kino: Ein Film läuft in vielen Vorstellungen, eine Vorstellung zeigt genau einen Film in genau einem Saal. Kunden buchen Plätze in Vorstellungen. Nenne die Beziehungen.",
+  sol:STEPS(["Beziehungen",SF(FX("db-1n","Film 1 – n Vorstellung<br>Saal 1 – n Vorstellung"))+SF(FX("db-nm","Kunde n – m Vorstellung (bucht), Attribut Platznummer"))],
+   ["Nicht darstellbar",LN("Es dürfen nicht mehr Plätze gebucht werden, als der Saal hat.")],
+   ["Antwortsatz",SAS("Zwei 1 : n-Beziehungen und eine n : m-Beziehung mit Platznummer.")]),result:"1 : n, 1 : n, n : m"}]},
+"e3":{sol:STEPS(
+ ["Entities mit künstlichem Schlüssel",LN("Spiel, Publisher, Land, Plattform, Version, Rollenspiel, Actionspiel – jede bekommt eine ID.")],
+ ["Spezialisierung",SF(FX("db-isa","Rollenspiel (Schwierigkeitsgrad, Spielstunden) IS-A Spiel<br>Actionspiel (Levels, MaxSpieler) IS-A Spiel"))],
+ ["1 : n-Beziehungen",SF(FX("db-1n","Publisher 1 – n Spiel (gibt heraus)<br>Land 1 – n Publisher (Sitz)<br>Plattform 1 – n Version (gehört zu)"))],
+ ["n : m-Beziehungen",SF(FX("db-nm","Spiel n – m Land (entwickelt in)<br>Spiel n – m Version (verfügbar auf)"))],
+ ["Warum Version eine eigene Entity ist",LN("Ein Attribut „Version“ an Spiel–Plattform reicht nicht, wenn ein Spiel auf PS4 und PS5 erscheint.")],
+ ["Antwortsatz",SAS("Das Diagramm hat 7 Entities, eine IS-A-Hierarchie, drei 1 : n- und zwei n : m-Beziehungen.")]),
+ vars:[
+ {q:"Fahrzeugverleih: Fahrzeuge (Kennzeichen, Marke) sind Autos (Sitze) oder Transporter (Ladevolumen). Kunden mieten Fahrzeuge an einem Datum, ein Fahrzeug wird oft vermietet. Modelliere mit künstlichen Schlüsseln.",
+  sol:STEPS(["Spezialisierung",SF(FX("db-isa","Auto (Sitze) IS-A Fahrzeug<br>Transporter (Ladevolumen) IS-A Fahrzeug"))],
+   ["Beziehung",SF(FX("db-nm","Kunde n – m Fahrzeug (mietet), Attribut Datum"))],
+   ["Antwortsatz",SAS("4 Entities (Fahrzeug, Auto, Transporter, Kunde), eine IS-A-Hierarchie und eine n : m-Beziehung mit Datum.")]),result:"IS-A + n : m"},
+ {q:"Hochschule: Personen sind Studierende (Matrikelnummer) oder Dozenten (Fachgebiet). Ein Dozent hält mehrere Kurse, ein Kurs hat genau einen Dozenten. Studierende belegen Kurse und bekommen eine Note.",
+  sol:STEPS(["Spezialisierung",SF(FX("db-isa","Student (MtNr) IS-A Person<br>Dozent (Fachgebiet) IS-A Person"))],
+   ["Beziehungen",SF(FX("db-1n","Dozent 1 – n Kurs (hält)"))+SF(FX("db-nm","Student n – m Kurs (belegt), Attribut Note"))],
+   ["Antwortsatz",SAS("4 Entities, eine IS-A-Hierarchie, eine 1 : n- und eine n : m-Beziehung mit Note.")]),result:"IS-A, 1 : n, n : m"},
+ {q:"Streaming: Medien (Titel) sind Filme (Laufzeit) oder Serien (Staffeln). Eine Serie besteht aus Folgen (Folgennummer nur je Serie eindeutig). Nutzer bewerten Medien mit Sternen.",
+  sol:STEPS(["Spezialisierung",SF(FX("db-isa","Film IS-A Medium<br>Serie IS-A Medium"))],
+   ["Weak Entity",SF(FX("db-weak","Serie 1 – n Folge (Folge = Weak Entity)"))],
+   ["Bewertung",SF(FX("db-nm","Nutzer n – m Medium (bewertet), Attribut Sterne"))],
+   ["Antwortsatz",SAS("Medium mit IS-A, Folge als Weak Entity und eine n : m-Beziehung mit Sternen.")]),result:"IS-A, Weak, n : m"}]}
+});
+UPD("relational",{
+"r1":{sol:STEPS(
+ ["Kardinalität erkennen",LN("Beliebig viele in beide Richtungen → n : m.")],
+ ["Regel für n : m",SF(FX("db-nm","n : m → eigene Tabelle mit beiden Fremdschlüsseln als zusammengesetztem Primärschlüssel"))],
+ ["Tabellen",SF("Student(<u>MtNr</u>, Name)<br>Vorlesung(<u>VlNr</u>, Titel)<br>hoert(<u>MtNr</u>→Student, <u>VlNr</u>→Vorlesung)")],
+ ["Antwortsatz",SAS("Man braucht 3 Tabellen; hoert verbindet Student und Vorlesung.")]),
+ vars:[
+ {q:"Ein Autor schreibt mehrere Bücher, ein Buch hat mehrere Autoren. Überführe in Tabellen.",
+  sol:STEPS(["Kardinalität",SF(FX("db-nm","Autor n – m Buch → Zwischentabelle"))],
+   ["Tabellen",SF("Autor(<u>AutorID</u>, Name)<br>Buch(<u>ISBN</u>, Titel)<br>schreibt(<u>AutorID</u>→Autor, <u>ISBN</u>→Buch)")],
+   ["Antwortsatz",SAS("3 Tabellen, davon eine Zwischentabelle.")]),result:"3 Tabellen"},
+ {q:"Ein Kunde hat mehrere Bestellungen, eine Bestellung gehört genau einem Kunden. Überführe in Tabellen.",
+  sol:STEPS(["Regel für 1 : n",SF(FX("db-1n","1 : n → Fremdschlüssel auf der n-Seite"))],
+   ["Tabellen",SF("Kunde(<u>KNr</u>, Name)<br>Bestellung(<u>BNr</u>, Datum, KNr→Kunde)")],
+   ["Antwortsatz",SAS("2 Tabellen genügen; die Bestellung merkt sich ihren Kunden.")]),result:"2 Tabellen"},
+ {q:"Jede Person hat höchstens einen Ausweis, jeder Ausweis gehört genau einer Person. Überführe in Tabellen.",
+  sol:STEPS(["Regel für 1 : 1",SF(FX("db-11","1 : 1 → Fremdschlüssel auf einer Seite, mit UNIQUE"))],
+   ["Tabellen",SF("Person(<u>PersonID</u>, Name)<br>Ausweis(<u>AusweisNr</u>, Ablaufdatum, PersonID→Person UNIQUE)")],
+   ["Antwortsatz",SAS("2 Tabellen; UNIQUE sorgt dafür, dass niemand zwei Ausweise hat.")]),result:"2 Tabellen"}]},
+"r2":{sol:STEPS(
+ ["Entities zu Tabellen",SF("Person(<u>PersonID</u>, Name, Adresse)<br>Verein(<u>VereinID</u>, Vereinsname, AnzahlMitglieder, …)")],
+ ["n : m Mitglied",SF(FX("db-nm","Mitglied(<u>PersonID</u>, <u>VereinID</u>, Eintrittsdatum)"))],
+ ["1 : 1 Präsident",LN("Jeder Verein hat genau einen Präsidenten → Fremdschlüssel im Verein.")+SF(FX("db-11","Verein(…, PraesidentID→Person)"))],
+ ["Weak Entity Abteilung",LN("Der Schlüssel besteht aus dem Schlüssel des Vereins und dem eigenen Namen.")+SF(FX("db-weak","Abteilung(<u>VereinID</u>, <u>Name</u>, AnzahlMitglieder)"))],
+ ["Antwortsatz",SAS("Es entstehen 4 Tabellen.<br>Der Präsident steht als Fremdschlüssel im Verein, weil jeder Verein genau einen hat.")]),
+ vars:[
+ {q:"Schule (Lehrer n – m Klasse mit Fach, Klassenlehrer 1 – 1, Klasse 1 – n Schüler). Schreibe alle Tabellen.",
+  sol:STEPS(["Tabellen",SF("Lehrer(<u>LehrerID</u>, Name)<br>Klasse(<u>KlasseID</u>, Bezeichnung, KlassenlehrerID→Lehrer)<br>unterrichtet(<u>LehrerID</u>, <u>KlasseID</u>, Fach)<br>Schueler(<u>SchuelerID</u>, Name, KlasseID→Klasse)")],
+   ["Antwortsatz",SAS("4 Tabellen; Klassenlehrer und Klasse der Schüler sind Fremdschlüssel.")]),result:"4 Tabellen"},
+ {q:"Krankenhaus (Station 1 – n Zimmer als Weak Entity, Zimmer 1 – n Patient, Arzt leitet Station 1 – 1). Schreibe alle Tabellen.",
+  sol:STEPS(["Weak Entity",SF(FX("db-weak","Zimmer(<u>StationID</u>→Station, <u>ZimmerNr</u>, Betten)"))],
+   ["Übrige Tabellen",SF("Arzt(<u>ArztID</u>, Name)<br>Station(<u>StationID</u>, Name, LeiterID→Arzt)<br>Patient(<u>PatientID</u>, Name, (StationID, ZimmerNr)→Zimmer)")],
+   ["Antwortsatz",SAS("4 Tabellen; der Patient verweist mit zwei Spalten auf sein Zimmer.")]),result:"4 Tabellen"},
+ {q:"Ein Gebäude hat Räume; Raumnummern sind nur je Gebäude eindeutig. Wie sieht die Tabelle Raum aus?",
+  sol:STEPS(["Schlüssel der Weak Entity",SF(FX("db-weak","Raum(<u>GebaeudeID</u>→Gebaeude, <u>RaumNr</u>, Plaetze)"))],
+   ["Antwortsatz",SAS("Der Primärschlüssel von Raum ist zusammengesetzt aus GebaeudeID und RaumNr.")]),result:"(GebaeudeID, RaumNr)"}]},
+"r3":{sol:STEPS(
+ ["Jede Entity wird eine Tabelle",LN("Spiel, Publisher, Land, Plattform, Version, Rollenspiel, Actionspiel.","Rollenspiel und Actionspiel übernehmen als Schlüssel die ID des Spiels (IS-A).")],
+ ["1 : n braucht keine eigene Tabelle",LN("Publisher→Spiel, Land→Publisher und Plattform→Version werden Fremdschlüssel.")],
+ ["Jede n : m wird eine Tabelle",SF(FX("db-nm","EntwickeltIn (Spiel–Land)<br>VerfuegbarAuf (Spiel–Version)"))],
+ ["Antwortsatz",SAS("Es entstehen 9 Tabellen: Spiel, Publisher, Land, Plattform, Version, Rollenspiel, Actionspiel, EntwickeltIn, VerfuegbarAuf.")]),
+ vars:[
+ {q:"Fahrzeugverleih (Fahrzeug IS-A Auto/Transporter, Kunde n – m Fahrzeug). Welche Tabellen entstehen?",
+  sol:STEPS(["Zählen",LN("Entities: Fahrzeug, Auto, Transporter, Kunde.","n : m: Miete.")],
+   ["Antwortsatz",SAS("5 Tabellen: Fahrzeug, Auto, Transporter, Kunde, Miete.")]),result:"5 Tabellen"},
+ {q:"Hochschule (Person IS-A Student/Dozent, Dozent 1 – n Kurs, Student n – m Kurs). Welche Tabellen entstehen?",
+  sol:STEPS(["Zählen",LN("Entities: Person, Student, Dozent, Kurs.","1 : n: DozentID in Kurs, keine Tabelle.","n : m: belegt.")],
+   ["Antwortsatz",SAS("5 Tabellen: Person, Student, Dozent, Kurs, belegt.")]),result:"5 Tabellen"},
+ {q:"Streaming (Medium IS-A Film/Serie, Serie 1 – n Folge als Weak Entity, Nutzer n – m Medium). Welche Tabellen entstehen?",
+  sol:STEPS(["Zählen",LN("Entities: Medium, Film, Serie, Folge, Nutzer.","n : m: Bewertung.")],
+   ["Antwortsatz",SAS("6 Tabellen: Medium, Film, Serie, Folge, Nutzer, Bewertung.")]),result:"6 Tabellen"}]}
+});
+UPD("normalisierung",{
+"n1":{sol:STEPS(
+ ["Attribute sortieren",LN("Was nie rechts steht, kann von nichts abgeleitet werden und muss in jedem Schlüssel sein.","B und C stehen nie rechts.")],
+ ["Hülle von {B, C} berechnen",SF(FX("db-huelle","{B, C}⁺: C → A ⇒ A; A → D ⇒ D; (B, C) → E ⇒ E<br>{B, C}⁺ = {A, B, C, D, E}"))],
+ ["Minimalität prüfen",SF(FX("db-huelle","{C}⁺ = {C, A, D}, {B}⁺ = {B}"))+LN("Keine echte Teilmenge reicht → {B, C} ist minimal.")],
+ ["Weitere Kandidaten?",LN("Jeder Schlüssel muss B und C enthalten; {B, C} reicht schon.","Alles Größere wäre nicht minimal.")],
+ ["Antwortsatz",SAS("Der einzige Schlüsselkandidat ist {B, C}.")]),
+ vars:[
+ {q:"R(A, B, C, D) mit A → B, B → C, C → D. Bestimme alle Schlüsselkandidaten.",
+  sol:STEPS(["Nie rechts",LN("Nur A steht nie rechts.")],
+   ["Hülle",SF(FX("db-huelle","{A}⁺ = {A, B, C, D}"))],
+   ["Antwortsatz",SAS("Einziger Schlüsselkandidat ist {A}.")]),result:"{A}"},
+ {q:"R(A, B, C, D, E) mit (A, B) → C, C → D, D → E. Bestimme alle Schlüsselkandidaten.",
+  sol:STEPS(["Nie rechts",LN("A und B stehen nie rechts.")],
+   ["Hülle",SF(FX("db-huelle","{A, B}⁺ = {A, B, C, D, E}"))],
+   ["Minimalität",SF(FX("db-huelle","{A}⁺ = {A}, {B}⁺ = {B}"))],
+   ["Antwortsatz",SAS("Einziger Schlüsselkandidat ist {A, B}.")]),result:"{A, B}"},
+ {q:"R(A, B, C, D) mit A → B, B → A, A → C, C → D. Bestimme alle Schlüsselkandidaten.",
+  sol:STEPS(["Nie rechts",LN("Jedes Attribut steht irgendwo rechts → man muss probieren.")],
+   ["Hüllen",SF(FX("db-huelle","{A}⁺ = {A, B, C, D}<br>{B}⁺ = {B, A, C, D}<br>{C}⁺ = {C, D}"))],
+   ["Antwortsatz",SAS("Es gibt zwei Schlüsselkandidaten: {A} und {B}.")]),result:"{A} und {B}"}]},
+"n2":{sol:STEPS(
+ ["1NF prüfen",LN("Alle Werte sind atomar → 1NF erfüllt.")],
+ ["2NF prüfen",LN("2NF verlangt: Kein Nicht-Schlüsselattribut hängt nur von einem Teil des Schlüssels ab.","Hier gilt C → A: A hängt nur von C ab, einem Teil von (B, C). Über A → D gilt das auch für D.","→ 2NF verletzt.")],
+ ["3NF (zur Vollständigkeit)",LN("Zusätzlich gibt es die transitive Abhängigkeit (B, C) → E → A.")],
+ ["Antwortsatz",SAS("Die Relation ist nur in der 1. Normalform.")]),
+ vars:[
+ {q:"R(A, B, C, D), Schlüssel (A, B), FDs (A, B) → C und B → D. Welche Normalform?",
+  sol:STEPS(["2NF prüfen",LN("D hängt nur von B ab, einem Teil des Schlüssels → 2NF verletzt.")],
+   ["Antwortsatz",SAS("Die Relation ist in der 1. Normalform.")]),result:"1NF"},
+ {q:"R(A, B, C), Schlüssel A, FDs A → B und B → C. Welche Normalform?",
+  sol:STEPS(["2NF prüfen",LN("Der Schlüssel ist einspaltig → partielle Abhängigkeiten sind unmöglich → 2NF erfüllt.")],
+   ["3NF prüfen",LN("A → B → C: C hängt transitiv über das Nicht-Schlüsselattribut B ab → 3NF verletzt.")],
+   ["Antwortsatz",SAS("Die Relation ist in der 2. Normalform.")]),result:"2NF"},
+ {q:"R(A, B, C), Schlüssel (A, B), einzige FD (A, B) → C. Welche Normalform?",
+  sol:STEPS(["2NF und 3NF prüfen",LN("C hängt vom ganzen Schlüssel ab; es gibt keine Abhängigkeit zwischen Nicht-Schlüsselattributen.")],
+   ["Antwortsatz",SAS("Die Relation ist in der 3. Normalform.")]),result:"3NF"}]},
+"n3":{sol:STEPS(
+ ["Störende Abhängigkeiten sammeln",LN("C → A (partiell), E → A (transitiv), A → D (transitiv).")],
+ ["Je Abhängigkeit eine Relation abspalten",SF(FX("db-zerlegung","R2(<u>C</u>, A) · R3(<u>E</u>, A) · R4(<u>A</u>, D)"))],
+ ["Rest mit dem Schlüssel",SF(FX("db-zerlegung","R1(<u>B</u>, <u>C</u>, E)"))],
+ ["Abhängigkeiten erhalten",LN("E → A darf nicht verloren gehen, deshalb bekommt sie eine eigene Relation R3.")],
+ ["Antwortsatz",SAS("Die Zerlegung ergibt 4 Relationen in 3NF: R1(B, C, E), R2(C, A), R3(E, A), R4(A, D).")]),
+ vars:[
+ {q:"R(A, B, C, D), Schlüssel (A, B), FDs (A, B) → C und B → D. Bringe R in die 3NF.",
+  sol:STEPS(["Partielle Abhängigkeit abspalten",SF(FX("db-zerlegung","R2(<u>B</u>, D)"))],
+   ["Rest",SF(FX("db-zerlegung","R1(<u>A</u>, <u>B</u>, C)"))],
+   ["Antwortsatz",SAS("Zwei Relationen: R1(A, B, C) und R2(B, D).")]),result:"2 Relationen"},
+ {q:"R(A, B, C, D), Schlüssel A, FDs A → B, B → C, C → D. Bringe R in die 3NF.",
+  sol:STEPS(["Transitive Ketten auflösen",SF(FX("db-zerlegung","R1(<u>A</u>, B) · R2(<u>B</u>, C) · R3(<u>C</u>, D)"))],
+   ["Antwortsatz",SAS("Drei Relationen; jede enthält genau eine Abhängigkeit der Kette.")]),result:"3 Relationen"},
+ {q:"Bestellung(BNr, KNr, KName, ArtNr, Menge, ArtName), Schlüssel (BNr, ArtNr), FDs BNr → KNr, KNr → KName, ArtNr → ArtName. Bringe in die 3NF.",
+  sol:STEPS(["Abhängigkeiten",LN("BNr → KNr und ArtNr → ArtName sind partiell, KNr → KName ist transitiv.")],
+   ["Zerlegung",SF(FX("db-zerlegung","Bestellung(<u>BNr</u>, KNr) · Kunde(<u>KNr</u>, KName) · Artikel(<u>ArtNr</u>, ArtName) · Position(<u>BNr</u>, <u>ArtNr</u>, Menge)"))],
+   ["Antwortsatz",SAS("Vier Relationen; Menge bleibt beim ganzen Schlüssel in Position.")]),result:"4 Relationen"}]},
+"n4":{sol:STEPS(
+ ["Schlüssel bestimmen",LN("MtNr bestimmt alles → einspaltiger Schlüssel.")],
+ ["2NF prüfen",LN("Einspaltiger Schlüssel → keine partiellen Abhängigkeiten → 2NF erfüllt.")],
+ ["3NF prüfen",SF(FX("db-fd","MtNr → StgNr → Studiengang, Studienleitung"))+LN("Studiengang und Studienleitung hängen transitiv über StgNr ab → 3NF verletzt.")],
+ ["Zerlegen",SF(FX("db-zerlegung","Student(<u>MtNr</u>, Name, StgNr) · Studiengang(<u>StgNr</u>, Studiengang, Studienleitung)"))],
+ ["Antwortsatz",SAS("Die Tabelle ist in der 2NF; zerlegt in Student und Studiengang ist sie in der 3NF.")]),
+ vars:[
+ {q:"Mitarbeiter(PersNr, Name, AbtNr, AbtName, AbtLeiter). Welche Normalform? Zerlege bis zur 3NF.",
+  sol:STEPS(["Prüfen",SF(FX("db-fd","PersNr → AbtNr → AbtName, AbtLeiter"))+LN("Einspaltiger Schlüssel → 2NF; transitive Abhängigkeit → nicht 3NF.")],
+   ["Zerlegen",SF(FX("db-zerlegung","Mitarbeiter(<u>PersNr</u>, Name, AbtNr) · Abteilung(<u>AbtNr</u>, AbtName, AbtLeiter)"))],
+   ["Antwortsatz",SAS("2NF; nach der Zerlegung 3NF.")]),result:"2NF → 2 Tabellen"},
+ {q:"Pruefung(MtNr, Fach, Note, StudName) mit Schlüssel (MtNr, Fach). Welche Normalform? Zerlege bis zur 3NF.",
+  sol:STEPS(["Prüfen",SF(FX("db-fd","MtNr → StudName"))+LN("StudName hängt nur von einem Teil des Schlüssels ab → 2NF verletzt.")],
+   ["Zerlegen",SF(FX("db-zerlegung","Student(<u>MtNr</u>, StudName) · Pruefung(<u>MtNr</u>, <u>Fach</u>, Note)"))],
+   ["Antwortsatz",SAS("1NF; nach der Zerlegung 3NF.")]),result:"1NF → 2 Tabellen"},
+ {q:"Buch(ISBN, Titel, VerlagID, VerlagName, VerlagOrt). Welche Normalform? Zerlege bis zur 3NF.",
+  sol:STEPS(["Prüfen",SF(FX("db-fd","ISBN → VerlagID → VerlagName, VerlagOrt"))+LN("2NF erfüllt, 3NF verletzt.")],
+   ["Zerlegen",SF(FX("db-zerlegung","Buch(<u>ISBN</u>, Titel, VerlagID) · Verlag(<u>VerlagID</u>, VerlagName, VerlagOrt)"))],
+   ["Antwortsatz",SAS("2NF; nach der Zerlegung 3NF.")]),result:"2NF → 2 Tabellen"}]}
+});
+/*END db-konzept*/
+/*BLOCK db-sql*/
+UPD("sql-dql",{
+"1a":{steps:STEPS(
+ ["Welche Tabelle?",LN("Namen stehen in firma.personal.")+SF(FX("db-select","FROM firma.personal"))],
+ ["Welche Spalten?",LN("Nur Nachname und Vorname, getrennt durch Komma.")+SF(FX("db-select","SELECT name, vorname"))],
+ ["Keine Bedingung",LN("Alle Personen sollen auf die Liste → kein WHERE.","Das Semikolon beendet die Abfrage.")]),
+ vars:[
+ {q:"Zeige Personalnummer und Nachname aller Mitarbeiter.",sql:"SELECT pnr, name\nFROM firma.personal;",sol:LN("SELECT nennt die zwei Spalten, FROM die Tabelle, kein WHERE."),result:"16 Zeilen"},
+ {q:"Zeige Name und Neuwert aller Maschinen.",sql:"SELECT name, neuwert\nFROM firma.maschine;",sol:LN("Die Maschinen stehen in firma.maschine."),result:"8 Zeilen"},
+ {q:"Zeige Vorname und Geburtsjahr aller Kinder.",sql:"SELECT k_vorname, k_geb\nFROM firma.kind;",sol:LN("In der Tabelle kind beginnen die Spaltennamen mit k_."),result:"9 Zeilen"}]},
+"1b":{steps:STEPS(
+ ["Tabelle und Spalten",SF(FX("db-select","SELECT name, vorname<br>FROM firma.personal"))],
+ ["Zeilen filtern",LN("Nur Personen mit Krankenkasse aok. Text steht in einfachen Anführungszeichen.")+SF(FX("db-where","WHERE krankenkasse = 'aok'"))],
+ ["Typische Falle",LN("'AOK' in Großbuchstaben findet je nach Einstellung nichts; in der Tabelle steht aok klein.")]),
+ vars:[
+ {q:"Wer arbeitet in der Abteilung d11? Zeige Nachname und Vorname.",sql:"SELECT name, vorname\nFROM firma.personal\nWHERE abt_nr = 'd11';",sol:LN("Die Abteilungsnummer ist Text → in Anführungszeichen."),result:"3 Zeilen: Meier (Gerd), Haase, Hahn"},
+ {q:"Welche Maschinen sind Bohrmaschinen? Zeige Maschinennummer und Anschaffungsdatum.",sql:"SELECT mnr, ansch_datum\nFROM firma.maschine\nWHERE name = 'Bohrmaschine';",sol:LN("Gefiltert wird auf den Maschinennamen."),result:"3 Zeilen: 1, 2, 17"},
+ {q:"Wer ist in der Gehaltsstufe it1?",sql:"SELECT name, vorname\nFROM firma.personal\nWHERE geh_stufe = 'it1';",sol:LN("geh_stufe ist ein Textwert wie 'it1'."),result:"5 Zeilen"}]},
+"2a":{steps:STEPS(
+ ["Tabelle und Spalten",SF(FX("db-select","SELECT name, neuwert<br>FROM firma.maschine"))],
+ ["Vergleich mit einer Zahl",LN("Zahlen stehen ohne Anführungszeichen. „Unter“ heißt echt kleiner.")+SF(FX("db-where","WHERE neuwert &lt; 30000"))]),
+ vars:[
+ {q:"Welche Maschinen sind heute weniger als 20000 Euro wert?",sql:"SELECT name, zeitwert\nFROM firma.maschine\nWHERE zeitwert < 20000;",sol:LN("Der heutige Wert steht in zeitwert."),result:"4 Zeilen"},
+ {q:"Welche Gehaltsstufen liegen über 3000 Euro?",sql:"SELECT geh_stufe, betrag\nFROM firma.gehalt\nWHERE betrag > 3000;",sol:LN("Die Beträge stehen in der Tabelle gehalt."),result:"3 Zeilen: it3, it4, it5"},
+ {q:"Welche Kinder sind nach 2000 geboren?",sql:"SELECT k_vorname, k_geb\nFROM firma.kind\nWHERE k_geb > 2000;",sol:LN("k_geb ist eine Jahreszahl; „nach 2000“ heißt größer als 2000."),result:"4 Zeilen"}]},
+"z1":{steps:STEPS(
+ ["Neue Spalte berechnen",LN("Der Verlust ist Neuwert minus Zeitwert. AS gibt der berechneten Spalte einen Namen.")+SF(FX("db-rechnen","SELECT name, neuwert - zeitwert AS verlust"))],
+ ["Tabelle",SF("FROM firma.maschine")],
+ ["Größten Verlust nach oben",LN("DESC sortiert absteigend. Im ORDER BY darf man den Aliasnamen benutzen.")+SF(FX("db-order","ORDER BY verlust DESC"))]),
+ vars:[
+ {q:"Wie viel Prozent ihres Neuwerts ist jede Maschine noch wert? Sortiere aufsteigend.",sql:"SELECT name, zeitwert * 100.0 / neuwert AS prozent\nFROM firma.maschine\nORDER BY prozent;",sol:LN("100.0 statt 100 sorgt für Kommazahlen. Ohne DESC wird aufsteigend sortiert."),result:"8 Zeilen, oben die Fraesmaschine mit 25 %"},
+ {q:"Zeige zu jeder Gehaltsstufe das Jahresgehalt (12 Monate), höchstes zuerst.",sql:"SELECT geh_stufe, betrag * 12 AS jahresgehalt\nFROM firma.gehalt\nORDER BY jahresgehalt DESC;",sol:LN("Rechnen geht direkt in der SELECT-Liste."),result:"5 Zeilen, oben it5 mit 45384"},
+ {q:"Zeige jede Prämie nach einer Erhöhung um 10 %, höchste zuerst.",sql:"SELECT pnr, p_betrag * 1.1 AS neu\nFROM firma.praemie\nORDER BY neu DESC;",sol:LN("Die Tabelle wird dabei nicht verändert, nur die Ausgabe."),result:"9 Zeilen, oben 770 (pnr 168)"}]},
+"1c":{steps:STEPS(
+ ["Spalten",SF(FX("db-select","SELECT name, vorname, krankenkasse<br>FROM firma.personal"))],
+ ["Zwei Bedingungen mit OR",LN("Eine Person kann nicht in beiden Kassen sein → OR, nicht AND.","Jede Bedingung braucht ihre eigene Spalte: krankenkasse = 'kkh' OR 'tkk' wäre falsch.")+SF(FX("db-where","WHERE krankenkasse = 'kkh' OR krankenkasse = 'tkk'"))],
+ ["Kürzer mit IN",SF(FX("db-between-in","WHERE krankenkasse IN ('kkh', 'tkk')"))]),
+ vars:[
+ {q:"Wer arbeitet in Abteilung d14 oder d15?",sql:"SELECT name, vorname, abt_nr\nFROM firma.personal\nWHERE abt_nr = 'd14' OR abt_nr = 'd15';",sol:LN("Zwei Werte derselben Spalte → OR."),result:"4 Zeilen"},
+ {q:"Welche Maschinen sind Hobelmaschinen oder Drehbänke?",sql:"SELECT mnr, name\nFROM firma.maschine\nWHERE name = 'Hobelmaschine' OR name = 'Drehbank';",sol:LN("Auch hier: zweimal name = …"),result:"4 Zeilen: 11, 12, 14, 16"},
+ {q:"Wer ist bei der bek oder der dak versichert? Nutze IN.",sql:"SELECT name, vorname, krankenkasse\nFROM firma.personal\nWHERE krankenkasse IN ('bek', 'dak');",sol:LN("IN prüft eine Liste von Werten und ersetzt mehrere OR."),result:"4 Zeilen"}]},
+"2b":{steps:STEPS(
+ ["Alle Spalten",SF(FX("db-select","SELECT *<br>FROM firma.maschine"))],
+ ["Beide Bedingungen müssen gelten → AND",SF(FX("db-where","WHERE name = 'Drehbank' AND ansch_datum >= '2001-01-01'"))],
+ ["Datum vergleichen",LN("Ein Datum steht als Text 'JJJJ-MM-TT' in Anführungszeichen.","„Nach dem Jahr 2000“ heißt ab dem 1.1.2001.")]),
+ vars:[
+ {q:"Welche Bohrmaschinen sind heute noch mehr als 16000 Euro wert?",sql:"SELECT *\nFROM firma.maschine\nWHERE name = 'Bohrmaschine' AND zeitwert > 16000;",sol:LN("Beide Bedingungen gleichzeitig → AND."),result:"2 Zeilen: 2 und 17"},
+ {q:"Wer arbeitet in d13 und ist bei der aok versichert?",sql:"SELECT name, vorname\nFROM firma.personal\nWHERE abt_nr = 'd13' AND krankenkasse = 'aok';",sol:LN("Zwei verschiedene Spalten, beide müssen passen."),result:"6 Zeilen"},
+ {q:"Welche Maschinen von Mitarbeiter 123 wurden vor 2000 angeschafft?",sql:"SELECT mnr, name, ansch_datum\nFROM firma.maschine\nWHERE pnr = 123 AND ansch_datum < '2000-01-01';",sol:LN("pnr ist eine Zahl (ohne Anführungszeichen), das Datum Text."),result:"2 Zeilen: 1 und 14"}]},
+"z2":{steps:STEPS(
+ ["Jahr aus dem Datum holen",LN("YEAR() liefert die Jahreszahl eines Datums; dazu 30 Jahre addieren.")+SF(FX("db-datum","SELECT name, YEAR(ansch_datum) + 30 AS ausmusterung"))],
+ ["Tabelle",SF("FROM firma.maschine")],
+ ["Früheste zuerst",SF(FX("db-order","ORDER BY ausmusterung"))]),
+ vars:[
+ {q:"Wie alt wird jedes Kind im Jahr 2026? Ältestes zuerst.",sql:"SELECT k_vorname, 2026 - k_geb AS jahre\nFROM firma.kind\nORDER BY jahre DESC;",sol:LN("k_geb ist schon eine Jahreszahl → kein YEAR() nötig. „alter“ als Alias meiden, ALTER ist ein SQL-Wort."),result:"9 Zeilen, oben Hans mit 33"},
+ {q:"Wie viele Jahre ist jede Maschine im Jahr 2026 schon im Betrieb? Älteste zuerst.",sql:"SELECT name, 2026 - YEAR(ansch_datum) AS jahre\nFROM firma.maschine\nORDER BY jahre DESC;",sol:LN("YEAR() holt das Anschaffungsjahr aus dem Datum."),result:"8 Zeilen, oben 28 Jahre (Fraesmaschine, Hobelmaschine)"},
+ {q:"Welche Maschinen wurden im Jahr 2002 angeschafft?",sql:"SELECT mnr, name\nFROM firma.maschine\nWHERE YEAR(ansch_datum) = 2002;",sol:LN("YEAR() geht auch im WHERE."),result:"2 Zeilen: 2 und 11"}]}
+});
+UPD("sql-fortgeschritten",{
+"g1":{steps:STEPS(
+ ["Doppelte Zeilen entfernen",LN("DISTINCT direkt hinter SELECT gibt jede Zeile nur einmal aus.")+SF(FX("db-distinct","SELECT DISTINCT krankenkasse"))],
+ ["Tabelle",SF("FROM firma.personal")]),
+ vars:[
+ {q:"Welche Maschinenarten gibt es? Jede nur einmal.",sql:"SELECT DISTINCT name\nFROM firma.maschine;",sol:LN("DISTINCT entfernt die doppelten Namen."),result:"4 Zeilen"},
+ {q:"Welche Gehaltsstufen kommen beim Personal vor?",sql:"SELECT DISTINCT geh_stufe\nFROM firma.personal;",sol:LN("Gesucht sind die verwendeten Stufen, nicht die Tabelle gehalt."),result:"5 Zeilen"},
+ {q:"Welche Kombinationen aus Abteilung und Krankenkasse gibt es?",sql:"SELECT DISTINCT abt_nr, krankenkasse\nFROM firma.personal;",sol:LN("Bei mehreren Spalten gilt DISTINCT für die ganze Zeile."),result:"11 Zeilen"}]},
+"g2":{steps:STEPS(
+ ["Gruppen bilden",LN("Alle Zeilen mit gleicher Abteilung bilden eine Gruppe.")+SF(FX("db-group-by","GROUP BY abt_nr"))],
+ ["Je Gruppe zählen",LN("COUNT(*) zählt die Zeilen jeder Gruppe. Im SELECT stehen nur Gruppierspalten und Aggregate.")+SF(FX("db-aggregat","SELECT abt_nr, COUNT(*) AS anzahl"))],
+ ["Gruppen filtern",LN("Bedingungen auf Aggregate gehören in HAVING, nicht in WHERE.")+SF(FX("db-having","HAVING COUNT(*) >= 5"))]),
+ vars:[
+ {q:"Wie viele Maschinen gibt es von jeder Art?",sql:"SELECT name, COUNT(*) AS anzahl\nFROM firma.maschine\nGROUP BY name;",sol:LN("Gruppiert wird nach dem Maschinennamen."),result:"4 Zeilen: Bohrmaschine 3, Drehbank 2, Fraesmaschine 1, Hobelmaschine 2"},
+ {q:"Welche Mitarbeiter haben zusammen mehr als 1000 Euro Prämie bekommen?",sql:"SELECT pnr, SUM(p_betrag) AS summe\nFROM firma.praemie\nGROUP BY pnr\nHAVING SUM(p_betrag) > 1000;",sol:LN("SUM addiert je Person; HAVING filtert die Summen."),result:"3 Zeilen: 168 (1300), 227 (1410), 234 (1100)"},
+ {q:"Wie viele Personen hat jede Krankenkasse? Nur Kassen mit mindestens 2 Versicherten.",sql:"SELECT krankenkasse, COUNT(*) AS anzahl\nFROM firma.personal\nGROUP BY krankenkasse\nHAVING COUNT(*) >= 2;",sol:LN("Die bak hat nur eine Versicherte und fällt weg."),result:"5 Zeilen, aok mit 7"}]},
+"g3":{steps:STEPS(
+ ["Woher kommen die Daten?",LN("Abteilungsname steht in abteilung, Gehaltsbetrag in gehalt, der Mitarbeiter in personal → drei Tabellen.")],
+ ["Erster JOIN",SF(FX("db-join","FROM firma.personal AS p<br>JOIN firma.abteilung AS a ON p.abt_nr = a.abt_nr"))],
+ ["Zweiter JOIN",SF(FX("db-join-mehr","JOIN firma.gehalt AS g ON p.geh_stufe = g.geh_stufe"))],
+ ["Filtern",SF(FX("db-where","WHERE a.name = 'Verkauf' AND g.betrag > 2750"))+LN("Mit Aliasnamen (p, a, g) ist klar, welches name gemeint ist.")]),
+ vars:[
+ {q:"Zeige Name und Gehaltsbetrag aller Mitarbeiter der Produktion.",sql:"SELECT p.name, g.betrag\nFROM firma.personal AS p\nJOIN firma.abteilung AS a ON p.abt_nr = a.abt_nr\nJOIN firma.gehalt AS g ON p.geh_stufe = g.geh_stufe\nWHERE a.name = 'Produktion';",sol:LN("Gleiches Muster wie in der Aufgabe, nur andere Bedingung."),result:"8 Zeilen"},
+ {q:"Wer verantwortet eine Drehbank, und in welcher Abteilung arbeitet er?",sql:"SELECT p.name, p.vorname, a.name\nFROM firma.personal AS p\nJOIN firma.maschine AS m ON p.pnr = m.pnr\nJOIN firma.abteilung AS a ON p.abt_nr = a.abt_nr\nWHERE m.name = 'Drehbank';",sol:LN("personal ist die Mitte: Es verbindet maschine und abteilung."),result:"2 Zeilen: Schroeder (Produktion), Meier Gerd (Verwaltung)"},
+ {q:"Wer in der Verwaltung verdient weniger als 3500 Euro?",sql:"SELECT p.name, g.betrag\nFROM firma.personal AS p\nJOIN firma.abteilung AS a ON p.abt_nr = a.abt_nr\nJOIN firma.gehalt AS g ON p.geh_stufe = g.geh_stufe\nWHERE a.name = 'Verwaltung' AND g.betrag < 3500;",sol:LN("Zwei Bedingungen aus zwei verschiedenen Tabellen."),result:"2 Zeilen: Haase, Hahn"}]},
+"g4":{steps:STEPS(
+ ["Warum LEFT JOIN?",LN("Ein normaler JOIN zeigt nur Personen, die eine passende Maschine haben.","LEFT JOIN behält alle Zeilen der linken Tabelle; fehlt ein Partner, stehen dort NULL-Werte.")+SF(FX("db-left-join","FROM firma.personal AS p<br>LEFT JOIN firma.maschine AS m ON p.pnr = m.pnr"))],
+ ["Richtig zählen",LN("COUNT(m.mnr) zählt nur Werte, die nicht NULL sind → Personen ohne Maschine bekommen 0.","COUNT(*) würde die NULL-Zeile mitzählen und 1 liefern.")+SF(FX("db-aggregat","SELECT p.name, COUNT(m.mnr) AS anzahl"))],
+ ["Je Person gruppieren",LN("Nach pnr gruppieren, damit die zwei Meiers getrennt bleiben.")+SF(FX("db-group-by","GROUP BY p.pnr, p.name"))]),
+ vars:[
+ {q:"Wie viele Kinder hat jede Person? Auch Personen ohne Kinder mit 0.",sql:"SELECT p.name, p.vorname, COUNT(k.k_vorname) AS kinder\nFROM firma.personal AS p\nLEFT JOIN firma.kind AS k ON p.pnr = k.pnr\nGROUP BY p.pnr, p.name, p.vorname\nORDER BY kinder DESC;",sol:LN("COUNT auf eine Spalte der rechten Tabelle."),result:"16 Zeilen: Meier (Richard) 3, Lehmann 2, Krause 2, Schulz 1, Hahn 1, sonst 0"},
+ {q:"Wie viele Prämien hat jede Person bekommen, auch 0?",sql:"SELECT p.name, COUNT(pr.p_betrag) AS anzahl\nFROM firma.personal AS p\nLEFT JOIN firma.praemie AS pr ON p.pnr = pr.pnr\nGROUP BY p.pnr, p.name\nORDER BY anzahl DESC;",sol:LN("Wagner hat drei Prämien, elf Personen keine."),result:"16 Zeilen, oben Wagner mit 3"},
+ {q:"Wie viele Mitarbeiter hat jede Abteilung? Abteilungen ohne Personal sollen auch erscheinen.",sql:"SELECT a.name, COUNT(p.pnr) AS anzahl\nFROM firma.abteilung AS a\nLEFT JOIN firma.personal AS p ON a.abt_nr = p.abt_nr\nGROUP BY a.abt_nr, a.name;",sol:LN("Jetzt steht abteilung links, weil alle Abteilungen erscheinen sollen."),result:"5 Zeilen: Verwaltung 3, Projektierung 1, Produktion 8, Lagerung 2, Verkauf 2"}]},
+"g5":{steps:STEPS(
+ ["Zwei Abfragen mit gleich vielen Spalten",SF("SELECT k_vorname FROM firma.kind<br>SELECT vorname FROM firma.personal")],
+ ["Untereinander hängen",LN("UNION hängt die Ergebnisse untereinander und entfernt doppelte Zeilen.","UNION ALL würde Doppelte behalten.")+SF(FX("db-union","… UNION …"))]),
+ vars:[
+ {q:"Liste alle Nachnamen von Personal und Kindern, jeden nur einmal.",sql:"SELECT name FROM firma.personal\nUNION\nSELECT k_name FROM firma.kind;",sol:LN("Neu durch die Kinder kommt nur Wendler hinzu."),result:"16 Zeilen"},
+ {q:"Wie viele Zeilen liefert die Vornamensliste mit UNION ALL?",sql:"SELECT k_vorname FROM firma.kind\nUNION ALL\nSELECT vorname FROM firma.personal;",sol:LN("UNION ALL behält Doppelte: 9 + 16 Zeilen."),result:"25 Zeilen"},
+ {q:"Welche Personalnummern haben eine Prämie oder ein Kind?",sql:"SELECT pnr FROM firma.praemie\nUNION\nSELECT pnr FROM firma.kind;",sol:LN("UNION wirkt wie ein „oder“ über zwei Tabellen."),result:"8 Zeilen"}]},
+"g6":{steps:STEPS(
+ ["Innere Abfrage zuerst",LN("Sie liefert die Personalnummern aller Verantwortlichen für Maschinen von vor 2000.")+SF(FX("db-in-sub","(SELECT pnr FROM firma.maschine WHERE ansch_datum &lt; '2000-01-01')"))],
+ ["Äußere Abfrage",LN("Sie zeigt alle Personen, deren pnr in dieser Liste vorkommt.")+SF(FX("db-in-sub","SELECT name, vorname FROM firma.personal WHERE pnr IN (…)"))],
+ ["Warum nicht doppelt?",LN("Lehmann verantwortet zwei alte Maschinen, erscheint aber nur einmal: IN prüft nur, ob die Nummer vorkommt.")]),
+ vars:[
+ {q:"Welche Mitarbeiter haben ein Kind? Nutze IN.",sql:"SELECT name, vorname\nFROM firma.personal\nWHERE pnr IN (SELECT pnr FROM firma.kind);",sol:LN("Die Unterabfrage liefert alle Eltern-Nummern."),result:"5 Zeilen"},
+ {q:"Welche Mitarbeiter haben noch nie eine Prämie bekommen?",sql:"SELECT name, vorname\nFROM firma.personal\nWHERE pnr NOT IN (SELECT pnr FROM firma.praemie);",sol:LN("NOT IN dreht die Bedingung um."),result:"11 Zeilen"},
+ {q:"Wer arbeitet in der Abteilung Lagerung? Nutze eine Unterabfrage statt eines JOINs.",sql:"SELECT name, vorname\nFROM firma.personal\nWHERE abt_nr IN (SELECT abt_nr FROM firma.abteilung\n                 WHERE name = 'Lagerung');",sol:LN("Die Unterabfrage übersetzt den Namen in die Nummer d14."),result:"2 Zeilen: Hartmann, Schultze"}]}
+});
+UPD("sql-ddl",{
+"d1":{steps:STEPS(
+ ["Tabellenname",SF(FX("db-create-table","CREATE TABLE gehalt ( … );"))],
+ ["Spalten mit Datentyp",LN("CHAR(3): genau 3 Zeichen. INT: ganze Zahl. NOT NULL: Der Wert muss angegeben werden.")+SF(FX("db-typen","geh_stufe CHAR(3) NOT NULL,<br>betrag INT,"))],
+ ["Primärschlüssel",SF(FX("db-schluessel","PRIMARY KEY (geh_stufe)"))]),
+ vars:[
+ {q:"Lege die Tabelle abteilung an: abt_nr (3 Zeichen, Primärschlüssel), name (bis 30 Zeichen).",sql:"CREATE TABLE abteilung (\n  abt_nr CHAR(3) NOT NULL,\n  name   VARCHAR(30),\n  PRIMARY KEY (abt_nr)\n);",sol:LN("VARCHAR(30) erlaubt Texte unterschiedlicher Länge bis 30 Zeichen."),result:"Leere Tabelle mit 2 Spalten"},
+ {q:"Lege die Tabelle kunde an: knr (ganze Zahl, Primärschlüssel), name (bis 40 Zeichen, Pflicht), ort (bis 30 Zeichen).",sql:"CREATE TABLE kunde (\n  knr  INT NOT NULL,\n  name VARCHAR(40) NOT NULL,\n  ort  VARCHAR(30),\n  PRIMARY KEY (knr)\n);",sol:LN("Pflichtfelder bekommen NOT NULL."),result:"Leere Tabelle mit 3 Spalten"},
+ {q:"Lege die Tabelle projekt an: pr_nr (ganze Zahl, Primärschlüssel), titel (bis 50 Zeichen), budget (Geldbetrag mit 2 Nachkommastellen).",sql:"CREATE TABLE projekt (\n  pr_nr  INT NOT NULL,\n  titel  VARCHAR(50),\n  budget DECIMAL(10,2),\n  PRIMARY KEY (pr_nr)\n);",sol:LN("DECIMAL(10,2): 10 Stellen insgesamt, davon 2 nach dem Komma."),result:"Leere Tabelle mit 3 Spalten"}]},
+"d2":{steps:STEPS(
+ ["Spalten und Typen",LN("Datum als DATE, Beträge als INT, Name als VARCHAR.")+SF(FX("db-typen","ansch_datum DATE, neuwert INT, …"))],
+ ["Primärschlüssel",SF(FX("db-schluessel","PRIMARY KEY (mnr)"))],
+ ["Fremdschlüssel",LN("pnr darf nur Werte enthalten, die es in personal gibt.")+SF(FX("db-schluessel","FOREIGN KEY (pnr) REFERENCES personal(pnr)"))],
+ ["Reihenfolge beachten",LN("personal muss vorher existieren, sonst schlägt der Verweis fehl.")]),
+ vars:[
+ {q:"Lege die Tabelle praemie an: eine eigene Nummer praemie_id als Primärschlüssel, pnr als Fremdschlüssel auf personal und p_betrag.",sql:"CREATE TABLE praemie (\n  praemie_id INT NOT NULL,\n  pnr        INT,\n  p_betrag   INT,\n  PRIMARY KEY (praemie_id),\n  FOREIGN KEY (pnr) REFERENCES personal(pnr)\n);",sol:LN("pnr allein kann nicht Schlüssel sein: Eine Person hat mehrere Prämien."),result:"Tabelle mit Fremdschlüssel"},
+ {q:"Lege die Tabelle kind an: pnr (Fremdschlüssel auf personal), k_vorname, k_geb. Schlüssel aus pnr und Vorname.",sql:"CREATE TABLE kind (\n  pnr       INT NOT NULL,\n  k_vorname VARCHAR(30) NOT NULL,\n  k_geb     INT,\n  PRIMARY KEY (pnr, k_vorname),\n  FOREIGN KEY (pnr) REFERENCES personal(pnr)\n);",sol:LN("Zusammengesetzter Schlüssel: Kind ist eine Weak Entity von personal."),result:"Tabelle mit zusammengesetztem Schlüssel"},
+ {q:"Lege die Tabelle personal mit Fremdschlüsseln auf abteilung und gehalt an.",sql:"CREATE TABLE personal (\n  pnr          INT NOT NULL,\n  name         VARCHAR(30),\n  vorname      VARCHAR(30),\n  geh_stufe    CHAR(3),\n  abt_nr       CHAR(3),\n  krankenkasse VARCHAR(10),\n  PRIMARY KEY (pnr),\n  FOREIGN KEY (abt_nr) REFERENCES abteilung(abt_nr),\n  FOREIGN KEY (geh_stufe) REFERENCES gehalt(geh_stufe)\n);",sol:LN("Eine Tabelle kann mehrere Fremdschlüssel haben."),result:"Tabelle mit 2 Fremdschlüsseln"}]},
+"d3":{steps:STEPS(
+ ["Welche Tabelle?",SF(FX("db-update","UPDATE praemie"))],
+ ["Neuer Wert",LN("Auf der rechten Seite steht der alte Wert; er wird mit 1,1 malgenommen.")+SF(FX("db-update","SET p_betrag = p_betrag * 1.1"))],
+ ["Nur bestimmte Zeilen",LN("Ohne WHERE würden alle Prämien erhöht.")+SF(FX("db-where","WHERE p_betrag > 650"))],
+ ["Wirkung",LN("Nur die 700 von Hahn ist größer als 650 → 1 Zeile, neuer Wert 770.")]),
+ vars:[
+ {q:"Senke den Zeitwert aller Bohrmaschinen um 1000 Euro.",sql:"UPDATE maschine\nSET zeitwert = zeitwert - 1000\nWHERE name = 'Bohrmaschine';",sol:LN("Gerechnet wird mit dem alten Wert der jeweiligen Zeile."),result:"3 Zeilen geändert"},
+ {q:"Erhöhe alle Gehälter um 3 %.",sql:"UPDATE gehalt\nSET betrag = betrag * 1.03;",sol:LN("Hier ist kein WHERE nötig: Alle Zeilen sollen sich ändern."),result:"5 Zeilen geändert"},
+ {q:"Ehlert (pnr 127) wechselt in die Abteilung d14.",sql:"UPDATE personal\nSET abt_nr = 'd14'\nWHERE pnr = 127;",sol:LN("Über den Primärschlüssel trifft man genau eine Zeile."),result:"1 Zeile geändert"}]},
+"d4":{steps:STEPS(
+ ["Welche Tabelle?",SF(FX("db-delete","DELETE FROM kind"))],
+ ["Welche Zeilen?",LN("k_geb ist das Geburtsjahr.")+SF(FX("db-where","WHERE k_geb &lt; 2000"))],
+ ["Vorsicht",LN("DELETE ohne WHERE leert die ganze Tabelle.","Vorher mit SELECT * … WHERE … prüfen, was getroffen wird: hier 5 Kinder.")]),
+ vars:[
+ {q:"Lösche alle Prämien unter 300 Euro.",sql:"DELETE FROM praemie\nWHERE p_betrag < 300;",sol:LN("Getroffen werden die beiden 250-Euro-Prämien."),result:"2 Zeilen gelöscht"},
+ {q:"Lösche alle Maschinen, die weniger als 16000 Euro wert sind.",sql:"DELETE FROM maschine\nWHERE zeitwert < 16000;",sol:LN("Betroffen: Bohrmaschine 1 (15000) und Fraesmaschine 3 (10000)."),result:"2 Zeilen gelöscht"},
+ {q:"Lösche alle Kinder von Mitarbeiter 124.",sql:"DELETE FROM kind\nWHERE pnr = 124;",sol:LN("Meier (Richard) hat drei Kinder."),result:"3 Zeilen gelöscht"}]}
+});
+UPD("konzepte",{
+"k1":{steps:STEPS(
+ ["Index anlegen",LN("Der Index bekommt einen Namen und bezieht sich auf eine Spalte einer Tabelle.")+SF(FX("db-index","CREATE INDEX personal_name ON personal(name);"))],
+ ["Index löschen",SF(FX("db-index","DROP INDEX personal_name ON personal;"))],
+ ["Wirkung",LN("Abfragen schreibt man genauso wie vorher; die Datenbank nutzt den Index selbst, wenn er hilft.")]),
+ vars:[
+ {q:"Lege einen Index für die Suche nach Maschinennamen an.",sql:"CREATE INDEX maschine_name ON maschine(name);",sol:LN("Gleiches Muster: Name des Index, Tabelle, Spalte."),result:"Index auf maschine.name"},
+ {q:"Lege einen Index an, der Suchen nach Abteilung und Name zugleich beschleunigt.",sql:"CREATE INDEX personal_abt_name ON personal(abt_nr, name);",sol:LN("Ein zusammengesetzter Index hilft bei WHERE abt_nr = … AND name = … und bei Suchen nur nach abt_nr."),result:"Index über 2 Spalten"},
+ {q:"Sorge dafür, dass kein Abteilungsname doppelt vorkommen kann.",sql:"CREATE UNIQUE INDEX abteilung_name ON abteilung(name);",sol:LN("UNIQUE INDEX beschleunigt und verbietet zugleich doppelte Werte."),result:"Eindeutiger Index"}]},
+"k2":{sol:STEPS(
+ ["Was ist ein Index?",LN("Eine zusätzliche Datenstruktur zu einer oder mehreren Spalten, wie ein Stichwortverzeichnis im Buch.")],
+ ["Wozu?",LN("Er beschleunigt Suchen (WHERE), Sortieren (ORDER BY) und JOINs.")],
+ ["Nachteil",LN("Er kostet Speicher.","Er verlangsamt INSERT, UPDATE und DELETE, weil er bei jeder Änderung mitgepflegt werden muss.")],
+ ["Antwortsatz",SAS("Ein Index beschleunigt das Lesen auf Kosten von Speicher und langsamerem Schreiben.")]),
+ vars:[
+ {q:"In welcher Spalte der Firmen-DB lohnt ein Index eher: personal.name oder praemie.p_betrag? Begründe.",sol:STEPS(["Abwägen",LN("Nach Namen wird oft gesucht, und sie sind fast alle verschieden.","Nach Prämienbeträgen sucht kaum jemand.")],["Antwortsatz",SAS("personal.name lohnt eher, weil dort oft und gezielt gesucht wird.")]),result:"personal.name"},
+ {q:"Warum wird INSERT langsamer, wenn eine Tabelle viele Indexe hat?",sol:STEPS(["Begründung",LN("Jeder neue Datensatz muss in jeden Index an der richtigen Stelle eingetragen werden.")],["Antwortsatz",SAS("Jeder Index ist bei jeder Änderung zusätzliche Arbeit.")]),result:"Indexe mitpflegen"},
+ {q:"Nenne zwei Fälle, in denen ein Index kaum hilft.",sol:STEPS(["Fälle",LN("Sehr kleine Tabellen: Durchlesen ist schneller.","Spalten mit wenigen verschiedenen Werten (z. B. ja/nein).","Wenn im WHERE eine Funktion auf der Spalte steht, z. B. YEAR(ansch_datum) = 2002.")],["Antwortsatz",SAS("Bei kleinen Tabellen und Spalten mit wenigen Werten bringt ein Index kaum etwas.")]),result:"kleine Tabelle, wenige Werte"}]},
+"k3":{sol:STEPS(
+ ["Was ist ein Trigger?",LN("Eine in der Datenbank gespeicherte Prozedur, die automatisch ausgeführt wird.")],
+ ["Wann?",LN("Bei INSERT, UPDATE oder DELETE an einer Tabelle.","Vorher (BEFORE) oder nachher (AFTER), pro Zeile oder pro Anweisung.")],
+ ["Wofür?",LN("Regeln prüfen, abhängige Daten anpassen, Änderungen protokollieren.")],
+ ["Antwortsatz",SAS("Ein Trigger reagiert automatisch auf Änderungen an einer Tabelle, etwa um Regeln zu prüfen oder zu protokollieren.")]),
+ vars:[
+ {q:"Schreibe einen Trigger, der nach dem Löschen einer Person ihre Nummer und das Datum in die Tabelle personal_log schreibt.",sql:"CREATE TRIGGER personal_geloescht\nAFTER DELETE ON personal\nFOR EACH ROW\n  INSERT INTO personal_log (pnr, datum)\n  VALUES (OLD.pnr, CURDATE());",sol:LN("AFTER DELETE: erst löschen, dann protokollieren. OLD enthält die gelöschte Zeile."),result:"Trigger AFTER DELETE"},
+ {q:"Schreibe einen Trigger, der negative Prämien beim Ändern auf 0 setzt.",sql:"CREATE TRIGGER praemie_pruefen\nBEFORE UPDATE ON praemie\nFOR EACH ROW\n  SET NEW.p_betrag = GREATEST(NEW.p_betrag, 0);",sol:LN("BEFORE UPDATE: Der neue Wert (NEW) wird korrigiert, bevor er gespeichert wird."),result:"Trigger BEFORE UPDATE"},
+ {q:"Wann nimmt man BEFORE, wann AFTER?",sol:STEPS(["Unterschied",LN("BEFORE: Der Trigger kann die neuen Werte noch ändern oder prüfen.","AFTER: Die Änderung ist gespeichert; gut für Protokolle und Folgeänderungen in anderen Tabellen.")],["Antwortsatz",SAS("BEFORE zum Prüfen und Korrigieren, AFTER zum Protokollieren und Nachziehen.")]),result:"BEFORE prüfen, AFTER protokollieren"}]}
+});
+/*END db-sql*/
+/*BLOCK db-klausur*/
+UPD("klausur",{
+"k1a":{sol:STEPS(
+ ["Substantive suchen",LN("Jedes Ding mit eigenen Eigenschaften wird eine Entity.","Spiel, Publisher, Land, Plattform, Version – dazu die Sonderformen Rollenspiel und Actionspiel.")],
+ ["Spezialisierung",LN("Rollen- und Actionspiele sind Spiele mit zusätzlichen Attributen.")+SF(FX("db-isa","Rollenspiel IS-A Spiel<br>Actionspiel IS-A Spiel"))],
+ ["1 : n-Beziehungen",LN("Frage je Beziehung: Wie viele auf jeder Seite?")+SF(FX("db-1n","Publisher 1 – n Spiel<br>Land 1 – n Publisher<br>Plattform 1 – n Version"))],
+ ["n : m-Beziehungen",LN("Ein Spiel wird in mehreren Ländern entwickelt und erscheint in mehreren Versionen – und umgekehrt.")+SF(FX("db-nm","Spiel n – m Land<br>Spiel n – m Version"))],
+ ["Antwortsatz",SAS("Das Diagramm hat 7 Entities, eine IS-A-Hierarchie, drei 1 : n- und zwei n : m-Beziehungen.")]),
+ vars:[
+ {q:"Bibliothek: Verlage geben Bücher heraus. Ein Buch hat mehrere Autoren, ein Autor schreibt mehrere Bücher. Von jedem Buch gibt es mehrere Exemplare. Zeichne das ER-Modell.",
+  sol:STEPS(["Entities",LN("Verlag, Buch, Autor, Exemplar.")],
+   ["1 : n",SF(FX("db-1n","Verlag 1 – n Buch<br>Buch 1 – n Exemplar"))],
+   ["n : m",SF(FX("db-nm","Buch n – m Autor (schreibt)"))],
+   ["Antwortsatz",SAS("4 Entities, zwei 1 : n-Beziehungen und eine n : m-Beziehung.")]),result:"4 Entities, 2× 1 : n, 1× n : m"},
+ {q:"Hochschule: Mitarbeiter (Name) sind Professoren (Fachgebiet) oder Assistenten (Vertragsende). Ein Professor betreut mehrere Assistenten, jeder Assistent hat genau einen Professor.",
+  sol:STEPS(["Spezialisierung",SF(FX("db-isa","Professor IS-A Mitarbeiter<br>Assistent IS-A Mitarbeiter"))],
+   ["Beziehung",SF(FX("db-1n","Professor 1 – n Assistent (betreut)"))],
+   ["Antwortsatz",SAS("3 Entities, eine IS-A-Hierarchie und eine 1 : n-Beziehung zwischen den Unterklassen.")]),result:"IS-A + 1 : n"},
+ {q:"Musikdienst: Künstler veröffentlichen Alben, ein Album hat viele Songs. Nutzer legen Playlists an; eine Playlist enthält viele Songs, ein Song steht in vielen Playlists.",
+  sol:STEPS(["Entities",LN("Künstler, Album, Song, Nutzer, Playlist.")],
+   ["1 : n",SF(FX("db-1n","Künstler 1 – n Album<br>Album 1 – n Song<br>Nutzer 1 – n Playlist"))],
+   ["n : m",SF(FX("db-nm","Playlist n – m Song"))],
+   ["Antwortsatz",SAS("5 Entities, drei 1 : n-Beziehungen und eine n : m-Beziehung.")]),result:"5 Entities, 3× 1 : n, 1× n : m"}]},
+"k1b":{sol:STEPS(
+ ["Jede Entity wird eine Tabelle",LN("Spiel, Publisher, Land, Plattform, Version, Rollenspiel, Actionspiel.","Die IS-A-Unterklassen bekommen eine eigene Tabelle mit dem Schlüssel des Spiels.")],
+ ["1 : n braucht keine eigene Tabelle",SF(FX("db-1n","Fremdschlüssel auf der n-Seite: Spiel.publisher_id, Publisher.land_id, Version.plattform_id"))],
+ ["n : m wird eine eigene Tabelle",SF(FX("db-nm","EntwickeltIn(spiel_id, land_id)<br>VerfuegbarAuf(spiel_id, version_id)"))],
+ ["Antwortsatz",SAS("Es entstehen 9 Tabellen: 7 aus den Entities und 2 aus den n : m-Beziehungen.")]),
+ vars:[
+ {q:"Welche Tabellen entstehen aus dem Bibliotheks-Modell (Verlag 1 – n Buch, Buch 1 – n Exemplar, Buch n – m Autor)?",
+  sol:STEPS(["Entities",LN("Verlag, Buch, Autor, Exemplar.")],
+   ["n : m",SF(FX("db-nm","BuchAutor(isbn, autor_id)"))],
+   ["Antwortsatz",SAS("5 Tabellen: Verlag, Buch, Autor, Exemplar und BuchAutor.")]),result:"5 Tabellen"},
+ {q:"Welche Tabellen entstehen aus dem Musikdienst (Künstler 1 – n Album 1 – n Song, Nutzer 1 – n Playlist, Playlist n – m Song)?",
+  sol:STEPS(["Entities",LN("Kuenstler, Album, Song, Nutzer, Playlist.")],
+   ["n : m",SF(FX("db-nm","PlaylistSong(playlist_id, song_id)"))],
+   ["Antwortsatz",SAS("6 Tabellen: 5 Entities und PlaylistSong.")]),result:"6 Tabellen"},
+ {q:"Sportverein: Trainer 1 – n Kurs, Mitglied n – m Kurs (Teilnahme mit Anmeldedatum). Welche Tabellen entstehen, und wo steht das Anmeldedatum?",
+  sol:STEPS(["Tabellen",LN("Trainer, Kurs (mit trainer_id), Mitglied.")],
+   ["n : m mit Attribut",SF(FX("db-nm","Teilnahme(mitglied_id, kurs_id, anmeldedatum)"))],
+   ["Antwortsatz",SAS("4 Tabellen; das Anmeldedatum gehört in die Tabelle Teilnahme, weil es zu einem Paar aus Mitglied und Kurs gehört.")]),result:"4 Tabellen, Datum in Teilnahme"}]},
+"k2":{sol:STEPS(
+ ["Nie rechts stehende Attribute",LN("B und C stehen in keiner FD rechts.","→ Sie müssen in jedem Schlüssel stecken.")],
+ ["Hülle von {B, C}",SF(FX("db-huelle","{B, C}⁺: C → A ⇒ A; A → D ⇒ D; (B, C) → E ⇒ E<br>{B, C}⁺ = {A, B, C, D, E}"))],
+ ["Minimal?",SF(FX("db-huelle","{B}⁺ = {B}, {C}⁺ = {A, C, D}"))+LN("Keine echte Teilmenge reicht.")],
+ ["Antwortsatz",SAS("Der einzige Schlüsselkandidat ist {B, C}.")]),
+ vars:[
+ {q:"R(A, B, C, D, E) mit A → B, B → C, (A, D) → E. Bestimme alle Schlüsselkandidaten.",
+  sol:STEPS(["Nie rechts",LN("A und D stehen nie rechts.")],
+   ["Hülle",SF(FX("db-huelle","{A, D}⁺: A → B ⇒ B; B → C ⇒ C; (A, D) → E ⇒ E<br>{A, D}⁺ = {A, B, C, D, E}"))],
+   ["Antwortsatz",SAS("Der einzige Schlüsselkandidat ist {A, D}.")]),result:"{A, D}"},
+ {q:"R(A, B, C, D) mit A → B, B → A, (A, C) → D. Bestimme alle Schlüsselkandidaten.",
+  sol:STEPS(["Nie rechts",LN("Nur C steht nie rechts; {C}⁺ = {C} reicht nicht.")],
+   ["Ergänzen",SF(FX("db-huelle","{A, C}⁺ = {A, B, C, D}<br>{B, C}⁺: B → A ⇒ A; (A, C) → D ⇒ D ⇒ {A, B, C, D}"))],
+   ["Antwortsatz",SAS("Es gibt zwei Schlüsselkandidaten: {A, C} und {B, C}, weil A und B sich gegenseitig bestimmen.")]),result:"{A, C} und {B, C}"},
+ {q:"R(A, B, C, D) mit (A, B) → C, C → D, D → A. Bestimme alle Schlüsselkandidaten.",
+  sol:STEPS(["Nie rechts",LN("Nur B steht nie rechts; {B}⁺ = {B}.")],
+   ["B mit je einem Attribut",SF(FX("db-huelle","{A, B}⁺ = {A, B, C, D}<br>{B, C}⁺: C → D, D → A ⇒ {A, B, C, D}<br>{B, D}⁺: D → A, (A, B) → C ⇒ {A, B, C, D}"))],
+   ["Antwortsatz",SAS("Es gibt drei Schlüsselkandidaten: {A, B}, {B, C} und {B, D}.")]),result:"{A, B}, {B, C}, {B, D}"}]},
+"k3a":{sol:STEPS(
+ ["Schlüssel",LN("Aus Aufgabe 2: Schlüssel ist (B, C).")],
+ ["2NF prüfen",LN("C → A: A hängt nur von C ab, einem Teil des Schlüssels.","→ partielle Abhängigkeit, 2NF verletzt.")+SF(FX("db-normalformen","2NF: kein Nicht-Schlüsselattribut hängt von einem Teil des Schlüssels ab"))],
+ ["Antwortsatz",SAS("Die Relation ist nur in der 1. Normalform, weil A partiell von C abhängt.")]),
+ vars:[
+ {q:"R(A, B, C, D), Schlüssel A, FDs A → B, B → C, A → D. Welche Normalform?",
+  sol:STEPS(["2NF",LN("Der Schlüssel hat nur ein Attribut → partielle Abhängigkeiten gibt es nicht.")],
+   ["3NF",LN("A → B → C: C hängt transitiv über das Nicht-Schlüsselattribut B ab.")+SF(FX("db-normalformen","3NF: keine transitive Abhängigkeit vom Schlüssel"))],
+   ["Antwortsatz",SAS("R ist in der 2., aber nicht in der 3. Normalform.")]),result:"2NF"},
+ {q:"R(A, B, C, D), Schlüssel (A, B), FDs (A, B) → C und (A, B) → D. Welche Normalform?",
+  sol:STEPS(["2NF",LN("C und D hängen nur vom ganzen Schlüssel ab.")],
+   ["3NF",LN("Es gibt keine FD zwischen Nicht-Schlüsselattributen.")],
+   ["Antwortsatz",SAS("R ist in der 3. Normalform.")]),result:"3NF"},
+ {q:"R(A, B, C, D, E), Schlüssel (A, B), FDs (A, B) → C, A → D, C → E. Welche Normalform?",
+  sol:STEPS(["2NF",LN("A → D: D hängt nur von einem Teil des Schlüssels ab → 2NF verletzt.")],
+   ["Antwortsatz",SAS("R ist nur in der 1. Normalform.")]),result:"1NF"}]},
+"k3b":{sol:STEPS(
+ ["Störende FDs sammeln",LN("C → A (partiell), E → A und A → D (transitiv).")],
+ ["Je FD eine Relation",SF(FX("db-zerlegung","R2(<u>C</u>, A) · R3(<u>E</u>, A) · R4(<u>A</u>, D)"))],
+ ["Rest mit dem Schlüssel",SF(FX("db-zerlegung","R1(<u>B</u>, <u>C</u>, E)"))],
+ ["Antwortsatz",SAS("Die 3NF-Zerlegung ist R1(B, C, E), R2(C, A), R3(E, A), R4(A, D).")]),
+ vars:[
+ {q:"R(A, B, C, D), Schlüssel A, FDs A → B, B → C, A → D. Bringe R in die 3NF.",
+  sol:STEPS(["Transitive FD abspalten",SF(FX("db-zerlegung","R2(<u>B</u>, C)"))],
+   ["Rest",SF(FX("db-zerlegung","R1(<u>A</u>, B, D)"))],
+   ["Antwortsatz",SAS("Die Zerlegung ist R1(A, B, D) und R2(B, C).")]),result:"R1(A, B, D), R2(B, C)"},
+ {q:"R(A, B, C, D, E), Schlüssel (A, B), FDs (A, B) → C, A → D, C → E. Bringe R in die 3NF.",
+  sol:STEPS(["Abspalten",SF(FX("db-zerlegung","R2(<u>A</u>, D) · R3(<u>C</u>, E)"))],
+   ["Rest",SF(FX("db-zerlegung","R1(<u>A</u>, <u>B</u>, C)"))],
+   ["Antwortsatz",SAS("Die Zerlegung ist R1(A, B, C), R2(A, D) und R3(C, E).")]),result:"3 Relationen"},
+ {q:"Bestellung(BestNr, KundenNr, KundenName, Datum) mit BestNr → KundenNr, Datum und KundenNr → KundenName. Bringe die Tabelle in die 3NF.",
+  sol:STEPS(["Transitive FD",LN("BestNr → KundenNr → KundenName.")],
+   ["Zerlegen",SF(FX("db-zerlegung","Bestellung(<u>BestNr</u>, KundenNr, Datum) · Kunde(<u>KundenNr</u>, KundenName)"))],
+   ["Antwortsatz",SAS("Der Kundenname wandert in eine eigene Tabelle Kunde; so steht er nur noch einmal.")]),result:"Bestellung + Kunde"}]},
+"k4a":{steps:STEPS(
+ ["Tabelle und Spalten",LN("* zeigt alle Spalten.")+SF(FX("db-select","SELECT *<br>FROM PERSON"))],
+ ["Muster bauen",LN("_ steht für genau ein beliebiges Zeichen, % für beliebig viele.","„Zweiter Buchstabe e“ → ein Zeichen, dann e, dann beliebig viel.")+SF(FX("db-like","WHERE NNAME LIKE '_e%'"))]),
+ vars:[
+ {q:"Welche Mitarbeiter haben einen Nachnamen, der mit S beginnt?",sql:"SELECT name, vorname\nFROM personal\nWHERE name LIKE 'S%';",sol:LN("Erst das feste S, dann % für den Rest."),result:"3 Zeilen: Schroeder, Schulz, Schultze"},
+ {q:"In welchen Nachnamen kommt „ei“ vor?",sql:"SELECT name, vorname\nFROM personal\nWHERE name LIKE '%ei%';",sol:LN("% vorne und hinten: „ei“ darf irgendwo stehen."),result:"2 Zeilen: Meier (Richard), Meier (Gerd)"},
+ {q:"Welche Mitarbeiter haben einen Vornamen mit genau 4 Buchstaben?",sql:"SELECT name, vorname\nFROM personal\nWHERE vorname LIKE '____';",sol:LN("Vier Unterstriche = genau vier Zeichen, kein %."),result:"6 Zeilen: Karl, Gerd, Lutz, Gert, Hans, Egon"}]},
+"k4b":{steps:STEPS(
+ ["Tabellen verbinden",LN("Der Kassenname steht in KRANKENKASSE, die Personen in PERSON.")+SF(FX("db-join","FROM PERSON p<br>JOIN KRANKENKASSE k ON p.KRANKENKASSE_ID = k.KRANKENKASSE_ID"))],
+ ["Doppelte entfernen",LN("Viele Personen haben dieselbe Kasse; jede Kasse soll nur einmal erscheinen.")+SF(FX("db-distinct","SELECT DISTINCT k.KK_NAME"))]),
+ vars:[
+ {q:"In welchen Abteilungen gibt es Mitarbeiter mit Prämie? Jede Abteilung nur einmal.",sql:"SELECT DISTINCT a.name\nFROM personal p\nJOIN abteilung a ON p.abt_nr = a.abt_nr\nJOIN praemie pr ON pr.pnr = p.pnr;",sol:LN("Zwei JOINs, dann DISTINCT gegen Wiederholungen."),result:"3 Zeilen: Produktion, Verkauf, Verwaltung"},
+ {q:"Welche Gehaltsbeträge werden tatsächlich gezahlt? Jeden Betrag nur einmal.",sql:"SELECT DISTINCT g.betrag\nFROM personal p\nJOIN gehalt g ON p.geh_stufe = g.geh_stufe;",sol:LN("Über die Gehaltsstufe kommt man zum Betrag."),result:"5 Zeilen"},
+ {q:"Welche Maschinenarten werden von Mitarbeitern der Abteilung d13 bedient?",sql:"SELECT DISTINCT m.name\nFROM personal p\nJOIN maschine m ON m.pnr = p.pnr\nWHERE p.abt_nr = 'd13';",sol:LN("Erst verbinden, dann filtern, dann Doppelte entfernen."),result:"4 Zeilen: Bohrmaschine, Hobelmaschine, Fraesmaschine, Drehbank"}]},
+"k4c":{steps:STEPS(
+ ["Alle Dozenten behalten",LN("Auch Dozenten ohne Vorlesung sollen erscheinen → LEFT JOIN zur Tabelle LIEST.")+SF(FX("db-left-join","FROM DOZENT d<br>JOIN PERSON p ON p.PIN = d.PIN<br>LEFT JOIN LIEST l ON l.PIN = d.PIN"))],
+ ["Zählen",LN("COUNT(Spalte) zählt nur Werte ungleich NULL → Dozenten ohne Vorlesung bekommen 0.","COUNT(*) würde dort 1 zählen.")+SF(FX("db-aggregat","COUNT(l.VERANSTALTUNG_ID) AS anzahl"))],
+ ["Gruppieren",LN("Alle Spalten im SELECT ohne Aggregat gehören ins GROUP BY.")+SF(FX("db-group-by","GROUP BY p.PIN, p.VNAME, p.NNAME"))]),
+ vars:[
+ {q:"Wie viele Maschinen gibt es je Abteilung? Auch Abteilungen ohne Maschine sollen mit 0 erscheinen.",sql:"SELECT a.name, COUNT(m.mnr) AS maschinen\nFROM abteilung a\nLEFT JOIN personal p ON p.abt_nr = a.abt_nr\nLEFT JOIN maschine m ON m.pnr = p.pnr\nGROUP BY a.abt_nr, a.name;",sol:LN("Beide JOINs als LEFT JOIN, sonst fallen Abteilungen ohne Personal oder Maschine heraus."),result:"5 Zeilen: Verwaltung 1, Projektierung 0, Produktion 5, Lagerung 0, Verkauf 2"},
+ {q:"Wie hoch ist die Prämiensumme je Mitarbeiter? Mitarbeiter ohne Prämie mit 0, höchste Summe zuerst.",sql:"SELECT p.name, COALESCE(SUM(pr.p_betrag), 0) AS summe\nFROM personal p\nLEFT JOIN praemie pr ON pr.pnr = p.pnr\nGROUP BY p.pnr, p.name\nORDER BY summe DESC;",sol:LN("SUM über keine Zeile ergibt NULL; COALESCE macht daraus 0."),result:"16 Zeilen, oben Wagner mit 1410"},
+ {q:"Wie viele Mitarbeiter sind in jeder Gehaltsstufe?",sql:"SELECT g.geh_stufe, COUNT(p.pnr) AS anzahl\nFROM gehalt g\nLEFT JOIN personal p ON p.geh_stufe = g.geh_stufe\nGROUP BY g.geh_stufe;",sol:LN("Start bei gehalt, damit jede Stufe erscheint."),result:"it1 5, it2 3, it3 3, it4 3, it5 2"}]},
+"k4d":{steps:STEPS(
+ ["Was wird ausgegeben?",LN("Veranstaltungen, die ein passender Dozent liest.")+SF(FX("db-join","SELECT DISTINCT v.VERANSTALTUNG_BEZ<br>FROM VERANSTALTUNG v<br>JOIN LIEST l ON l.VERANSTALTUNG_ID = v.VERANSTALTUNG_ID"))],
+ ["Bedingung 1: aok",LN("Die Unterabfrage liefert alle PINs von aok-Versicherten.")+SF(FX("db-in-sub","WHERE l.PIN IN (SELECT p.PIN FROM PERSON p JOIN KRANKENKASSE k … WHERE k.KK_NAME = 'aok')"))],
+ ["Bedingung 2: Klausuren ab Semester 3",LN("Beide Bedingungen müssen gelten → AND.")+SF(FX("db-in-sub","AND l.PIN IN (SELECT pr.MIT_PIN FROM PRUEFUNG pr WHERE pr.Semester &gt;= 3)"))]),
+ vars:[
+ {q:"Welche Maschinen werden von aok-Versicherten der Abteilung d13 bedient?",sql:"SELECT mnr, name\nFROM maschine\nWHERE pnr IN (SELECT pnr FROM personal\n              WHERE krankenkasse = 'aok'\n                AND abt_nr = 'd13');",sol:LN("Die Unterabfrage liefert die passenden Personalnummern."),result:"5 Zeilen: 1, 2, 3, 12, 14"},
+ {q:"In welchen Abteilungen arbeitet jemand mit einer Einzelprämie über 500 Euro?",sql:"SELECT name\nFROM abteilung\nWHERE abt_nr IN (SELECT abt_nr FROM personal\n                 WHERE pnr IN (SELECT pnr FROM praemie\n                               WHERE p_betrag > 500));",sol:LN("Zwei Unterabfragen ineinander: Prämie → Person → Abteilung."),result:"2 Zeilen: Verwaltung, Produktion"},
+ {q:"Welche Mitarbeiter haben ein Kind und bedienen eine Maschine?",sql:"SELECT name, vorname\nFROM personal\nWHERE pnr IN (SELECT pnr FROM kind)\n  AND pnr IN (SELECT pnr FROM maschine);",sol:LN("Zwei IN-Bedingungen mit AND, wie in der Klausuraufgabe."),result:"2 Zeilen: Lehmann (Karl), Meier (Richard)"}]},
+"k4e":{steps:STEPS(
+ ["Drei Aggregatfunktionen",LN("MIN, MAX und AVG fassen alle Zeilen zu einer Zeile zusammen.")+SF(FX("db-aggregat","SELECT MIN(BAFOEG) AS kleinster, MAX(BAFOEG) AS groesster, AVG(BAFOEG) AS durchschnitt"))],
+ ["Tabelle",LN("Kein GROUP BY nötig: gefragt ist ein Wert für alle Studenten.")+SF("FROM STUDENT;")]),
+ vars:[
+ {q:"Kleinster, größter und durchschnittlicher Neuwert der Maschinen?",sql:"SELECT MIN(neuwert) AS kleinster,\n       MAX(neuwert) AS groesster,\n       AVG(neuwert) AS durchschnitt\nFROM maschine;",sol:LN("Gleiches Muster, andere Spalte."),result:"29000 | 40000 | 31875"},
+ {q:"Wie viele Prämien gibt es, und wie hoch ist ihre Summe?",sql:"SELECT COUNT(*) AS anzahl, SUM(p_betrag) AS summe\nFROM praemie;",sol:LN("COUNT(*) zählt Zeilen, SUM addiert die Beträge."),result:"9 | 4360"},
+ {q:"Wie hoch ist das durchschnittliche Gehalt der Mitarbeiter?",sql:"SELECT AVG(g.betrag) AS durchschnitt\nFROM personal p\nJOIN gehalt g ON p.geh_stufe = g.geh_stufe;",sol:LN("Erst verbinden: Jede Person zählt mit ihrem Betrag. AVG über die Tabelle gehalt allein wäre falsch, weil die Stufen verschieden oft vorkommen."),result:"2993,875"}]},
+"k4f":{steps:STEPS(
+ ["Spalten",SF(FX("db-select","SELECT NNAME, VNAME<br>FROM PERSON"))],
+ ["Nach zwei Spalten sortieren",LN("Erst nach Nachname; bei gleichem Nachnamen entscheidet der Vorname.")+SF(FX("db-order","ORDER BY NNAME, VNAME"))]),
+ vars:[
+ {q:"Sortiere die Maschinen nach Name und bei gleichem Namen nach Neuwert, teuerste zuerst.",sql:"SELECT name, neuwert\nFROM maschine\nORDER BY name, neuwert DESC;",sol:LN("DESC gilt nur für die Spalte direkt davor."),result:"8 Zeilen, oben Bohrmaschine 31000"},
+ {q:"Liste alle Mitarbeiter nach Abteilung und darin alphabetisch nach Nachname.",sql:"SELECT abt_nr, name, vorname\nFROM personal\nORDER BY abt_nr, name;",sol:LN("Die erste Sortierspalte bildet die Blöcke, die zweite ordnet innerhalb."),result:"16 Zeilen, oben d11 Haase"},
+ {q:"Sortiere die Kinder vom jüngsten zum ältesten, bei gleichem Jahrgang alphabetisch.",sql:"SELECT k_vorname, k_geb\nFROM kind\nORDER BY k_geb DESC, k_vorname;",sol:LN("Jüngste zuerst = größtes Geburtsjahr zuerst."),result:"9 Zeilen: Dirk 2004, Karl 2004, Susi 2002, …"}]},
+"k4g":{steps:STEPS(
+ ["Erste Gruppe",SF(FX("db-join","SELECT p.PIN, p.VNAME, p.NNAME FROM PERSON p JOIN SONST_MIT s ON s.PIN = p.PIN"))],
+ ["Zweite Gruppe",SF(FX("db-join","SELECT p.PIN, p.VNAME, p.NNAME FROM PERSON p JOIN ASSISTENT a ON a.PIN = p.PIN"))],
+ ["Untereinander setzen",LN("Beide Teile brauchen gleich viele Spalten mit passenden Typen.","UNION entfernt doppelte Zeilen, UNION ALL behält sie.")+SF(FX("db-union","… UNION …"))]),
+ vars:[
+ {q:"Welche Mitarbeiter bedienen eine Maschine oder haben ein Kind? Jede Person nur einmal.",sql:"SELECT p.pnr, p.name FROM personal p\nJOIN maschine m ON m.pnr = p.pnr\nUNION\nSELECT p.pnr, p.name FROM personal p\nJOIN kind k ON k.pnr = p.pnr;",sol:LN("UNION entfernt auch die Doppelten innerhalb eines Teils."),result:"8 Zeilen"},
+ {q:"Zeige die Nachnamen aus der Verwaltung und aus dem Verkauf untereinander.",sql:"SELECT p.name FROM personal p\nJOIN abteilung a ON a.abt_nr = p.abt_nr\nWHERE a.name = 'Verwaltung'\nUNION\nSELECT p.name FROM personal p\nJOIN abteilung a ON a.abt_nr = p.abt_nr\nWHERE a.name = 'Verkauf';",sol:LN("Hier ginge auch ein WHERE mit OR; UNION zeigt das Muster der Klausur."),result:"5 Zeilen"},
+ {q:"Zeige alle Abteilungsnamen und alle Maschinennamen in einer Liste.",sql:"SELECT name FROM abteilung\nUNION\nSELECT name FROM maschine;",sol:LN("Die 8 Maschinen haben nur 4 verschiedene Namen; UNION zeigt jeden einmal."),result:"9 Zeilen: 5 Abteilungen + 4 Maschinennamen"}]},
+"k5a":{steps:STEPS(
+ ["Spalten mit Typen",LN("Jede Spalte bekommt einen Datentyp; der Schlüssel darf nicht leer sein.")+SF(FX("db-create-table","CREATE TABLE MITARBEITER (<br>  PIN INT NOT NULL, GEHALTSSTUFE_ID INT,<br>  KUERZEL CHAR(4), TITEL VARCHAR(40),"))],
+ ["Primärschlüssel",SF(FX("db-schluessel","PRIMARY KEY (PIN),"))],
+ ["Zwei Fremdschlüssel",LN("PIN verweist auf PERSON (IS-A), GEHALTSSTUFE_ID auf GEHALTSSTUFE.")+SF(FX("db-schluessel","FOREIGN KEY (PIN) REFERENCES PERSON(PIN),<br>FOREIGN KEY (GEHALTSSTUFE_ID) REFERENCES GEHALTSSTUFE(GEHALTSSTUFE_ID)"))]),
+ vars:[
+ {q:"Lege eine Tabelle projekt an (Nummer, Titel, Abteilung, Leiter). Abteilung und Leiter verweisen auf abteilung und personal.",sql:"CREATE TABLE projekt (\n  proj_nr INT NOT NULL,\n  titel VARCHAR(60),\n  abt_nr CHAR(3),\n  leiter_pnr INT,\n  PRIMARY KEY (proj_nr),\n  FOREIGN KEY (abt_nr) REFERENCES abteilung(abt_nr),\n  FOREIGN KEY (leiter_pnr) REFERENCES personal(pnr)\n);",sol:LN("Ein Fremdschlüssel braucht denselben Typ wie die Spalte, auf die er zeigt."),result:"Tabelle mit 1 PK und 2 FKs"},
+ {q:"Lege eine Tabelle wartung an: Maschine, Datum, Kosten, ausführender Mitarbeiter. Eine Maschine wird höchstens einmal pro Tag gewartet.",sql:"CREATE TABLE wartung (\n  mnr INT NOT NULL,\n  datum DATE NOT NULL,\n  kosten DECIMAL(8,2),\n  pnr INT,\n  PRIMARY KEY (mnr, datum),\n  FOREIGN KEY (mnr) REFERENCES maschine(mnr),\n  FOREIGN KEY (pnr) REFERENCES personal(pnr)\n);",sol:LN("„Höchstens einmal pro Tag“ → zusammengesetzter Schlüssel aus mnr und datum."),result:"PK aus 2 Spalten"},
+ {q:"Lege die n : m-Tabelle mitarbeit zwischen personal und projekt an, mit geleisteten Stunden.",sql:"CREATE TABLE mitarbeit (\n  pnr INT NOT NULL,\n  proj_nr INT NOT NULL,\n  stunden INT,\n  PRIMARY KEY (pnr, proj_nr),\n  FOREIGN KEY (pnr) REFERENCES personal(pnr),\n  FOREIGN KEY (proj_nr) REFERENCES projekt(proj_nr)\n);",sol:LN("Beide Fremdschlüssel bilden zusammen den Primärschlüssel. Die Tabelle projekt muss vorher existieren."),result:"n : m-Tabelle"}]},
+"k5b":{sol:STEPS(
+ ["Was ist ein Index?",LN("Eine zusätzliche, sortierte Struktur zu einer oder mehreren Spalten – wie das Stichwortverzeichnis eines Buchs.")+SF(FX("db-index","CREATE INDEX name ON tabelle(spalte);"))],
+ ["Vorteil",LN("Suchen (WHERE), Sortieren (ORDER BY) und JOINs werden schneller.")],
+ ["Nachteil",LN("Er kostet Speicher, und INSERT, UPDATE und DELETE werden langsamer, weil der Index mitgepflegt wird.")],
+ ["Antwortsatz",SAS("Ein Index beschleunigt das Lesen auf Kosten von Speicher und langsamerem Schreiben.")]),
+ vars:[
+ {q:"Welche Spalte einer Tabelle hat fast immer schon einen Index, ohne dass man ihn anlegt?",sol:STEPS(["Begründung",LN("Beim Primärschlüssel muss die Datenbank bei jedem Einfügen prüfen, ob der Wert schon existiert. Dafür legt sie selbst einen Index an.")],["Antwortsatz",SAS("Der Primärschlüssel ist automatisch indexiert.")]),result:"Primärschlüssel"},
+ {q:"Hilft ein Index auf personal.name bei WHERE name LIKE 'M%' und bei WHERE name LIKE '%mann'?",sol:STEPS(["Anfang bekannt",LN("Bei 'M%' kann die Datenbank im sortierten Index direkt zu M springen.")],["Anfang unbekannt",LN("Bei '%mann' kann der Name mit allem beginnen; sie muss alles durchsuchen.")],["Antwortsatz",SAS("Der Index hilft bei 'M%', bei '%mann' kaum.")]),result:"'M%' ja, '%mann' nein"},
+ {q:"Die Tabelle maschine hat 8 Zeilen. Lohnt ein Index auf zeitwert?",sol:STEPS(["Abwägen",LN("8 Zeilen sind sofort durchgelesen; der Index brächte keinen spürbaren Gewinn, kostet aber Pflege.")],["Antwortsatz",SAS("Nein, bei so kleinen Tabellen lohnt sich ein Index nicht.")]),result:"nein"}]},
+"k5c":{sol:STEPS(
+ ["Was ist ein Trigger?",LN("Eine gespeicherte Aktion, die die Datenbank automatisch ausführt.")+SF(FX("db-trigger","CREATE TRIGGER name BEFORE|AFTER INSERT|UPDATE|DELETE ON tabelle FOR EACH ROW …"))],
+ ["Wann?",LN("Bei INSERT, UPDATE oder DELETE; vorher (BEFORE) oder nachher (AFTER); pro Zeile oder pro Anweisung.")],
+ ["Antwortsatz",SAS("Ein Trigger reagiert automatisch auf Änderungen an einer Tabelle, zum Beispiel um Regeln zu prüfen.")]),
+ vars:[
+ {q:"Schreibe einen Trigger, der beim Einfügen einer Maschine einen Zeitwert über dem Neuwert auf den Neuwert begrenzt.",sql:"CREATE TRIGGER zeitwert_pruefen\nBEFORE INSERT ON maschine\nFOR EACH ROW\n  SET NEW.zeitwert = LEAST(NEW.zeitwert, NEW.neuwert);",sol:LN("BEFORE INSERT: Der neue Wert wird korrigiert, bevor er gespeichert wird."),result:"Trigger BEFORE INSERT"},
+ {q:"Ein UPDATE ändert 5 Zeilen. Wie oft läuft ein Trigger FOR EACH ROW, wie oft ein Trigger pro Anweisung?",sol:STEPS(["Zählen",LN("Pro Zeile: einmal je geänderte Zeile → 5-mal.","Pro Anweisung: einmal für das ganze UPDATE.")],["Antwortsatz",SAS("Der Zeilen-Trigger läuft 5-mal, der Anweisungs-Trigger einmal.")]),result:"5-mal und 1-mal"},
+ {q:"Welche Werte gibt es bei INSERT, UPDATE und DELETE im Trigger: OLD, NEW oder beide?",sol:STEPS(["Zuordnen",LN("INSERT: nur NEW (vorher gab es die Zeile nicht).","UPDATE: OLD und NEW.","DELETE: nur OLD (danach gibt es die Zeile nicht mehr).")],["Antwortsatz",SAS("NEW gibt es bei INSERT und UPDATE, OLD bei UPDATE und DELETE.")]),result:"INSERT NEW, UPDATE beide, DELETE OLD"}]}
+});
+/*END db-klausur*/
+/*BLOCK st-heft*/
+HUPD("stat",{
+"1.2":{sol:STEPS(
+ ["Grundgesamtheit benennen",LN("Über wen oder was willst du etwas wissen? Das ist die Grundgesamtheit.")],
+ ["Stichprobe benennen",LN("Welchen kleinen Teil schaust du dir wirklich an? Das ist die Stichprobe.")],
+ ["Schluss benennen",LN("Was folgerst du aus der Stichprobe für das Ganze?")],
+ ["Beispiele",LN("Wahlumfrage: 1.000 Befragte → alle Wahlberechtigten.","Ein Löffel Suppe → der ganze Topf.","Qualitätskontrolle: 20 Teile → die ganze Lieferung.")],
+ ["Antwortsatz",SAS("Bei einer Wahlumfrage schließt man von wenigen Befragten auf alle Wahlberechtigten.")]),
+ vars:[
+ {q:"Eine Brauerei prüft 50 Flaschen der Tagesproduktion auf die Füllmenge. Nenne Grundgesamtheit, Stichprobe und Schluss.",sol:STEPS(["Zuordnen",LN("Grundgesamtheit: alle Flaschen des Tages.","Stichprobe: die 50 geprüften Flaschen.","Schluss: mittlere Füllmenge der Tagesproduktion.")],["Antwortsatz",SAS("Aus 50 Flaschen wird auf die Füllmenge aller Flaschen des Tages geschlossen.")]),result:"alle Flaschen ← 50 Flaschen"},
+ {q:"Am Wahlabend gibt es um 18:05 Uhr eine Hochrechnung. Worauf beruht sie?",sol:STEPS(["Zuordnen",LN("Stichprobe: ausgezählte Stimmbezirke bzw. Befragte vor den Wahllokalen.","Grundgesamtheit: alle abgegebenen Stimmen.")],["Antwortsatz",SAS("Die Hochrechnung schließt von einem Teil der Stimmen auf das Gesamtergebnis.")]),result:"Teil der Stimmen → alle Stimmen"},
+ {q:"Warum untersucht man bei einem Crashtest nicht alle Autos einer Serie?",sol:STEPS(["Begründung",LN("Die Untersuchung zerstört das Auto.","Eine Vollerhebung wäre zu teuer und sinnlos.")],["Antwortsatz",SAS("Bei zerstörenden Prüfungen ist nur eine Stichprobe möglich.")]),result:"zerstörende Prüfung"}]},
+"2.1":{sol:STEPS(
+ ["Gegebenes eintragen",LN("Gesamt 1.300, männlich 900.","Männlich und raucht: 300; weiblich und raucht nicht: 250.")],
+ ["Über die Summen ergänzen",LN("Weiblich: 1.300 − 900 = 400.","Männlich, raucht nicht: 900 − 300 = 600.","Weiblich, raucht: 400 − 250 = 150.","Raucher: 300 + 150 = 450; Nichtraucher: 600 + 250 = 850.")+TB(["","raucht","raucht nicht","Σ"],[["männlich","300","600","900"],["weiblich","150","250","400"],["Σ","450","850","1.300"]])],
+ ["Probe",LN("450 + 850 = 1.300 ✓")],
+ ["Antwortsatz",SAS("Von 1.300 Studierenden rauchen 450, davon 300 Männer und 150 Frauen.")]),
+ vars:[
+ {q:"800 Kunden, davon 500 Frauen. 200 Frauen kaufen online, 120 Männer kaufen nicht online. Ergänze die Tafel.",sol:STEPS(["Ergänzen",LN("Männer: 800 − 500 = 300.","Frauen nicht online: 500 − 200 = 300.","Männer online: 300 − 120 = 180.","Online: 200 + 180 = 380; nicht online: 300 + 120 = 420.")+TB(["","online","nicht online","Σ"],[["Frauen","200","300","500"],["Männer","180","120","300"],["Σ","380","420","800"]])],["Antwortsatz",SAS("380 der 800 Kunden kaufen online.")]),result:"online 380, nicht online 420"},
+ {q:"500 Bewerber, 320 mit Abitur. 200 mit Abitur werden eingeladen, 150 ohne Abitur nicht. Ergänze die Tafel.",sol:STEPS(["Ergänzen",LN("Ohne Abitur: 500 − 320 = 180.","Ohne Abitur eingeladen: 180 − 150 = 30.","Mit Abitur nicht eingeladen: 320 − 200 = 120.","Eingeladen: 230; nicht eingeladen: 270.")+TB(["","eingeladen","nicht","Σ"],[["Abitur","200","120","320"],["kein Abitur","30","150","180"],["Σ","230","270","500"]])],["Antwortsatz",SAS("230 Bewerber werden eingeladen, davon 30 ohne Abitur.")]),result:"eingeladen 230"},
+ {q:"1.200 Befragte, 700 treiben Sport, 450 sind Frauen, 250 Frauen treiben Sport. Ergänze die Tafel.",sol:STEPS(["Ergänzen",LN("Männer: 1.200 − 450 = 750.","Frauen ohne Sport: 450 − 250 = 200.","Männer mit Sport: 700 − 250 = 450, ohne: 750 − 450 = 300.","Kein Sport: 200 + 300 = 500.")+TB(["","Sport","kein Sport","Σ"],[["Frauen","250","200","450"],["Männer","450","300","750"],["Σ","700","500","1.200"]])],["Antwortsatz",SAS("500 der 1.200 Befragten treiben keinen Sport.")]),result:"kein Sport 500"}]},
+"4.1":{sol:STEPS(
+ ["Erster Zug unterscheiden",LN("Start: 1 weiß, 2 rot → P(w₁) = 1/3, P(r₁) = 2/3.")],
+ ["Urne nach dem ersten Zug",LN("Nach weiß: 2 weiß, 2 rot → P(r₂ | w₁) = 2/4.","Nach rot: 1 weiß, 4 rot → P(r₂ | r₁) = 4/5.")],
+ ["Totale Wahrscheinlichkeit",SF(FX("totale","P(r₂) = P(r₂ | w₁) · P(w₁) + P(r₂ | r₁) · P(r₁)<br>= 2/4 · 1/3 + 4/5 · 2/3 = 0,167 + 0,533 = 0,7"))],
+ ["Antwortsatz",SAS("Im zweiten Zug wird mit 70 % Wahrscheinlichkeit ein roter Ball gezogen.")]),
+ vars:[
+ {q:"Urne mit 2 weißen und 1 roten Ball. Nach weiß kommt ein weißer dazu, nach rot ein roter (gezogener zurück). P(rot im zweiten Zug)?",sol:STEPS(["Fälle",LN("w₁ (2/3): danach 3 weiß, 1 rot → 1/4.","r₁ (1/3): danach 2 weiß, 2 rot → 2/4.")],["Totale Wahrscheinlichkeit",SF(FX("totale","P(r₂) = 1/4 · 2/3 + 2/4 · 1/3 = 1/6 + 1/6 = 1/3"))],["Antwortsatz",SAS("Rot im zweiten Zug hat die Wahrscheinlichkeit 1/3.")]),result:"1/3 ≈ 0,333"},
+ {q:"1 weißer, 2 rote Bälle. Nach weiß kommen zwei weiße dazu, nach rot nichts (gezogener zurück). P(rot im zweiten Zug)?",sol:STEPS(["Fälle",LN("w₁ (1/3): danach 3 weiß, 2 rot → 2/5.","r₁ (2/3): Urne unverändert → 2/3.")],["Totale Wahrscheinlichkeit",SF(FX("totale","P(r₂) = 2/5 · 1/3 + 2/3 · 2/3 = 2/15 + 4/9 = 26/45 = 0,578"))],["Antwortsatz",SAS("Rot im zweiten Zug hat die Wahrscheinlichkeit 0,578.")]),result:"0,578"},
+ {q:"Zur Ausgangsaufgabe: Im zweiten Zug kam rot. Wie wahrscheinlich war der erste Ball weiß?",sol:STEPS(["Bayes",SF(FX("bayes","P(w₁ | r₂) = P(r₂ | w₁) · P(w₁) / P(r₂) = (2/4 · 1/3) / 0,7 = 0,1667 / 0,7 = 0,238"))],["Antwortsatz",SAS("Der erste Ball war mit 23,8 % Wahrscheinlichkeit weiß.")]),result:"0,238"}]},
+"5.1":{sol:STEPS(
+ ["Formel",SF(FX("erwartungswert","E(X) = Σ xᵢ · P(X = xᵢ)"))],
+ ["Einsetzen",SF("E(X) = 1 · 0,3 + 2 · 0,4 + 3 · 0,2 + 4 · 0,1<br>= 0,3 + 0,8 + 0,6 + 0,4 = 2,1")],
+ ["Probe",LN("Die Wahrscheinlichkeiten ergeben 1: 0,3 + 0,4 + 0,2 + 0,1 = 1 ✓")],
+ ["Antwortsatz",SAS("Im Mittel nimmt X den Wert 2,1 an.")]),
+ vars:[
+ {q:"P(X = 0, 1, 2) = 0,5; 0,3; 0,2. Berechne E(X).",sol:STEPS(["Einsetzen",SF(FX("erwartungswert","E(X) = 0 · 0,5 + 1 · 0,3 + 2 · 0,2 = 0,7"))],["Antwortsatz",SAS("Der Erwartungswert ist 0,7.")]),result:"0,7"},
+ {q:"Berechne für die Ausgangsaufgabe die Varianz von X.",sol:STEPS(["E(X²)",SF("E(X²) = 1 · 0,3 + 4 · 0,4 + 9 · 0,2 + 16 · 0,1 = 5,3")],["Verschiebungssatz",SF(FX("varianz","Var(X) = E(X²) − E(X)² = 5,3 − 2,1² = 0,89"))],["Antwortsatz",SAS("Die Varianz beträgt 0,89, die Standardabweichung 0,94.")]),result:"0,89"},
+ {q:"Ein Los kostet 2 €. Mit 15 % gewinnt man 10 €, sonst nichts. Wie hoch ist der erwartete Gewinn pro Los?",sol:STEPS(["Zufallsvariable",LN("Gewinn G = 10 − 2 = 8 € mit 0,15; G = −2 € mit 0,85.")],["Einsetzen",SF(FX("erwartungswert","E(G) = 8 · 0,15 + (−2) · 0,85 = 1,2 − 1,7 = −0,5"))],["Antwortsatz",SAS("Im Mittel verliert man pro Los 0,50 €.")]),result:"−0,50 €"}]},
+"6.2":{sol:STEPS(
+ ["Verteilung wählen",LN("Gezählt werden seltene Ereignisse pro Einheit (Fehler pro Seite) → Poisson mit λ = 2.")],
+ ["Formel",SF(FX("poisson","P(X = x) = e^(−λ) · λˣ / x!"))],
+ ["Höchstens 2 = 0, 1 oder 2",SF("P(X ≤ 2) = e⁻² · (1 + 2 + 2²/2) = 5 · e⁻² = 0,6767")],
+ ["Antwortsatz",SAS("Mit 67,7 % hat eine Seite höchstens 2 Tippfehler.")]),
+ vars:[
+ {q:"Im Mittel 3 Anrufe pro Minute. Wie wahrscheinlich ist eine Minute ohne Anruf?",sol:STEPS(["Einsetzen",SF(FX("poisson","P(X = 0) = e⁻³ = 0,0498"))],["Antwortsatz",SAS("Eine Minute ohne Anruf kommt mit 5,0 % vor.")]),result:"0,0498"},
+ {q:"Im Mittel 2 Tippfehler pro Seite. Wie wahrscheinlich ist mindestens ein Fehler?",sol:STEPS(["Gegenereignis",SF(FX("komplement","P(X ≥ 1) = 1 − P(X = 0) = 1 − e⁻² = 0,8647"))],["Antwortsatz",SAS("Mit 86,5 % hat eine Seite mindestens einen Fehler.")]),result:"0,8647"},
+ {q:"Im Mittel 2 Tippfehler pro Seite. Wie wahrscheinlich sind auf zwei Seiten höchstens 2 Fehler?",sol:STEPS(["λ anpassen",LN("Zwei Seiten → λ = 2 · 2 = 4.")],["Einsetzen",SF(FX("poisson","P(X ≤ 2) = e⁻⁴ · (1 + 4 + 4²/2) = 13 · e⁻⁴ = 0,2381"))],["Antwortsatz",SAS("Auf zwei Seiten gibt es mit 23,8 % höchstens 2 Fehler.")]),result:"0,2381"}]},
+"7.2":{sol:STEPS(
+ ["σ bestimmen",LN("N(100; 144): Die 144 ist die Varianz → σ = √144 = 12.")],
+ ["Standardisieren",SF(FX("standardisierung","z = (x − μ) / σ = (112 − 100) / 12 = 1"))],
+ ["Gegenwahrscheinlichkeit",SF(FX("komplement","P(X > 112) = 1 − Φ(1) = 1 − 0,8413 = 0,1587"))],
+ ["Antwortsatz",SAS("X ist mit 15,9 % größer als 112.")]),
+ vars:[
+ {q:"X ~ N(100; 144). Berechne P(X < 82).",sol:STEPS(["Standardisieren",SF(FX("standardisierung","z = (82 − 100) / 12 = −1,5"))],["Symmetrie",SF(FX("phi-symmetrie","Φ(−1,5) = 1 − Φ(1,5) = 1 − 0,9332 = 0,0668"))],["Antwortsatz",SAS("X ist mit 6,7 % kleiner als 82.")]),result:"0,0668"},
+ {q:"X ~ N(100; 144). Berechne P(88 ≤ X ≤ 118).",sol:STEPS(["Grenzen standardisieren",SF(FX("standardisierung","z₁ = (88 − 100) / 12 = −1, z₂ = (118 − 100) / 12 = 1,5"))],["Differenz",SF("Φ(1,5) − Φ(−1) = 0,9332 − 0,1587 = 0,7745")],["Antwortsatz",SAS("X liegt mit 77,5 % zwischen 88 und 118.")]),result:"0,7745"},
+ {q:"X ~ N(100; 144). Unter welchem Wert liegt X mit 95 %?",sol:STEPS(["Quantil",SF(FX("z-quantile","z(0,95) = 1,645"))],["Zurückrechnen",SF("x = μ + z · σ = 100 + 1,645 · 12 = 119,74")],["Antwortsatz",SAS("Mit 95 % ist X kleiner als 119,74.")]),result:"119,74"}]},
+"8.2":{sol:STEPS(
+ ["Faustregel prüfen",SF(FX("faustregeln","nπ(1 − π) = 94 · 0,85 · 0,15 = 11,99 ≥ 9 ✓"))],
+ ["μ und σ",SF(FX("normal-approx","μ = nπ = 79,9, σ = √11,99 = 3,46"))],
+ ["Stetigkeitskorrektur",LN("X ≥ 80 schließt die 80 ein → bei 79,5 beginnen.")+SF(FX("stetigkeitskorrektur","P(X ≥ 80) ≈ 1 − Φ((79,5 − 79,9) / 3,46) = 1 − Φ(−0,12)"))],
+ ["Ausrechnen",SF("1 − Φ(−0,12) = Φ(0,12) = 0,548 (ungerundet 0,546)")],
+ ["Antwortsatz",SAS("Mit rund 54,6 % überleben mindestens 80 Goldfische.")]),
+ vars:[
+ {q:"Goldfische: n = 94, π = 0,85. Berechne P(X ≤ 75).",sol:STEPS(["Korrektur",LN("X ≤ 75 schließt die 75 ein → bis 75,5.")+SF(FX("stetigkeitskorrektur","P(X ≤ 75) ≈ Φ((75,5 − 79,9) / 3,46) = Φ(−1,27)"))],["Ausrechnen",SF("Φ(−1,27) = 1 − 0,8980 = 0,102")],["Antwortsatz",SAS("Mit 10,2 % überleben höchstens 75 Fische.")]),result:"0,102"},
+ {q:"Münze, n = 100 Würfe. Wie wahrscheinlich sind mindestens 60-mal Kopf?",sol:STEPS(["Regel",SF(FX("faustregeln","100 · 0,5 · 0,5 = 25 ≥ 9 ✓"))],["μ, σ",SF(FX("normal-approx","μ = 50, σ = 5"))],["Korrektur",SF(FX("stetigkeitskorrektur","P(X ≥ 60) ≈ 1 − Φ((59,5 − 50) / 5) = 1 − Φ(1,9) = 0,0287"))],["Antwortsatz",SAS("Mindestens 60-mal Kopf kommt nur mit 2,9 % vor.")]),result:"0,0287"},
+ {q:"n = 200, π = 0,1. Berechne P(15 ≤ X ≤ 25).",sol:STEPS(["Regel",SF(FX("faustregeln","200 · 0,1 · 0,9 = 18 ≥ 9 ✓"))],["μ, σ",SF(FX("normal-approx","μ = 20, σ = √18 = 4,24"))],["Korrektur",SF(FX("stetigkeitskorrektur","P ≈ Φ((25,5 − 20) / 4,24) − Φ((14,5 − 20) / 4,24) = Φ(1,30) − Φ(−1,30)"))],["Ausrechnen",SF("2 · 0,9032 − 1 = 0,806 (ungerundet 0,805)")],["Antwortsatz",SAS("X liegt mit rund 80,5 % zwischen 15 und 25.")]),result:"≈ 0,805"}]},
+"9.2":{sol:STEPS(
+ ["Schicht",LN("Schichten teilen die Grundgesamtheit in innen ähnliche Gruppen. Aus jeder Schicht wird gezogen.","Beispiel: nach Studiengang oder Semester.")],
+ ["Klumpen",LN("Klumpen sind fertige Gruppen, die jede für sich wie die ganze Grundgesamtheit gemischt sind. Einige werden ganz befragt.","Beispiel: einzelne Übungsgruppen oder Vorlesungen.")],
+ ["Antwortsatz",SAS("Schichten z. B. nach Studiengang, Klumpen z. B. als ganze Übungsgruppen.")]),
+ vars:[
+ {q:"Eine Supermarktkette will die Kundenzufriedenheit messen. Schlage je eine Schichtung und eine Klumpenauswahl vor.",sol:STEPS(["Vorschlag",LN("Schichten: nach Filialgröße (klein, mittel, groß), aus jeder Schicht Kunden ziehen.","Klumpen: einige Filialen auswählen und dort alle Kunden eines Tages befragen.")],["Antwortsatz",SAS("Schichtung nach Filialgröße, Klumpen als ganze Filialen.")]),result:"Filialgröße / ganze Filialen"},
+ {q:"„Aus jeder der 10 Abteilungen werden 5 % der Beschäftigten gezogen.“ Welches Verfahren ist das?",sol:STEPS(["Erkennen",LN("Jede Gruppe ist vertreten, innerhalb wird gezogen.")],["Antwortsatz",SAS("Das ist eine geschichtete Stichprobe.")]),result:"geschichtet"},
+ {q:"„3 von 40 Schulklassen werden ausgelost und vollständig befragt.“ Welches Verfahren ist das?",sol:STEPS(["Erkennen",LN("Ganze Gruppen werden ausgelost und komplett erfasst.")],["Antwortsatz",SAS("Das ist eine Klumpenstichprobe.")]),result:"Klumpen"}]},
+"10.2":{sol:STEPS(
+ ["Standardfehler",SF(FX("se-mittel","σ_x̄ = σ / √n = 50 / √100 = 5"))],
+ ["Standardisieren",SF(FX("z-mittel","z = (8.010 − 8.000) / 5 = 2"))],
+ ["Gegenwahrscheinlichkeit",SF(FX("komplement","P(X̄ > 8.010) = 1 − Φ(2) = 1 − 0,9772 = 0,0228"))],
+ ["Antwortsatz",SAS("Mit 2,3 % brennen die 100 Lampen im Mittel länger als 8.010 Stunden.")]),
+ vars:[
+ {q:"Gleiche Lampen, n = 100. P(X̄ < 7.990)?",sol:STEPS(["Standardisieren",SF(FX("z-mittel","z = (7.990 − 8.000) / 5 = −2"))],["Symmetrie",SF(FX("phi-symmetrie","Φ(−2) = 1 − 0,9772 = 0,0228"))],["Antwortsatz",SAS("Mit 2,3 % liegt das Mittel unter 7.990 Stunden.")]),result:"0,0228"},
+ {q:"n = 100. P(7.995 ≤ X̄ ≤ 8.005)?",sol:STEPS(["Grenzen",SF(FX("z-mittel","z = ±5 / 5 = ±1"))],["Ausrechnen",SF("Φ(1) − Φ(−1) = 2 · 0,8413 − 1 = 0,6826")],["Antwortsatz",SAS("Mit 68,3 % liegt das Mittel zwischen 7.995 und 8.005 Stunden.")]),result:"0,6826"},
+ {q:"Nur n = 25 Lampen. P(X̄ > 8.010)?",sol:STEPS(["Standardfehler",SF(FX("se-mittel","σ_x̄ = 50 / √25 = 10"))],["Ausrechnen",SF(FX("z-mittel","z = 10 / 10 = 1 → 1 − Φ(1) = 0,1587"))],["Antwortsatz",SAS("Mit kleinerer Stichprobe steigt die Wahrscheinlichkeit auf 15,9 %.")]),result:"0,1587"}]},
+"11.1":{sol:STEPS(
+ ["Faustregel",SF(FX("faustregeln","nπ(1 − π) = 50 · 0,7 · 0,3 = 10,5 ≥ 9 ✓"))],
+ ["Standardfehler des Anteils",SF(FX("se-anteil","σ_p = √(π(1 − π) / n) = √(0,7 · 0,3 / 50) = 0,0648"))],
+ ["Standardisieren",SF("z = ±0,04 / 0,0648 = ±0,62")],
+ ["Ausrechnen",SF(FX("phi-symmetrie","P = 2 · Φ(0,62) − 1 = 2 · 0,7324 − 1 = 0,465 (ungerundet 0,463)"))],
+ ["Antwortsatz",SAS("Mit rund 46 % liegt der Stichprobenanteil zwischen 66 % und 74 %.")]),
+ vars:[
+ {q:"Wie oben, aber n = 200. P(0,66 ≤ P ≤ 0,74)?",sol:STEPS(["Standardfehler",SF(FX("se-anteil","σ_p = √(0,21 / 200) = 0,0324"))],["Ausrechnen",SF("z = 0,04 / 0,0324 = 1,23 → 2 · 0,8907 − 1 = 0,781")],["Antwortsatz",SAS("Mit größerer Stichprobe liegt der Anteil mit rund 78 % im Bereich.")]),result:"≈ 0,78"},
+ {q:"π = 0,7, n = 50. Wie wahrscheinlich ist ein Stichprobenanteil über 80 %?",sol:STEPS(["Standardisieren",SF("z = (0,8 − 0,7) / 0,0648 = 1,54")],["Gegenwahrscheinlichkeit",SF(FX("komplement","P(P > 0,8) = 1 − Φ(1,54) = 1 − 0,9382 = 0,0618"))],["Antwortsatz",SAS("Mit rund 6 % liegt der Anteil über 80 %.")]),result:"≈ 0,061"},
+ {q:"π = 0,4, n = 100. P(P < 0,35)?",sol:STEPS(["Regel",SF(FX("faustregeln","100 · 0,4 · 0,6 = 24 ≥ 9 ✓"))],["Standardfehler",SF(FX("se-anteil","σ_p = √(0,24 / 100) = 0,049"))],["Ausrechnen",SF("z = −0,05 / 0,049 = −1,02 → Φ(−1,02) = 0,1539")],["Antwortsatz",SAS("Mit rund 15 % liegt der Anteil unter 35 %.")]),result:"≈ 0,154"}]},
+"12.2":{sol:STEPS(
+ ["Likelihood aufschreiben",LN("Produkt der Dichten aller Beobachtungen; logarithmieren macht aus dem Produkt eine Summe.")+SF(FX("ml","ln L(μ) = const − 1/(2σ²) · Σ (xᵢ − μ)²"))],
+ ["Ableiten und null setzen",SF("d ln L / dμ = 1/σ² · Σ (xᵢ − μ) = 0")],
+ ["Auflösen",SF("Σ xᵢ − n · μ = 0 ⇒ μ̂ = Σ xᵢ / n = x̄")],
+ ["Antwortsatz",SAS("Der ML-Schätzer für μ ist das Stichprobenmittel x̄.")]),
+ vars:[
+ {q:"Leite den ML-Schätzer für λ der Poisson-Verteilung her.",sol:STEPS(["Log-Likelihood",SF(FX("ml","ln L(λ) = −nλ + Σ xᵢ · ln λ − Σ ln(xᵢ!)"))],["Ableiten",SF("−n + Σ xᵢ / λ = 0")],["Auflösen",SF("λ̂ = Σ xᵢ / n = x̄")],["Antwortsatz",SAS("Der ML-Schätzer für λ ist x̄.")]),result:"λ̂ = x̄"},
+ {q:"Leite den ML-Schätzer für π bei n Ja/Nein-Beobachtungen (xᵢ = 1 oder 0) her.",sol:STEPS(["Log-Likelihood",SF(FX("ml","ln L(π) = Σ xᵢ · ln π + (n − Σ xᵢ) · ln(1 − π)"))],["Ableiten",SF("Σ xᵢ / π − (n − Σ xᵢ) / (1 − π) = 0")],["Auflösen",SF("π̂ = Σ xᵢ / n")],["Antwortsatz",SAS("Der ML-Schätzer für π ist der Anteil der Ja-Antworten.")]),result:"π̂ = Anteil"},
+ {q:"Leite den ML-Schätzer für λ der Exponentialverteilung her.",sol:STEPS(["Log-Likelihood",SF(FX("ml","ln L(λ) = n · ln λ − λ · Σ xᵢ"))],["Ableiten",SF("n / λ − Σ xᵢ = 0")],["Auflösen",SF("λ̂ = n / Σ xᵢ = 1 / x̄")],["Antwortsatz",SAS("Der ML-Schätzer für λ ist 1 / x̄.")]),result:"λ̂ = 1 / x̄"}]},
+"13.1":{sol:STEPS(
+ ["Welches Intervall?",LN("σ unbekannt, nur S² aus der Stichprobe → t-Verteilung mit n − 1 = 30 Freiheitsgraden.")],
+ ["Quantil",SF(FX("t-verteilung","t(0,995; 30) = 2,750"))],
+ ["Formel und Einsetzen",SF(FX("ki-mu-t","x̄ ± t · S / √n = 42 ± 2,750 · √14 / √31 = 42 ± 1,85"))],
+ ["Antwortsatz",SAS("Der Mittelwert liegt mit 99 % Sicherheit zwischen 40,15 und 43,85.")]),
+ vars:[
+ {q:"n = 16, x̄ = 50, S = 4, 95 %. Berechne das Intervall.",sol:STEPS(["Quantil",SF(FX("t-verteilung","t(0,975; 15) = 2,131"))],["Einsetzen",SF(FX("ki-mu-t","50 ± 2,131 · 4 / 4 = 50 ± 2,13"))],["Antwortsatz",SAS("μ liegt mit 95 % Sicherheit zwischen 47,87 und 52,13.")]),result:"[47,87; 52,13]"},
+ {q:"σ = 10 bekannt, n = 25, x̄ = 120, 95 %. Berechne das Intervall.",sol:STEPS(["σ bekannt → z",SF(FX("z-quantile","z(0,975) = 1,96"))],["Einsetzen",SF(FX("ki-mu-z","120 ± 1,96 · 10 / 5 = 120 ± 3,92"))],["Antwortsatz",SAS("μ liegt mit 95 % Sicherheit zwischen 116,08 und 123,92.")]),result:"[116,08; 123,92]"},
+ {q:"n = 10, x̄ = 8,2, S² = 0,9, 90 %. Berechne das Intervall.",sol:STEPS(["Quantil",SF(FX("t-verteilung","t(0,95; 9) = 1,833"))],["Einsetzen",SF(FX("ki-mu-t","8,2 ± 1,833 · √0,9 / √10 = 8,2 ± 1,833 · 0,3 = 8,2 ± 0,55"))],["Antwortsatz",SAS("μ liegt mit 90 % Sicherheit zwischen 7,65 und 8,75.")]),result:"[7,65; 8,75]"}]},
+"14.2":{sol:STEPS(
+ ["Gegeben",LN("Fehler e = 0,03, Niveau 95 % → z = 1,96.","Ohne Vorwissen den ungünstigsten Fall π(1 − π) = 0,25 nehmen.")],
+ ["Formel",SF(FX("stichprobenumfang","n ≥ z² · π(1 − π) / e²"))],
+ ["Einsetzen",SF("n ≥ 1,96² · 0,25 / 0,03² = 1.067,1")],
+ ["Aufrunden",LN("Immer aufrunden, sonst wird die Genauigkeit knapp verfehlt.")],
+ ["Antwortsatz",SAS("Man braucht mindestens 1.068 Befragte.")]),
+ vars:[
+ {q:"Genauigkeit ± 2 Prozentpunkte bei 95 %, ohne Vorwissen. Wie viele Befragte?",sol:STEPS(["Einsetzen",SF(FX("stichprobenumfang","n ≥ 1,96² · 0,25 / 0,02² = 2.401"))],["Antwortsatz",SAS("Man braucht mindestens 2.401 Befragte.")]),result:"2.401"},
+ {q:"± 3 Prozentpunkte bei 99 %, ohne Vorwissen. Wie viele Befragte?",sol:STEPS(["Quantil",SF(FX("z-quantile","z(0,995) = 2,576"))],["Einsetzen",SF(FX("stichprobenumfang","n ≥ 2,576² · 0,25 / 0,03² = 1.843,3"))],["Antwortsatz",SAS("Man braucht mindestens 1.844 Befragte.")]),result:"1.844"},
+ {q:"± 3 Prozentpunkte bei 95 %; aus einer Vorstudie weiß man π ≈ 0,2. Wie viele Befragte?",sol:STEPS(["Vorwissen nutzen",SF(FX("stichprobenumfang","n ≥ 1,96² · 0,2 · 0,8 / 0,03² = 683,0"))],["Antwortsatz",SAS("Mit Vorwissen reichen 683 Befragte.")]),result:"683"}]},
+"15.2":{sol:STEPS(
+ ["Was will die Kontrolle nachweisen?",LN("Dass der Wirt zu wenig ausschenkt. Was nachgewiesen werden soll, kommt in H₁.")],
+ ["Hypothesen",SF(FX("hypothesen","H₀: μ ≥ 0,2 l<br>H₁: μ &lt; 0,2 l"))],
+ ["Antwortsatz",SAS("H₀: Der Wirt füllt im Mittel mindestens 0,2 l ein; H₁: Er schenkt zu wenig aus.")]),
+ vars:[
+ {q:"Ein Hersteller behauptet: Der Akku hält mindestens 10 Stunden. Die Verbraucherzentrale prüft. Formuliere H₀ und H₁.",sol:STEPS(["Hypothesen",SF(FX("hypothesen","H₀: μ ≥ 10 h<br>H₁: μ &lt; 10 h"))],["Antwortsatz",SAS("Nachgewiesen werden soll eine zu kurze Laufzeit, also steht μ &lt; 10 in H₁.")]),result:"H₁: μ < 10"},
+ {q:"Ein Lieferant garantiert höchstens 2 % Ausschuss. Der Abnehmer prüft. Formuliere H₀ und H₁.",sol:STEPS(["Hypothesen",SF(FX("hypothesen","H₀: π ≤ 0,02<br>H₁: π &gt; 0,02"))],["Antwortsatz",SAS("Der Abnehmer will zu viel Ausschuss nachweisen: H₁: π &gt; 0,02.")]),result:"H₁: π > 0,02"},
+ {q:"Eine Maschine soll 500 g abfüllen; zu viel und zu wenig sind beide schlecht. Formuliere H₀ und H₁.",sol:STEPS(["Hypothesen",SF(FX("hypothesen","H₀: μ = 500 g<br>H₁: μ ≠ 500 g"))],["Antwortsatz",SAS("Abweichungen in beide Richtungen → zweiseitiger Test.")]),result:"zweiseitig"}]},
+"16.1":{sol:STEPS(
+ ["Hypothesen",SF(FX("hypothesen","H₀: μ ≥ 100, H₁: μ &lt; 100"))],
+ ["Kennzahlen",LN("x̄ = 99,3; S = 0,914; n = 5; σ unbekannt → t-Test.")],
+ ["Prüfgröße",SF(FX("test-mu-t","T = (x̄ − μ₀) / (S / √n) = (99,3 − 100) / (0,914 / √5) = −1,71"))],
+ ["Kritischer Wert",SF(FX("kritischer-wert","−t(0,95; 4) = −2,132"))],
+ ["Entscheidung",LN("−1,71 > −2,132 → T liegt nicht im Ablehnungsbereich.")],
+ ["Antwortsatz",SAS("Bei α = 5 % kann nicht nachgewiesen werden, dass die Weihnachtsmänner im Mittel weniger als 100 g wiegen.")]),
+ vars:[
+ {q:"Packungen sollen mindestens 500 g wiegen. n = 16, x̄ = 498, S = 6, α = 5 %.",sol:STEPS(["Prüfgröße",SF(FX("test-mu-t","T = (498 − 500) / (6 / 4) = −1,33"))],["Vergleich",SF(FX("kritischer-wert","−t(0,95; 15) = −1,753 &lt; −1,33"))],["Antwortsatz",SAS("H₀ wird nicht abgelehnt; zu leichte Packungen sind nicht nachgewiesen.")]),result:"nicht ablehnen"},
+ {q:"Die Wartezeit soll höchstens 10 min betragen. n = 25, x̄ = 10,6, S = 1,2, α = 1 %.",sol:STEPS(["Hypothesen",SF(FX("hypothesen","H₀: μ ≤ 10, H₁: μ &gt; 10"))],["Prüfgröße",SF(FX("test-mu-t","T = 0,6 / (1,2 / 5) = 2,5"))],["Vergleich",SF(FX("kritischer-wert","t(0,99; 24) = 2,492 &lt; 2,5"))],["Antwortsatz",SAS("H₀ wird knapp abgelehnt; die Wartezeit ist im Mittel länger als 10 min.")]),result:"ablehnen (knapp)"},
+ {q:"σ = 12 bekannt. Soll 250, n = 36, x̄ = 246, zweiseitig mit α = 5 %.",sol:STEPS(["Prüfgröße",SF(FX("test-mu-z","Z = (246 − 250) / (12 / 6) = −2"))],["Vergleich",SF(FX("kritischer-wert","|−2| &gt; z(0,975) = 1,96"))],["Antwortsatz",SAS("H₀ wird abgelehnt; der Mittelwert weicht von 250 ab.")]),result:"ablehnen"}]},
+"17.1":{sol:STEPS(
+ ["Hypothesen",SF(FX("hypothesen","H₀: σ² ≤ 100, H₁: σ² &gt; 100"))],
+ ["Prüfgröße",SF(FX("test-varianz","χ² = (n − 1) · S² / σ₀² = 29 · 170 / 100 = 49,3"))],
+ ["Kritischer Wert",SF(FX("chi2-verteilung","χ²(0,99; 29) = 49,59"))],
+ ["Entscheidung",LN("49,3 &lt; 49,59 → nicht im Ablehnungsbereich.")],
+ ["Antwortsatz",SAS("Bei α = 1 % ist eine Erhöhung der Varianz knapp nicht nachweisbar.")]),
+ vars:[
+ {q:"Gleiche Daten, aber α = 5 %.",sol:STEPS(["Kritischer Wert",SF(FX("chi2-verteilung","χ²(0,95; 29) = 42,56"))],["Vergleich",LN("49,3 &gt; 42,56 → ablehnen.")],["Antwortsatz",SAS("Bei α = 5 % ist die Varianz nachweislich gestiegen.")]),result:"ablehnen"},
+ {q:"Höchstens 5 % defekt laut Hersteller. n = 200, davon 16 defekt. α = 5 %.",sol:STEPS(["Regel",SF(FX("faustregeln","200 · 0,05 · 0,95 = 9,5 ≥ 9 ✓"))],["Prüfgröße",SF(FX("test-anteil","Z = (0,08 − 0,05) / √(0,05 · 0,95 / 200) = 1,95"))],["Vergleich",SF(FX("kritischer-wert","1,95 &gt; z(0,95) = 1,645"))],["Antwortsatz",SAS("H₀ wird abgelehnt; der Ausschuss liegt über 5 %.")]),result:"ablehnen"},
+ {q:"Bisher σ² = 25. Nach einer Verbesserung: n = 21, S² = 12. Ist die Varianz gesunken (α = 5 %)?",sol:STEPS(["Hypothesen",SF(FX("hypothesen","H₀: σ² ≥ 25, H₁: σ² &lt; 25"))],["Prüfgröße",SF(FX("test-varianz","χ² = 20 · 12 / 25 = 9,6"))],["Vergleich",SF(FX("chi2-verteilung","χ²(0,05; 20) = 10,85 &gt; 9,6"))],["Antwortsatz",SAS("H₀ wird abgelehnt; die Varianz ist gesunken.")]),result:"ablehnen"}]},
+"18.1":{sol:STEPS(
+ ["Standardfehler",SF(FX("se-mittel","σ_x̄ = 60 / √36 = 10"))],
+ ["Kritischer Wert",LN("Linksseitiger Test, α = 0,1 → z(0,9) = 1,2816.")+SF(FX("kritischer-wert","c = 1.000 − 1,2816 · 10 = 987,18"))],
+ ["β: H₀ wird nicht abgelehnt, obwohl μ = 980",SF(FX("fehler2","β = P(X̄ ≥ 987,18 | μ = 980) = 1 − Φ((987,18 − 980) / 10) = 1 − Φ(0,72) = 0,236"))],
+ ["Antwortsatz",SAS("Bei c = 987,18 g wird ein Mittel von 980 g mit 23,6 % nicht entdeckt.")]),
+ vars:[
+ {q:"Gleiche Werte, aber tatsächlich μ = 975. Wie groß ist β?",sol:STEPS(["Einsetzen",SF(FX("fehler2","β = 1 − Φ((987,18 − 975) / 10) = 1 − Φ(1,22) = 1 − 0,8888 = 0,111"))],["Antwortsatz",SAS("Eine größere Abweichung wird öfter entdeckt: β = 11,1 %.")]),result:"0,111"},
+ {q:"Wie oben (μ = 980), aber α = 0,05. Bestimme c und β.",sol:STEPS(["c",SF(FX("kritischer-wert","c = 1.000 − 1,645 · 10 = 983,55"))],["β",SF(FX("fehler2","β = 1 − Φ(0,355) = 0,361"))],["Antwortsatz",SAS("Kleineres α macht β größer: 36,1 %.")]),result:"c = 983,55; β = 0,361"},
+ {q:"Wie oben (α = 0,1, μ = 980), aber n = 100. Bestimme c und β.",sol:STEPS(["Standardfehler",SF(FX("se-mittel","σ_x̄ = 60 / 10 = 6"))],["c",SF(FX("kritischer-wert","c = 1.000 − 1,2816 · 6 = 992,31"))],["β",SF(FX("fehler2","β = 1 − Φ((992,31 − 980) / 6) = 1 − Φ(2,05) = 0,020"))],["Antwortsatz",SAS("Mit größerer Stichprobe sinkt β auf 2,0 %.")]),result:"β = 0,020"}]},
+"19.1":{sol:STEPS(
+ ["Hypothesen",LN("H₀: Die Noten folgen B(4; 0,5). H₁: Sie tun es nicht.")],
+ ["Erwartete Häufigkeiten prüfen",SF(FX("chi2-erwartet","eᵢ = 5, 20, 30, 20, 5 – alle ≥ 5 ✓"))],
+ ["Prüfgröße",SF(FX("chi2-statistik","χ² = Σ (hᵢ − eᵢ)² / eᵢ = 25/5 + 36/20 + 144/30 + 0 + 1/5<br>= 5 + 1,8 + 4,8 + 0 + 0,2 = 11,8"))],
+ ["Freiheitsgrade und Grenze",SF(FX("chi2-fg","ν = 5 − 0 − 1 = 4 → c = χ²(0,95; 4) = 9,488"))],
+ ["Antwortsatz",SAS("11,8 &gt; 9,488: Bei α = 5 % sind die Noten nicht nach B(4; 0,5) verteilt.")]),
+ vars:[
+ {q:"60 Würfelwürfe: 8, 12, 9, 11, 6, 14. Ist der Würfel fair (α = 5 %)?",sol:STEPS(["Erwartet",SF(FX("chi2-erwartet","eᵢ = 60 / 6 = 10"))],["Prüfgröße",SF(FX("chi2-statistik","χ² = (4 + 4 + 1 + 1 + 16 + 16) / 10 = 4,2"))],["Grenze",SF(FX("chi2-fg","ν = 5 → c = 11,07"))],["Antwortsatz",SAS("4,2 &lt; 11,07: Es spricht nichts gegen einen fairen Würfel.")]),result:"nicht ablehnen"},
+ {q:"Unfälle Mo–Fr: 25, 18, 20, 17, 30. Sind sie gleich verteilt (α = 5 %)?",sol:STEPS(["Erwartet",SF(FX("chi2-erwartet","eᵢ = 110 / 5 = 22"))],["Prüfgröße",SF(FX("chi2-statistik","χ² = (9 + 16 + 4 + 25 + 64) / 22 = 5,36"))],["Grenze",SF(FX("chi2-fg","ν = 4 → c = 9,488"))],["Antwortsatz",SAS("5,36 &lt; 9,488: Ungleich verteilte Unfälle sind nicht nachweisbar.")]),result:"nicht ablehnen"},
+ {q:"Kreuzung: 290 Pflanzen mit Merkmal A, 110 ohne. Erwartet wird 3 : 1. Test mit α = 5 %.",sol:STEPS(["Erwartet",SF(FX("chi2-erwartet","e = 300 und 100"))],["Prüfgröße",SF(FX("chi2-statistik","χ² = 100 / 300 + 100 / 100 = 1,33"))],["Grenze",SF(FX("chi2-fg","ν = 1 → c = 3,841"))],["Antwortsatz",SAS("1,33 &lt; 3,841: Die Daten passen zum Verhältnis 3 : 1.")]),result:"nicht ablehnen"}]},
+"20.1":{sol:STEPS(
+ ["Hypothesen",LN("H₀: Studiengang und Verkehrsmittel sind unabhängig.")],
+ ["Erwartete Häufigkeiten",SF(FX("chi2-erwartet","eᵢⱼ = Zeilensumme · Spaltensumme / n = 60 · 60 / 120 = 30, 60 · 30 / 120 = 15, 15"))],
+ ["Prüfgröße",SF(FX("chi2-statistik","χ² = 2 · (9/30 + 4/15 + 1/15) = 1,27"))],
+ ["Freiheitsgrade und Grenze",SF(FX("chi2-fg","ν = (2 − 1)(3 − 1) = 2 → c = 5,991"))],
+ ["Antwortsatz",SAS("1,27 &lt; 5,991: Ein Zusammenhang zwischen Studiengang und Verkehrsmittel ist nicht nachweisbar.")]),
+ vars:[
+ {q:"Männer: 40 rauchen, 60 nicht. Frauen: 20 rauchen, 80 nicht. Zusammenhang bei α = 5 %?",sol:STEPS(["Erwartet",SF(FX("chi2-erwartet","Raucher je 100 · 60 / 200 = 30, Nichtraucher je 70"))],["Prüfgröße",SF(FX("chi2-statistik","χ² = 2 · (100/30 + 100/70) = 9,52"))],["Grenze",SF(FX("chi2-fg","ν = 1 → c = 3,841"))],["Antwortsatz",SAS("9,52 &gt; 3,841: Geschlecht und Rauchen hängen zusammen.")]),result:"ablehnen"},
+ {q:"Kurs A: 45 bestanden, 15 nicht. Kurs B: 50 bestanden, 10 nicht. Zusammenhang bei α = 5 %?",sol:STEPS(["Erwartet",SF(FX("chi2-erwartet","bestanden je 47,5, nicht je 12,5"))],["Prüfgröße",SF(FX("chi2-statistik","χ² = 2 · (6,25/47,5 + 6,25/12,5) = 1,26"))],["Grenze",SF(FX("chi2-fg","ν = 1 → c = 3,841"))],["Antwortsatz",SAS("1,26 &lt; 3,841: Ein Unterschied zwischen den Kursen ist nicht nachweisbar.")]),result:"nicht ablehnen"},
+ {q:"Drei Filialen, zufrieden/unzufrieden: 70/30, 60/40, 50/50. Sind die Filialen gleich (α = 5 %)?",sol:STEPS(["Erwartet",SF(FX("chi2-erwartet","je Filiale 100 · 180 / 300 = 60 und 40"))],["Prüfgröße",SF(FX("chi2-statistik","χ² = 2 · (100/60 + 100/40) + 0 = 8,33"))],["Grenze",SF(FX("chi2-fg","ν = (3 − 1)(2 − 1) = 2 → c = 5,991"))],["Antwortsatz",SAS("8,33 &gt; 5,991: Die Zufriedenheit unterscheidet sich zwischen den Filialen.")]),result:"ablehnen"}]},
+"21.1":{sol:STEPS(
+ ["Bausteine",LN("Was wird geschätzt? Mit welcher Sicherheit? Welche Grenzen, mit Einheit?")],
+ ["Antwortsatz",SAS("Der mittlere Erfolg des Aktienfonds liegt mit 99 % Sicherheit zwischen 9.121,90 und 10.615,50.")]),
+ vars:[
+ {q:"Testergebnis: H₀: μ ≥ 100 g wird bei α = 5 % nicht abgelehnt (Weihnachtsmänner). Schreibe den Antwortsatz.",sol:STEPS(["Regel",LN("„Nicht abgelehnt“ heißt nicht „bewiesen“ – nur „nicht widerlegt“.")],["Antwortsatz",SAS("Bei α = 5 % kann nicht nachgewiesen werden, dass die Weihnachtsmänner im Mittel weniger als 100 g wiegen.")]),result:"nicht nachweisbar"},
+ {q:"95 %-KI für den Stimmenanteil einer Partei: [0,42; 0,50]. Schreibe den Antwortsatz.",sol:STEPS(["Antwortsatz",SAS("Der Stimmenanteil der Partei liegt mit 95 % Sicherheit zwischen 42 % und 50 %.")]),result:"42 % bis 50 %"},
+ {q:"χ²-Unabhängigkeitstest Geschlecht/Rauchen: H₀ wird bei α = 5 % abgelehnt. Schreibe den Antwortsatz.",sol:STEPS(["Antwortsatz",SAS("Bei α = 5 % besteht ein Zusammenhang zwischen Geschlecht und Rauchverhalten.")]),result:"Zusammenhang"}]},
+"21.2":{sol:STEPS(
+ ["Fehler sammeln",LN("Geh deine Lösungen im Heft durch und markiere, wo du danebenlagst.")],
+ ["Regel formulieren",LN("Varianz statt Standardabweichung → in N(μ; σ²) zuerst die Wurzel ziehen.","Einseitig/zweiseitig verwechselt → „mindestens“, „höchstens“ unterstreichen.","Aufrunden beim Stichprobenumfang vergessen → n immer aufrunden.")],
+ ["Antwortsatz",SAS("Für jeden häufigen Fehler steht auf der Notizseite eine Regel, die ihn vermeidet.")]),
+ vars:[
+ {q:"Finde den Fehler: X ~ N(50; 25), P(X &gt; 60): z = (60 − 50) / 25 = 0,4.",sol:STEPS(["Fehler",LN("25 ist die Varianz; σ = 5.")],["Richtig",SF(FX("standardisierung","z = (60 − 50) / 5 = 2 → 1 − Φ(2) = 0,0228"))],["Antwortsatz",SAS("Mit σ = 5 ergibt sich P(X &gt; 60) = 0,0228.")]),result:"σ statt σ²"},
+ {q:"Finde den Fehler: Einseitiger Test mit α = 5 %, Z = 1,8; „1,8 &lt; 1,96 → H₀ nicht ablehnen“.",sol:STEPS(["Fehler",LN("1,96 gehört zum zweiseitigen Test.")],["Richtig",SF(FX("kritischer-wert","einseitig: z(0,95) = 1,645 &lt; 1,8 → ablehnen"))],["Antwortsatz",SAS("Richtig gerechnet wird H₀ abgelehnt.")]),result:"1,645 statt 1,96"},
+ {q:"Finde den Fehler: „H₀ wird nicht abgelehnt, also ist H₀ bewiesen.“",sol:STEPS(["Fehler",LN("Ein Test kann H₀ nur widerlegen, nicht beweisen.")],["Antwortsatz",SAS("Richtig: H₀ kann nicht abgelehnt werden; das Gegenteil ist nicht nachgewiesen.")]),result:"nicht bewiesen, nur nicht widerlegt"}]}
+});
+/*END st-heft*/
+/*BLOCK db-heft*/
+(()=>{
+/* Heft-Aufgaben, die es auch in einem Modul gibt, übernehmen dessen Schritte und Übungen */
+const MT=(m,id,txt)=>{ const t=(MODULES.find(x=>x.id===m)||{tasks:[]}).tasks.find(x=>x.id===id); if(!t){ UPD_ERR.push("Vorlage fehlt: "+m+" "+id); return {}; } return txt?{sol:t.sol,vars:t.vars}:{steps:t.steps,vars:t.vars}; };
+HUPD("db",{
+"20.1":MT("sql-dql","1a"),"20.2":MT("sql-dql","1b"),"21.1":MT("sql-dql","1c"),"22.1":MT("sql-dql","2a"),"22.2":MT("sql-dql","2b"),
+"24.1":MT("sql-dql","z1"),"24.2":MT("sql-dql","z2"),
+"25.1":MT("sql-fortgeschritten","g1"),"26.1":MT("sql-fortgeschritten","g2"),"27.2":MT("sql-fortgeschritten","g3"),
+"29.1":MT("sql-fortgeschritten","g4"),"30.1":MT("sql-fortgeschritten","g5"),"31.1":MT("sql-fortgeschritten","g6"),
+"32.1":MT("sql-ddl","d1"),"33.2":MT("sql-ddl","d2"),"34.1":MT("sql-ddl","d3"),"34.2":MT("sql-ddl","d4"),
+"38.1":MT("klausur","k4a"),"38.2":MT("klausur","k4b"),"38.3":MT("klausur","k4c"),"39.1":MT("klausur","k4d"),
+"39.2":MT("klausur","k4e"),"39.3":MT("klausur","k4f"),"39.4":MT("klausur","k4g"),"40.1":MT("klausur","k5a"),
+"7.2":MT("er-modell","e2",1),"9.1":MT("klausur","k1a",1),"13.1":MT("klausur","k1b",1),"16.1":MT("klausur","k2",1),
+"18.1":MT("klausur","k3a",1),"18.2":MT("klausur","k3b",1),"35.1":MT("klausur","k5b",1),"36.1":MT("klausur","k5c",1),
+
+"1.2":{sol:STEPS(
+ ["Ausgangslage",LN("Mehrere Programme lesen und schreiben dieselbe Datei direkt, ohne DBMS dazwischen.")],
+ ["Problem 1: Abhängigkeit",LN("Ändert sich der Aufbau der Datei, müssen alle Programme geändert werden.")],
+ ["Problem 2: Datenschutz",LN("Jedes Programm sieht alle Daten, auch die, die es nichts angehen.")],
+ ["Problem 3: Redundanz",LN("Braucht ein Programm eine andere Sortierung, entsteht eine Kopie. Kopien laufen auseinander und widersprechen sich.")],
+ ["Antwortsatz",SAS("Ohne DBMS hängen alle Programme am Dateiaufbau, und Kopien führen zu widersprüchlichen Daten.")]),
+ vars:[
+ {q:"Was bedeutet Datenunabhängigkeit, und welches Problem löst sie?",sol:STEPS(["Begriff",LN("Programme greifen über das DBMS zu, nicht direkt auf die Speicherung.","Die Speicherung kann sich ändern, ohne dass Programme angepasst werden.")],["Antwortsatz",SAS("Datenunabhängigkeit löst das Problem, dass jede Strukturänderung alle Programme betrifft.")]),result:"Strukturänderung ohne Programmänderung"},
+ {q:"Vertrieb und Buchhaltung führen je eine eigene Kundenliste. Ein Kunde zieht um. Was kann passieren?",sol:STEPS(["Folge",LN("Die Adresse wird nur in einer Liste geändert.","Danach widersprechen sich die Listen.")],["Antwortsatz",SAS("Redundante Daten werden inkonsistent, wenn eine Änderung nicht überall ankommt.")]),result:"Inkonsistenz"},
+ {q:"Zwei Personen buchen gleichzeitig den letzten freien Platz. Was muss das DBMS leisten?",sol:STEPS(["Anforderung",LN("Es muss gleichzeitige Zugriffe so ordnen, dass der Platz nur einmal vergeben wird.")],["Antwortsatz",SAS("Das DBMS muss den Mehrbenutzerbetrieb synchronisieren.")]),result:"Mehrbenutzerbetrieb"}]},
+"4.2":{sol:STEPS(
+ ["Schlüssel-Bedingung",LN("Ein Schlüssel muss jedes Objekt eindeutig kennzeichnen.")+SF(FX("db-schluessel","Primärschlüssel: eindeutig, nie leer"))],
+ ["ISBN prüfen",LN("Alle Exemplare desselben Titels haben dieselbe ISBN → nicht eindeutig.")],
+ ["Vorschlag",LN("Eigenes Entity Exemplar mit künstlichem Schlüssel Exemplar-ID; es gehört über die ISBN zu einem Buch.")],
+ ["Antwortsatz",SAS("Die ISBN taugt nicht als Schlüssel für ein Exemplar; besser ist eine eigene Exemplar-ID.")]),
+ vars:[
+ {q:"Firmen-DB: Taugt der Nachname als Schlüssel für Mitarbeiter?",sol:STEPS(["Prüfen",LN("In personal gibt es zwei Meier (Richard und Gerd) → nicht eindeutig.")],["Antwortsatz",SAS("Nein; deshalb gibt es die Personalnummer pnr.")]),result:"nein, pnr"},
+ {q:"Taugt das Kfz-Kennzeichen als Schlüssel für ein Auto?",sol:STEPS(["Prüfen",LN("Ein Kennzeichen kann sich bei Ummeldung ändern und später an ein anderes Auto gehen.")],["Antwortsatz",SAS("Nein; besser die Fahrgestellnummer oder eine künstliche ID.")]),result:"nein"},
+ {q:"Hotel: Taugt die Zimmernummer als Schlüssel für eine Buchung?",sol:STEPS(["Prüfen",LN("Ein Zimmer wird viele Male gebucht → nicht eindeutig.")],["Antwortsatz",SAS("Nein; jede Buchung bekommt eine eigene Buchungsnummer.")]),result:"nein, Buchungsnummer"}]},
+"5.3":{sol:STEPS(
+ ["Frage von links",LN("Kann ein Publisher Sitze in mehreren Ländern haben? Laut Text nein → 1 auf der Seite von Land.")],
+ ["Frage von rechts",LN("Kann ein Land Sitz mehrerer Publisher sein? Ja → n auf der Seite von Publisher.")],
+ ["Zusammensetzen",SF(FX("db-1n","Land 1 – n Publisher (hat Firmensitz in)"))],
+ ["Antwortsatz",SAS("Land und Publisher stehen in einer 1 : n-Beziehung.")]),
+ vars:[
+ {q:"Firmen-DB: Abteilung – Mitarbeiter („arbeitet in“).",sol:STEPS(["Fragen",LN("Arbeitet ein Mitarbeiter in mehreren Abteilungen? Nein.","Hat eine Abteilung mehrere Mitarbeiter? Ja.")],["Ergebnis",SF(FX("db-1n","Abteilung 1 – n Personal"))],["Antwortsatz",SAS("Es ist eine 1 : n-Beziehung.")]),result:"1 : n"},
+ {q:"Student – Vorlesung („hört“).",sol:STEPS(["Fragen",LN("Hört ein Student mehrere Vorlesungen? Ja.","Hat eine Vorlesung mehrere Hörer? Ja.")],["Ergebnis",SF(FX("db-nm","Student n – m Vorlesung"))],["Antwortsatz",SAS("Es ist eine n : m-Beziehung.")]),result:"n : m"},
+ {q:"Land – Hauptstadt („hat“).",sol:STEPS(["Fragen",LN("Hat ein Land mehrere Hauptstädte? Nein.","Ist eine Stadt Hauptstadt mehrerer Länder? Nein.")],["Ergebnis",SF(FX("db-11","Land 1 – 1 Hauptstadt"))],["Antwortsatz",SAS("Es ist eine 1 : 1-Beziehung.")]),result:"1 : 1"}]},
+"6.3":{sol:STEPS(
+ ["IS-A von unten lesen",LN("Jede Unterklasse „ist ein“ Exemplar der Oberklasse.")+SF(FX("db-isa","Dozent, Sonstiger Mitarbeiter, Assistent IS-A Mitarbeiter<br>Mitarbeiter, Student IS-A Person"))],
+ ["Direkt oder indirekt?",LN("Ein Dozent erbt nur indirekt von Person – über Mitarbeiter.")],
+ ["Antwortsatz",SAS("Direkt von Mitarbeiter erben Dozent, Sonstiger Mitarbeiter und Assistent; direkt von Person erben Mitarbeiter und Student.")]),
+ vars:[
+ {q:"Konten sind Girokonten (Dispo) oder Sparkonten (Zinssatz). Alle haben Kontonummer und Inhaber. Wo stehen welche Attribute?",sol:STEPS(["Verteilen",SF(FX("db-isa","Konto (Kontonummer, Inhaber)<br>Girokonto (Dispo) IS-A Konto<br>Sparkonto (Zinssatz) IS-A Konto"))],["Antwortsatz",SAS("Gemeinsames steht in Konto, Besonderes in der Unterklasse.")]),result:"IS-A"},
+ {q:"Raumnummern sind nur innerhalb eines Gebäudes eindeutig. Wie modellierst du Raum?",sol:STEPS(["Erkennen",LN("Raum kann sich nicht allein identifizieren → Weak Entity.")],["Schlüssel",SF(FX("db-weak","Raum (Weak Entity) mit Schlüssel (GebäudeID, Raumnr)"))],["Antwortsatz",SAS("Raum ist eine Weak Entity, die über das Gebäude identifiziert wird.")]),result:"Weak Entity"},
+ {q:"Welche Attribute hat ein Dozent im FH-Abbild außer seinen eigenen?",sol:STEPS(["Erben",LN("Alle Attribute von Mitarbeiter und – über Mitarbeiter – von Person, auch den Schlüssel PIN.")],["Antwortsatz",SAS("Ein Dozent erbt die Attribute von Mitarbeiter und Person samt PIN.")]),result:"von Mitarbeiter und Person"}]},
+"8.1":{sol:STEPS(
+ ["Entities sammeln",LN("Spiel, Publisher, Land, Plattform, Version; dazu Rollenspiel und Actionspiel.")],
+ ["Attribute zuordnen",LN("Was den Text zu einem Ding beschreibt, wird sein Attribut.")],
+ ["Schlüssel festlegen",LN("Jede Entity bekommt einen künstlichen Schlüssel; Unterklassen erben ihn.")+SF(FX("db-isa","Rollenspiel (Schwierigkeitsgrad, Spielstunden; erbt SpielID)<br>Actionspiel (Levels, MaxSpieler; erbt SpielID)"))],
+ ["Ergebnis",LN("Spiel (<u>SpielID</u>, Titel, Erscheinungsjahr, USK, Physisch)","Publisher (<u>PublisherID</u>, Name, Kontonummer)","Land (<u>LandID</u>, Name, Kürzel) · Plattform (<u>PlattformID</u>, Name) · Version (<u>VersionID</u>, Bezeichnung)")],
+ ["Antwortsatz",SAS("Es gibt 7 Entities; die beiden Spielarten erben die SpielID.")]),
+ vars:[
+ {q:"Bibliothek: Bücher (ISBN, Titel, Jahr), Exemplare (Standort), Autoren (Name), Verlage (Name, Ort). Schreibe die Entities mit Schlüsseln auf.",sol:STEPS(["Ergebnis",LN("Buch (<u>ISBN</u>, Titel, Jahr)","Exemplar (<u>ExemplarID</u>, Standort)","Autor (<u>AutorID</u>, Name) · Verlag (<u>VerlagID</u>, Name, Ort)")],["Antwortsatz",SAS("4 Entities; nur das Buch hat mit der ISBN einen natürlichen Schlüssel.")]),result:"4 Entities"},
+ {q:"Kino: Filme (Titel, Dauer), Säle (Plätze), Vorstellungen (Datum, Uhrzeit). Schreibe die Entities mit Schlüsseln auf.",sol:STEPS(["Ergebnis",LN("Film (<u>FilmID</u>, Titel, Dauer)","Saal (<u>SaalNr</u>, Plätze)","Vorstellung (<u>VorstellungID</u>, Datum, Uhrzeit)")],["Antwortsatz",SAS("3 Entities, jede mit eigenem Schlüssel.")]),result:"3 Entities"},
+ {q:"Online-Shop: Kunden (Name, Adresse), Bestellungen (Datum), Artikel (Bezeichnung, Preis). Schreibe die Entities mit Schlüsseln auf.",sol:STEPS(["Ergebnis",LN("Kunde (<u>KundenID</u>, Name, Adresse)","Bestellung (<u>BestellNr</u>, Datum)","Artikel (<u>ArtikelNr</u>, Bezeichnung, Preis)")],["Antwortsatz",SAS("3 Entities; die Menge je Artikel gehört später an die Beziehung Bestellung – Artikel.")]),result:"3 Entities"}]},
+"10.2":{sol:STEPS(
+ ["Fremdschlüssel erkennen",LN("Ein Fremdschlüssel ist eine Spalte, die auf den Primärschlüssel einer anderen Tabelle zeigt.")+SF(FX("db-schluessel","FOREIGN KEY (pnr) REFERENCES personal(pnr)"))],
+ ["Spalten von maschine durchgehen",LN("mnr ist der eigene Schlüssel; name, ansch_datum, neuwert, zeitwert sind normale Attribute; pnr zeigt auf personal.")],
+ ["Antwortsatz",SAS("maschine hat einen Fremdschlüssel: pnr, der auf den verantwortlichen Mitarbeiter zeigt.")]),
+ vars:[
+ {q:"Welche Fremdschlüssel hat die Tabelle personal?",sol:STEPS(["Durchgehen",SF(FX("db-schluessel","geh_stufe → gehalt(geh_stufe)<br>abt_nr → abteilung(abt_nr)"))],["Antwortsatz",SAS("personal hat zwei Fremdschlüssel: geh_stufe und abt_nr.")]),result:"geh_stufe, abt_nr"},
+ {q:"Welchen Fremdschlüssel hat die Tabelle kind?",sol:STEPS(["Durchgehen",SF(FX("db-schluessel","pnr → personal(pnr)"))],["Antwortsatz",SAS("kind verweist über pnr auf den Elternteil in personal.")]),result:"pnr"},
+ {q:"In praemie ist pnr Fremdschlüssel. Warum darf derselbe Wert dort mehrfach vorkommen?",sol:STEPS(["Begründung",LN("Ein Mitarbeiter kann mehrere Prämien bekommen – Wagner hat drei.","Ein Fremdschlüssel muss nicht eindeutig sein, nur ein Primärschlüssel.")],["Antwortsatz",SAS("pnr darf mehrfach vorkommen, weil zu einer Person viele Prämien gehören (1 : n).")]),result:"1 : n"}]},
+"11.2":{sol:STEPS(
+ ["n : m wird eine eigene Tabelle",SF(FX("db-nm","Mitglied(PersonID, VereinID, Eintrittsdatum)"))],
+ ["Schlüssel",LN("PersonID und VereinID sind Fremdschlüssel und bilden zusammen den Primärschlüssel.")+SF(FX("db-schluessel","PRIMARY KEY (PersonID, VereinID)"))],
+ ["Attribut der Beziehung",LN("Das Eintrittsdatum gehört zu einem Paar aus Person und Verein, also in diese Tabelle.")],
+ ["Antwortsatz",SAS("Mitglied(PersonID, VereinID, Eintrittsdatum) mit zusammengesetztem Primärschlüssel aus beiden IDs.")]),
+ vars:[
+ {q:"Student n – m Vorlesung („hört“) mit Note. Wie sieht die Tabelle aus?",sol:STEPS(["Tabelle",SF(FX("db-nm","hoert(<u>MtNr</u>, <u>VlNr</u>, Note)"))],["Antwortsatz",SAS("Beide Schlüssel bilden den Primärschlüssel; die Note steht in hoert.")]),result:"hoert(MtNr, VlNr, Note)"},
+ {q:"eSport-Verein: Person 1 – 1 Verein („Präsident“). Wo landet die Beziehung?",sol:STEPS(["Regel",SF(FX("db-11","1 : 1 → Fremdschlüssel in einer der beiden Tabellen"))],["Umsetzung",LN("Verein bekommt PraesidentID als Fremdschlüssel auf Person.")],["Antwortsatz",SAS("Keine eigene Tabelle: Verein(VereinID, …, PraesidentID).")]),result:"PraesidentID in Verein"},
+ {q:"eSport-Verein: Verein 1 – n Abteilung (Weak Entity). Wie sieht die Tabelle Abteilung aus?",sol:STEPS(["Weak Entity",SF(FX("db-weak","Abteilung(<u>VereinID</u>, <u>Name</u>, AnzahlMitglieder)"))],["Antwortsatz",SAS("Der Schlüssel von Abteilung besteht aus VereinID und Name.")]),result:"PK (VereinID, Name)"}]},
+"23.1":{steps:STEPS(
+ ["Spalten und Tabelle",SF(FX("db-select","SELECT name, vorname<br>FROM firma.personal"))],
+ ["Muster",LN("_ = genau ein Zeichen, % = beliebig viele.","Zweiter Buchstabe e → '_e%'.")+SF(FX("db-like","WHERE name LIKE '_e%'"))]),
+ vars:[
+ {q:"Welche Nachnamen enden auf „er“?",sql:"SELECT name, vorname\nFROM firma.personal\nWHERE name LIKE '%er';",sol:LN("% vorn, das feste Ende hinten."),result:"4 Zeilen: Meier (Richard), Schroeder, Meier (Gerd), Wagner"},
+ {q:"Welche Vornamen haben ein „a“ als zweiten Buchstaben?",sql:"SELECT name, vorname\nFROM firma.personal\nWHERE vorname LIKE '_a%';",sol:LN("Gleiches Muster wie in der Aufgabe, andere Spalte."),result:"5 Zeilen: Karl, Karl-Heinz, Harry, Hans, Walter"},
+ {q:"Welche Nachnamen haben genau 5 Buchstaben?",sql:"SELECT name, vorname\nFROM firma.personal\nWHERE name LIKE '_____';",sol:LN("Fünf Unterstriche, kein %."),result:"4 Zeilen: Meier, Meier, Haase, Krohn"}]},
+"25.2":{steps:STEPS(
+ ["Aggregatfunktion wählen",LN("Durchschnitt → AVG. Sie fasst alle Zeilen zu einem Wert zusammen.")+SF(FX("db-aggregat","SELECT AVG(neuwert) AS durchschnitt"))],
+ ["Tabelle",SF("FROM firma.maschine;")]),
+ vars:[
+ {q:"Wie hoch ist die Summe aller Zeitwerte?",sql:"SELECT SUM(zeitwert) AS summe\nFROM firma.maschine;",sol:LN("SUM addiert die Werte einer Spalte."),result:"153000"},
+ {q:"Wie viele Mitarbeiter sind bei der aok versichert?",sql:"SELECT COUNT(*) AS anzahl\nFROM firma.personal\nWHERE krankenkasse = 'aok';",sol:LN("Erst filtern, dann zählen."),result:"7"},
+ {q:"Wie hoch ist die höchste Einzelprämie?",sql:"SELECT MAX(p_betrag) AS hoechste\nFROM firma.praemie;",sol:LN("MAX liefert den größten Wert."),result:"700"}]},
+"26.2":{steps:STEPS(
+ ["Gruppieren und zählen",SF(FX("db-group-by","SELECT abt_nr, COUNT(*) AS anzahl<br>FROM firma.personal<br>GROUP BY abt_nr"))],
+ ["Gruppen filtern",LN("WHERE filtert Zeilen vor dem Gruppieren; Bedingungen an Gruppen stehen in HAVING.")+SF(FX("db-having","HAVING COUNT(*) &gt;= 5"))]),
+ vars:[
+ {q:"Welche Krankenkassen haben mehr als 2 Versicherte in der Firma?",sql:"SELECT krankenkasse, COUNT(*) AS anzahl\nFROM firma.personal\nGROUP BY krankenkasse\nHAVING COUNT(*) > 2;",sol:LN("Gleiches Muster mit anderer Gruppierungsspalte."),result:"1 Zeile: aok mit 7"},
+ {q:"Welche Mitarbeiter haben zusammen mehr als 1000 Euro Prämie?",sql:"SELECT pnr, SUM(p_betrag) AS summe\nFROM firma.praemie\nGROUP BY pnr\nHAVING SUM(p_betrag) > 1000;",sol:LN("Die Summe entsteht erst durch die Gruppe → HAVING."),result:"3 Zeilen: 168 (1300), 227 (1410), 234 (1100)"},
+ {q:"Welche Maschinenarten haben einen durchschnittlichen Neuwert über 31000?",sql:"SELECT name, AVG(neuwert) AS schnitt\nFROM firma.maschine\nGROUP BY name\nHAVING AVG(neuwert) > 31000;",sol:LN("Gruppiert wird nach dem Maschinennamen."),result:"2 Zeilen: Drehbank 31500, Fraesmaschine 40000"}]},
+"27.1":{steps:STEPS(
+ ["Wo steht was?",LN("Namen in personal, Beträge in gehalt; verbunden über geh_stufe.")],
+ ["Verbinden",SF(FX("db-join","FROM firma.personal AS p<br>JOIN firma.gehalt AS g ON p.geh_stufe = g.geh_stufe"))],
+ ["Spalten",SF(FX("db-select","SELECT p.name, p.vorname, g.betrag"))]),
+ vars:[
+ {q:"Zeige jede Maschine mit dem Nachnamen des Verantwortlichen.",sql:"SELECT m.name, p.name AS verantwortlich\nFROM firma.maschine AS m\nJOIN firma.personal AS p ON m.pnr = p.pnr;",sol:LN("Beide Tabellen haben eine Spalte name → Alias nötig."),result:"8 Zeilen"},
+ {q:"Zeige jeden Mitarbeiter mit dem Namen seiner Abteilung.",sql:"SELECT p.name, a.name AS abteilung\nFROM firma.personal AS p\nJOIN firma.abteilung AS a ON p.abt_nr = a.abt_nr;",sol:LN("Verbunden wird über abt_nr."),result:"16 Zeilen"},
+ {q:"Zeige jede Prämie mit dem Namen des Empfängers.",sql:"SELECT p.name, pr.p_betrag\nFROM firma.praemie AS pr\nJOIN firma.personal AS p ON pr.pnr = p.pnr;",sol:LN("Wer mehrere Prämien hat, erscheint mehrfach."),result:"9 Zeilen"}]},
+"28.1":{steps:STEPS(
+ ["Drei Tabellen",LN("Name in personal, Gehalt in gehalt, Prämie in praemie.")],
+ ["Zwei JOINs",SF(FX("db-join-mehr","FROM firma.personal AS p<br>JOIN firma.gehalt AS g ON p.geh_stufe = g.geh_stufe<br>JOIN firma.praemie AS pr ON p.pnr = pr.pnr"))],
+ ["Filtern",SF(FX("db-where","WHERE g.betrag &gt; 3000"))]),
+ vars:[
+ {q:"Zeige jede Maschine mit Verantwortlichem und dessen Abteilungsname.",sql:"SELECT m.mnr, m.name,\n       p.name AS verantwortlich, a.name AS abteilung\nFROM firma.maschine AS m\nJOIN firma.personal AS p ON m.pnr = p.pnr\nJOIN firma.abteilung AS a ON p.abt_nr = a.abt_nr;",sol:LN("Kette: maschine → personal → abteilung."),result:"8 Zeilen"},
+ {q:"Zeige jedes Kind mit dem Nachnamen und dem Gehalt des Elternteils.",sql:"SELECT k.k_vorname, p.name, g.betrag\nFROM firma.kind AS k\nJOIN firma.personal AS p ON k.pnr = p.pnr\nJOIN firma.gehalt AS g ON p.geh_stufe = g.geh_stufe;",sol:LN("Kette: kind → personal → gehalt."),result:"9 Zeilen"},
+ {q:"Welche Prämien gingen an Mitarbeiter der Produktion?",sql:"SELECT p.name, pr.p_betrag\nFROM firma.personal AS p\nJOIN firma.abteilung AS a ON p.abt_nr = a.abt_nr\nJOIN firma.praemie AS pr ON pr.pnr = p.pnr\nWHERE a.name = 'Produktion';",sol:LN("Gefiltert wird auf den Abteilungsnamen."),result:"6 Zeilen: Meier, Wagner (3×), Krohn (2×)"}]},
+"28.2":{steps:STEPS(
+ ["Verbinden",SF(FX("db-join","FROM firma.personal AS p<br>JOIN firma.kind AS k ON p.pnr = k.pnr"))],
+ ["Doppelte entfernen",LN("Wer zwei Kinder hat, käme zweimal vor.")+SF(FX("db-distinct","SELECT DISTINCT p.pnr, p.name, p.vorname"))]),
+ vars:[
+ {q:"Welche Mitarbeiter bekommen eine Prämie? Jeder nur einmal.",sql:"SELECT DISTINCT p.pnr, p.name\nFROM firma.personal AS p\nJOIN firma.praemie AS pr ON p.pnr = pr.pnr;",sol:LN("Ohne DISTINCT erschiene Wagner dreimal."),result:"5 Zeilen"},
+ {q:"In welchen Abteilungen betreut jemand eine Maschine? Jede Abteilung einmal.",sql:"SELECT DISTINCT a.name\nFROM firma.abteilung AS a\nJOIN firma.personal AS p ON p.abt_nr = a.abt_nr\nJOIN firma.maschine AS m ON m.pnr = p.pnr;",sol:LN("Zwei JOINs, dann DISTINCT."),result:"3 Zeilen: Verwaltung, Produktion, Verkauf"},
+ {q:"In welchen Gehaltsstufen gibt es Mitarbeiter mit Kindern?",sql:"SELECT DISTINCT p.geh_stufe\nFROM firma.personal AS p\nJOIN firma.kind AS k ON k.pnr = p.pnr;",sol:LN("Nur die Stufe ausgeben, jede einmal."),result:"4 Zeilen: it1, it3, it4, it5"}]},
+"31.2":{steps:STEPS(
+ ["Äußere Abfrage",SF(FX("db-select","SELECT *<br>FROM firma.personal AS p"))],
+ ["EXISTS",LN("Für jede Person wird geprüft, ob die Unterabfrage mindestens eine Zeile liefert.","Die Unterabfrage bezieht sich mit p.pnr auf die äußere Zeile.")+SF(FX("db-exists","WHERE EXISTS (SELECT * FROM firma.kind AS k WHERE k.pnr = p.pnr)"))]),
+ vars:[
+ {q:"Welche Mitarbeiter haben eine Prämie? Nutze EXISTS.",sql:"SELECT name, vorname\nFROM firma.personal AS p\nWHERE EXISTS (SELECT * FROM firma.praemie AS pr\n              WHERE pr.pnr = p.pnr);",sol:LN("Jede Person erscheint höchstens einmal, auch bei mehreren Prämien."),result:"5 Zeilen"},
+ {q:"Welche Mitarbeiter betreuen keine Maschine?",sql:"SELECT name, vorname\nFROM firma.personal AS p\nWHERE NOT EXISTS (SELECT * FROM firma.maschine AS m\n                  WHERE m.pnr = p.pnr);",sol:LN("NOT EXISTS: Die Unterabfrage darf keine Zeile liefern."),result:"11 Zeilen"},
+ {q:"Welche Mitarbeiter haben keine Kinder?",sql:"SELECT name, vorname\nFROM firma.personal AS p\nWHERE NOT EXISTS (SELECT * FROM firma.kind AS k\n                  WHERE k.pnr = p.pnr);",sol:LN("16 Mitarbeiter, 5 mit Kindern → 11 ohne."),result:"11 Zeilen"}]},
+"36.2":{sol:STEPS(
+ ["Was passiert?",LN("Mit dem Mitarbeiter verschwinden auch seine Maschinen aus der Datenbank.")],
+ ["Warum ist das falsch?",LN("Die Maschinen stehen weiter in der Halle; nur der Verantwortliche geht.","Inventar ginge verloren.")],
+ ["Besser",LN("pnr auf NULL setzen oder einen neuen Verantwortlichen eintragen.")+SF(FX("db-schluessel","FOREIGN KEY (pnr) REFERENCES personal(pnr) ON DELETE SET NULL"))],
+ ["Antwortsatz",SAS("Maschinen zu löschen ist falsch, weil sie weiter existieren; besser wird nur der Verweis entfernt.")]),
+ vars:[
+ {q:"Beim Löschen eines Mitarbeiters sollen seine Kinder mitgelöscht werden. Ist ON DELETE CASCADE hier sinnvoll?",sol:STEPS(["Abwägen",LN("Kinder sind nur über den Mitarbeiter in der Firmen-DB; ohne ihn haben sie keinen Sinn.")],["Antwortsatz",SAS("Ja, hier ist CASCADE sinnvoll.")]),result:"ja"},
+ {q:"Was bewirkt ON DELETE RESTRICT beim Fremdschlüssel maschine.pnr?",sol:STEPS(["Wirkung",LN("Ein Mitarbeiter, der noch Maschinen betreut, kann nicht gelöscht werden.")],["Antwortsatz",SAS("RESTRICT verhindert das Löschen, bis die Maschinen umgetragen sind.")]),result:"Löschen wird verweigert"},
+ {q:"Schreibe den Fremdschlüssel von maschine so, dass pnr beim Löschen der Person leer wird.",sql:"FOREIGN KEY (pnr) REFERENCES personal(pnr)\n  ON DELETE SET NULL",sol:LN("Die Maschine bleibt, nur der Verweis wird gelöscht."),result:"ON DELETE SET NULL"}]},
+"40.2":{sol:STEPS(
+ ["Fehler sammeln",LN("Geh deine SQL-Lösungen durch und markiere, was anders war als in der Musterlösung.")],
+ ["Regeln",LN("Anführungszeichen vergessen → bei jedem Wert fragen: Text oder Zahl?","OR ohne wiederholte Spalte → jede Bedingung vollständig schreiben.","COUNT(*) bei LEFT JOIN → COUNT(spalte der rechten Tabelle).")],
+ ["Antwortsatz",SAS("Für jeden häufigen Fehler steht auf der Notizseite eine Regel.")]),
+ vars:[
+ {q:"Finde den Fehler: WHERE krankenkasse = 'kkh' OR 'tkk'",sql:"WHERE krankenkasse = 'kkh' OR krankenkasse = 'tkk'",sol:LN("Jede Bedingung braucht ihre Spalte. Alternativ: krankenkasse IN ('kkh', 'tkk')."),result:"Spalte wiederholen"},
+ {q:"Finde den Fehler: WHERE name = Meier",sql:"WHERE name = 'Meier'",sol:LN("Text steht in einfachen Anführungszeichen, sonst sucht SQL eine Spalte Meier."),result:"Anführungszeichen"},
+ {q:"Finde den Fehler: SELECT abt_nr, name, COUNT(*) FROM firma.personal GROUP BY abt_nr;",sql:"SELECT abt_nr, COUNT(*)\nFROM firma.personal\nGROUP BY abt_nr;",sol:LN("Jede Spalte im SELECT ohne Aggregat muss im GROUP BY stehen; name passt nicht zu einer Gruppe."),result:"name entfernen"}]}
+});
+})();
+/*END db-heft*/
 /* ===== ENDE INHALTE DER ÜBERARBEITUNG ===== */
 
 /* ===== FORMELSAMMLUNG (Induktive Statistik) ===== */
